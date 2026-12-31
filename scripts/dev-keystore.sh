@@ -1,23 +1,32 @@
 #!/usr/bin/env bash
-# Holt den temporären Dev-Schlüssel aus dem jüngsten Lauf, der ihn aufbewahrt hat.
-# Nur wenn es nachweislich keinen gibt, entsteht ein neuer. Ein Fehler beim Abruf bricht ab,
+# Holt den temporären Dev-Schlüssel aus dem Release-Entwurf (siehe D009 in DECISIONS.md).
+# Nur wenn es nachweislich keinen Entwurf gibt, entsteht ein neuer. Jeder andere Fehler bricht ab,
 # denn ein stillschweigend neuer Schlüssel würde Updates auf dem Handy verhindern.
 set -euo pipefail
 
 target="$1"
+name="regu-dev.p12"
+title="Dev-Schlüssel (nicht löschen)"
 
-artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=regu-dev-key&per_page=100" \
-  --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .id // empty')
+release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+  --jq "[.[] | select(.draft and .name == \"$title\")] | first | .id // empty")
 
-if [[ -n "$artifact_id" ]]; then
-  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$target.zip"
-  unzip -p "$target.zip" regu-dev.p12 > "$target"
-  rm "$target.zip"
+if [[ -n "$release_id" ]]; then
+  asset_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" \
+    --jq ".[] | select(.name == \"$name\") | .id")
+  if [[ -z "$asset_id" ]]; then
+    echo "::error::Der Entwurf \"$title\" enthält keinen Schlüssel."
+    exit 1
+  fi
+  gh api -H "Accept: application/octet-stream" \
+    "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "$target"
   echo "Vorhandener Dev-Schlüssel wird weiterverwendet."
 else
-  # Das Passwort ist kein Geheimnis. Geschützt ist der Schlüssel dadurch, dass das Repo privat ist.
+  # Das Passwort ist kein Geheimnis. Geschützt ist der Schlüssel durch den privaten Entwurf.
   keytool -genkeypair -keystore "$target" -storetype PKCS12 -storepass regu-dev \
     -alias regu-dev -keyalg RSA -keysize 3072 -validity 3650 -dname "CN=Regu Dev"
+  gh release create dev-key "$target#$name" --repo "$GITHUB_REPOSITORY" --draft --title "$title" \
+    --notes "Temporärer Signierschlüssel für Regu Dev. Nicht veröffentlichen, nicht löschen."
   echo "::warning::Neuer Dev-Schlüssel erzeugt. Eine ältere Regu-Dev-Version muss vor der Installation deinstalliert werden."
 fi
 

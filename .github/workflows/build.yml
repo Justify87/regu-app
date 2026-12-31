@@ -2,11 +2,11 @@ name: Build
 
 on:
   push:
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
-  contents: read
-  actions: read
+  contents: write # für das Vorab-Release und den Entwurf mit dem Dev-Schlüssel
 
 # Nie zwei Läufe gleichzeitig: Sonst könnten zwei verschiedene Dev-Schlüssel entstehen.
 concurrency:
@@ -33,15 +33,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/dev-keystore.sh "$RUNNER_TEMP/regu-dev.p12"
 
-      # Jeder Lauf lädt ihn neu hoch und verlängert so die Aufbewahrung um 90 Tage.
-      - name: Dev-Schlüssel aufbewahren
-        uses: actions/upload-artifact@v7
-        with:
-          name: regu-dev-key
-          path: ${{ runner.temp }}/regu-dev.p12
-          retention-days: 90
-          if-no-files-found: error
-
       - name: APK bauen
         env:
           REGU_DEV_KEYSTORE: ${{ runner.temp }}/regu-dev.p12
@@ -51,22 +42,17 @@ jobs:
       - name: APK prüfen
         run: scripts/check-apk.sh app/build/outputs/apk/dev/app-dev.apk
 
-      - name: APK benennen
-        run: cp app/build/outputs/apk/dev/app-dev.apk "regu-dev-${{ github.run_number }}.apk"
+      - name: Vorab-Release "Regu Dev" aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-dev.sh app/build/outputs/apk/dev/app-dev.apk
 
-      # archive: false = direkt als .apk statt als ZIP, damit sie sich am Handy öffnen lässt.
-      - name: APK bereitstellen
-        uses: actions/upload-artifact@v7
-        with:
-          path: regu-dev-${{ github.run_number }}.apk
-          archive: false
-          retention-days: 30
-          if-no-files-found: error
-
+      # Darf scheitern: Der Actions-Speicher des Kontos kann voll sein.
       - name: Berichte bei Fehlern
         if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: berichte
           path: "**/build/reports/"
-          retention-days: 7
+          retention-days: 3

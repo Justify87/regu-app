@@ -13,14 +13,15 @@
 | D009 | Vorerst temporärer Dev-Schlüssel, eigene App "Regu Dev" (`….regu.dev`) | Endgültige Signierung ist verschoben. Details unten |
 | D010 | Keine Cloud-Sicherung durch Android, Umzug von Handy zu Handy erlaubt | Cloud ist kein Ziel. Export und Import kommen in M04 |
 | D011 | Gebaut wird gegen Android 37.1 statt 37.0 | Compose 1.13.1 verlangt es. `targetSdk 37` und `minSdk 33` bleiben |
+| D012 | APK als fortlaufendes Vorab-Release `dev` statt als Actions-Artefakt | Der Actions-Speicher des Kontos war voll. Fester Link fürs Handy, vom Nutzer freigegeben am 31.12.2026. Gilt nicht für echte Releases |
 
 ## D009: Temporärer Dev-Schlüssel
 
-- Der erste CI-Lauf erzeugt den Schlüssel und bewahrt ihn als privates Artefakt `regu-dev-key` auf.
-  Jeder weitere Lauf verwendet ihn wieder. So lassen sich neue Versionen über alte installieren.
-- Er steht nie im Repo. Wer Lesezugriff auf das private Repo hat, kann ihn aber herunterladen.
-  **Bevor das Repo öffentlich wird, muss er weg.** Für echte Veröffentlichungen ist er ungeeignet.
-- Läuft 90 Tage lang kein Build, geht er verloren. Dann muss "Regu Dev" einmal neu installiert
-  werden, die Testdaten sind weg.
+- Er liegt als Datei am unveröffentlichten Release-Entwurf "Dev-Schlüssel (nicht löschen)". Jeder
+  CI-Lauf verwendet ihn. So lassen sich neue Versionen über alte installieren.
+- Er steht nie im Repo. Den Entwurf sehen nur Personen mit Schreibrecht. Für echte
+  Veröffentlichungen ist der Schlüssel ungeeignet.
+- Wird der Entwurf gelöscht, erzeugt die CI einen neuen Schlüssel. Dann muss "Regu Dev" einmal neu
+  installiert werden, die Testdaten sind weg.
 - Offen: endgültiger Schlüssel als GitHub-Secret, vor der ersten echten Version. "Regu" und
   "Regu Dev" sind getrennte Apps, Daten wandern per Export und Import (M04).
