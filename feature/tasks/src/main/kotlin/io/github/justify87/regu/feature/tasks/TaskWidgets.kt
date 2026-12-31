@@ -1,64 +1,51 @@
 package io.github.justify87.regu.feature.tasks
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.justify87.regu.core.designsystem.DoneMark
 import io.github.justify87.regu.core.designsystem.UrgencyColors
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
 /** Offen: ein Ring. Heute erledigt: gefüllte Form mit Haken. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onDone: () -> Unit) {
     val description = stringResource(if (done) R.string.tasks_is_done else R.string.tasks_do, title)
+    val haptics = LocalHapticFeedback.current
     Box(
         modifier = Modifier
             .size(56.dp)
             .clip(CircleShape)
-            .clickable(enabled = !done, role = Role.Button, onClick = onDone)
+            .clickable(enabled = !done, role = Role.Button, onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                onDone()
+            })
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
-        if (done) {
-            Box(
-                modifier = Modifier.size(34.dp).background(colors.content, MaterialShapes.Cookie9Sided.toShape()),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(DesignR.drawable.ic_check),
-                    contentDescription = null,
-                    tint = colors.container,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        } else {
-            Box(Modifier.size(30.dp).border(3.5.dp, colors.content, CircleShape))
-        }
+        DoneMark(done, colors)
     }
 }
 
@@ -86,3 +73,6 @@ internal fun UndoSnackbarHost(
     }
     SnackbarHost(host)
 }
+
+/** Verbindet die Karte in der Liste mit der großen Karte im Detail. */
+internal fun sharedKey(taskId: Long): String = "Aufgabe $taskId"

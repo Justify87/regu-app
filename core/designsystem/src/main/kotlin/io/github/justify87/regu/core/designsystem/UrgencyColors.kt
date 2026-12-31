@@ -1,7 +1,9 @@
 package io.github.justify87.regu.core.designsystem
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -13,12 +15,19 @@ internal val OnSignal = Color(0xFF1C1210)
 
 data class UrgencyColors(val container: Color, val content: Color)
 
-/** [heat]: unter 1 neutral, 1 Gelb, 2 Orange, 3 Rot, dazwischen fließend. */
+/** [heat]: unter 1 neutral, 1 Gelb, 2 Orange, 3 Rot, dazwischen fließend. Änderungen blenden weich über. */
 @Composable
 fun urgencyColors(heat: Float): UrgencyColors {
     val scheme = MaterialTheme.colorScheme
-    if (heat < 1f) return UrgencyColors(scheme.surfaceContainerHigh, scheme.onSurface)
-    return UrgencyColors(signalColor(heat, dark = scheme.surface.luminance() < 0.5f), OnSignal)
+    val calm = heat < 1f
+    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+    val container by animateColorAsState(
+        targetValue = if (calm) scheme.surfaceContainerHigh else signalColor(heat, dark = scheme.surface.luminance() < 0.5f),
+        animationSpec = spec,
+        label = "Fläche",
+    )
+    val content by animateColorAsState(if (calm) scheme.onSurface else OnSignal, spec, label = "Schrift")
+    return UrgencyColors(container, content)
 }
 
 internal fun signalColor(heat: Float, dark: Boolean): Color {

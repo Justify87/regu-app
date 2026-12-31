@@ -1,13 +1,13 @@
-**Meilenstein:** M03 in Arbeit auf dem Zweig `m03-design`. M02 ist VERIFIED und in main (PR Nr. 3).
+**Meilenstein:** M03 IMPLEMENTED auf dem Zweig `m03-design`, noch nicht in main. M02 ist in main.
 
-**M03, Teil 1 (Aussehen):** Liste, Anlegen, Detail und Kalender sind gestaltet. Screenshots in Hell,
-Dunkel und mit 200 % Schrift liegen dem Nutzer zur Abnahme vor (31.12.2026).
+**Belegt (31.12.2026):** Tests, Lint und beide Maestro-Abläufe grün. Aussehen vom Nutzer
+abgenommen. Bewegungen im Emulator mit Zwischenbildern geprüft, auch mit abgeschalteten Animationen.
+Vibration laut Systemprotokoll ausgelöst.
 
 **Offen:**
-- Abnahme der Screenshots durch den Nutzer.
-- M03, Teil 2 (Bewegung) laut `docs/DESIGN.md`: Haken verformt sich, Haptik, Karte gleitet, Karte
-  wächst ins Detail, "Animationen reduzieren". Noch nichts davon begonnen.
-- Filter-Chips aus `docs/DESIGN.md` kommen erst mit den Kategorien in M04.
-- Rückgängig geht nur, solange die Meldung zu sehen ist (rund 10 Sekunden).
+- Abnahme der Bewegungen durch den Nutzer, am besten mit "Regu Dev" auf dem Handy. Danach VERIFIED.
+- Freigabe des Nutzers zum Merge.
+- Wie sich die Vibration anfühlt und ob alles flüssig läuft, zeigt nur das echte Handy (Tempo: M05).
+- Filter-Chips aus `docs/DESIGN.md` kommen mit den Kategorien in M04.
 
-**Nächster Schritt:** Nach der Abnahme Teil 2 auf demselben Zweig.
+**Nächster Schritt:** Nach Abnahme und Merge M04, siehe `docs/milestones/M04.md`, erst nach "Los M04".

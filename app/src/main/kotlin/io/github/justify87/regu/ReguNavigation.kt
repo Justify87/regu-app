@@ -1,5 +1,9 @@
 package io.github.justify87.regu
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -7,6 +11,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import io.github.justify87.regu.core.designsystem.SharedMotion
 import io.github.justify87.regu.feature.tasks.TaskListKey
 import io.github.justify87.regu.feature.tasks.tasksEntries
 
@@ -17,15 +22,22 @@ fun ReguNavigation() {
     // Doppeltes Antippen öffnet nichts doppelt, und die Liste bleibt immer liegen.
     val open: (NavKey) -> Unit = { if (backStack.lastOrNull() != it) backStack.add(it) }
     val back: () -> Unit = { if (backStack.size > 1) backStack.removeLastOrNull() }
-    NavDisplay(
-        backStack = backStack,
-        onBack = back,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider {
-            tasksEntries(onOpen = open, onBack = back)
-        },
-    )
+    val motion = MaterialTheme.motionScheme
+    val fade = fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.defaultEffectsSpec())
+    SharedMotion {
+        NavDisplay(
+            backStack = backStack,
+            onBack = back,
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
+            entryProvider = entryProvider {
+                tasksEntries(onOpen = open, onBack = back)
+            },
+            transitionSpec = { fade },
+            popTransitionSpec = { fade },
+            predictivePopTransitionSpec = { fade },
+        )
+    }
 }

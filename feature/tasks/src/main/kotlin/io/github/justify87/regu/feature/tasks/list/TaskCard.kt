@@ -4,11 +4,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -16,22 +14,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.justify87.regu.core.designsystem.SharedCard
 import io.github.justify87.regu.core.designsystem.urgencyColors
 import io.github.justify87.regu.core.domain.RankedTask
 import io.github.justify87.regu.feature.tasks.DoneButton
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.dueText
 import io.github.justify87.regu.feature.tasks.intervalText
+import io.github.justify87.regu.feature.tasks.sharedKey
 
 @Composable
-internal fun TaskCard(item: RankedTask, shape: Shape, onDone: () -> Unit, onOpen: () -> Unit) {
+internal fun TaskCard(
+    item: RankedTask,
+    shape: Shape,
+    onDone: () -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = urgencyColors(item.urgency.heat)
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = shape,
-        color = colors.container,
-        contentColor = colors.content,
-    ) {
+    SharedCard(key = sharedKey(item.task.id), shape = shape, colors = colors, modifier = modifier) {
         Row(
             modifier = Modifier
                 .clickable(onClickLabel = stringResource(R.string.tasks_open), onClick = onOpen)

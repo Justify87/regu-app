@@ -21,6 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -28,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import io.github.justify87.regu.core.designsystem.SegmentGap
 import io.github.justify87.regu.core.designsystem.segmentShape
+import io.github.justify87.regu.core.designsystem.SharedCard
 import io.github.justify87.regu.core.designsystem.urgencyColors
 import io.github.justify87.regu.core.domain.RankedTask
 import io.github.justify87.regu.feature.tasks.BackButton
@@ -36,6 +40,7 @@ import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
 import io.github.justify87.regu.feature.tasks.asText
 import io.github.justify87.regu.feature.tasks.dueText
 import io.github.justify87.regu.feature.tasks.intervalText
+import io.github.justify87.regu.feature.tasks.sharedKey
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -84,22 +89,30 @@ internal fun TaskDetailScreen(
                     )
                 }
                 itemsIndexed(state.history, key = { _, day -> day.toEpochDay() }) { index, day ->
-                    HistoryRow(day, previous = state.history.getOrNull(index + 1), index, state.history.size)
+                    HistoryRow(
+                        day = day,
+                        previous = state.history.getOrNull(index + 1),
+                        shape = segmentShape(index, state.history.size),
+                        modifier = Modifier.animateItem(),
+                    )
                 }
             }
         }
     }
 }
 
+private val SummaryShape = RoundedCornerShape(36.dp)
+
 @Composable
 private fun Summary(item: RankedTask, onDone: () -> Unit) {
     val colors = urgencyColors(item.urgency.heat)
     val doneToday = item.urgency.elapsedDays == 0L
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(top = 13.dp),
-        shape = RoundedCornerShape(36.dp),
-        color = colors.container,
-        contentColor = colors.content,
+    val haptics = LocalHapticFeedback.current
+    SharedCard(
+        key = sharedKey(item.task.id),
+        shape = SummaryShape,
+        colors = colors,
+        modifier = Modifier.padding(top = 13.dp),
     ) {
         Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(item.task.title, style = MaterialTheme.typography.displaySmall)
@@ -110,7 +123,10 @@ private fun Summary(item: RankedTask, onDone: () -> Unit) {
             )
             Text(intervalText(item.task.intervalDays), style = MaterialTheme.typography.bodyLarge)
             Button(
-                onClick = onDone,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                    onDone()
+                },
                 enabled = !doneToday,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.content,
@@ -128,10 +144,10 @@ private fun Summary(item: RankedTask, onDone: () -> Unit) {
 }
 
 @Composable
-private fun HistoryRow(day: LocalDate, previous: LocalDate?, index: Int, count: Int) {
+private fun HistoryRow(day: LocalDate, previous: LocalDate?, shape: Shape, modifier: Modifier) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = segmentShape(index, count),
+        modifier = modifier.fillMaxWidth(),
+        shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
