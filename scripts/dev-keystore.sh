@@ -22,7 +22,7 @@ if [[ -n "$release_id" ]]; then
     "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "$target"
   echo "Vorhandener Dev-Schlüssel wird weiterverwendet."
 else
-  # Das Passwort ist kein Geheimnis. Geschützt ist der Schlüssel durch den privaten Entwurf.
+  # Das Passwort ist kein Geheimnis. Geschützt ist der Schlüssel dadurch, dass nur Personen mit Schreibrecht den Entwurf sehen.
   keytool -genkeypair -keystore "$target" -storetype PKCS12 -storepass regu-dev \
     -alias regu-dev -keyalg RSA -keysize 3072 -validity 3650 -dname "CN=Regu Dev"
   gh release create dev-key "$target#$name" --repo "$GITHUB_REPOSITORY" --draft --title "$title" \

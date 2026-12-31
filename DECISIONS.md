@@ -19,7 +19,8 @@
 
 - Er liegt als Datei am unveröffentlichten Release-Entwurf "Dev-Schlüssel (nicht löschen)". Jeder
   CI-Lauf verwendet ihn. So lassen sich neue Versionen über alte installieren.
-- Er steht nie im Repo. Den Entwurf sehen nur Personen mit Schreibrecht. Für echte
+- Er steht nie im Repo. Das Repo ist öffentlich, den Entwurf sehen trotzdem nur Personen mit
+  Schreibrecht (ohne Anmeldung geprüft am 31.12.2026). **Den Entwurf nie veröffentlichen.** Für echte
   Veröffentlichungen ist der Schlüssel ungeeignet.
 - Wird der Entwurf gelöscht, erzeugt die CI einen neuen Schlüssel. Dann muss "Regu Dev" einmal neu
   installiert werden, die Testdaten sind weg.
