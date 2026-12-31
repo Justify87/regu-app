@@ -1,0 +1,55 @@
+# Überfällig steht oben, ist nach dem Abhaken frisch und nach Rückgängig wieder überfällig.
+# Gegenprobe (muss scheitern): maestro test -e UEBERFAELLIG="6 Tage überfällig" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Abhaken und Rückgängig
+env:
+  UEBERFAELLIG: ${UEBERFAELLIG || "5 Tage überfällig"}
+---
+- launchApp:
+    clearState: true
+
+# Zuerst eine frische Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
+- tapOn: "Neue Aufgabe"
+- inputText: "Fenster putzen"
+- hideKeyboard
+- tapOn: "Speichern"
+- assertVisible: "in 7 Tagen fällig"
+
+- tapOn: "Neue Aufgabe"
+- inputText: "Bad putzen"
+- tapOn: "Alle"
+- eraseText: 4
+- inputText: "10"
+- tapOn: "Zuletzt erledigt vor.*"
+- eraseText: 4
+- inputText: "15"
+- hideKeyboard
+- tapOn: "Speichern"
+
+- assertVisible: ${UEBERFAELLIG}
+- assertVisible:
+    text: "Bad putzen"
+    above: "Fenster putzen"
+- takeScreenshot: 1-rot-oben
+
+- tapOn:
+    text: "Erledigt"
+    index: 0
+- assertVisible: "in 10 Tagen fällig"
+- assertNotVisible: ${UEBERFAELLIG}
+- assertVisible:
+    text: "Bad putzen"
+    below: "Fenster putzen"
+- takeScreenshot: 2-abgehakt
+
+- tapOn: "Rückgängig"
+- assertVisible: ${UEBERFAELLIG}
+- assertVisible:
+    text: "Bad putzen"
+    above: "Fenster putzen"
+- assertNotVisible: "in 10 Tagen fällig"
+- takeScreenshot: 3-wieder-rot
+
+- tapOn: "Bad putzen"
+- assertVisible: "Verlauf: Bad putzen"
+- takeScreenshot: 4-verlauf

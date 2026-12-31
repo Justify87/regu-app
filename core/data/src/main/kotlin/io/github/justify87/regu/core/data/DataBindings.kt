@@ -7,8 +7,9 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import io.github.justify87.regu.core.domain.TaskRepository
+import io.github.justify87.regu.core.domain.Today
 
-/** Meldet die Datenbank bei der App an. Nach außen sichtbar ist nur [TaskRepository]. */
+/** Meldet Datenbank und Kalendertag bei der App an. Nach außen sichtbar sind nur die Schnittstellen. */
 @BindingContainer
 @ContributesTo(AppScope::class)
 object DataBindings {
@@ -16,4 +17,8 @@ object DataBindings {
     @SingleIn(AppScope::class)
     fun provideTaskRepository(context: Context): TaskRepository =
         RoomTaskRepository(ReguDatabase.open(context).taskDao())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideToday(context: Context): Today = SystemToday(context)
 }

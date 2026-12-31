@@ -20,3 +20,5 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L012 | pc | Android Studio bringt Java 25 mit, Projekt und CI nutzen Java 21 | Neue Studio-Version | Temurin 21 installieren, `JAVA_HOME` darauf setzen, nicht auf `jbr` |
 | L013 | pc | `java`, `adb` und `maestro` in Claude Code nicht gefunden, obwohl installiert | Laufende Programme kennen neue Umgebungsvariablen nicht | Claude-App ganz beenden (auch im Infobereich) und neu öffnen |
 | L014 | build | "Timeout waiting to lock Configuration Cache", Build scheitert nach grünen Aufgaben | Zwei Gradle-Aufrufe liefen gleichzeitig im selben Ordner | Alle Aufgaben in einen Aufruf packen, Gradle verteilt sie selbst |
+| L015 | pc | Emulator bricht ab: "Inconsistent display size", `skin.name` passt nicht zu `hw.lcd` | Die `config.ini` des Emulators hatte noch die Größe des Pixel 8 Pro | In `E:\Android\avd\regu.avd\config.ini` `hw.lcd.width=1440` und `hw.lcd.height=3168` setzen |
+| L016 | ui | Liste würde einer Karte nachlaufen, die beim Abhaken nach unten wandert | `LazyColumn` hält sich am Schlüssel der ersten sichtbaren Karte fest | `requestScrollToItem` in einem `SideEffect`, siehe `TaskListScreen.kt` |

@@ -20,6 +20,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D013 | Google-Skills einzeln lesen statt als Plugin installieren (Vorschlag) | Das Plugin lädt in jeder Sitzung rund 30.000 Zeichen Beschreibungen, auch für Auto, TV und Brillen. Die passende Datei steht im jeweiligen Meilenstein |
 | D014 | Tests im Emulator mit Maestro, OnePlus 12 erst wieder in M05 | Wiederholbar und ohne Handarbeit. Nur Tempo und Haptik brauchen das echte Gerät |
 | D015 | Regeln laden nach Pfad (`.claude/rules/`), Lehren und Entscheidungen werden durchsucht statt gelesen | Der Kontext bleibt klein, auch wenn das Projekt wächst |
+| D016 | Aufgaben aus M01 bekommen beim Update alle 7 Tage, zuletzt erledigt heute | Vom Nutzer gewählt am 31.12.2026. Ändern lässt es sich ab M04 |
+| D017 | Rhythmus in Tagen, Wochen oder Monaten eingeben, gespeichert in Tagen (Monat = 30) | Vom Nutzer gewählt am 31.12.2026. Hält die Rechnung einfach, 12 Monate sind dadurch 360 Tage |
+| D018 | Eine Erledigung je Aufgabe und Kalendertag, "zuletzt erledigt" ist der jüngste Eintrag | Rückgängig löscht genau einen Eintrag, der Verlauf entsteht nebenbei |
 
 ## D009: Temporärer Dev-Schlüssel
 
