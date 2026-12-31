@@ -1,9 +1,11 @@
-**Meilenstein:** Bedienung geprüft und mit dem Nutzer entschieden (31.12.2026), Zweig `design-wissen`.
-Ergebnis: `docs/DESIGN-WISSEN.md`. Am Code ist noch nichts geändert.
+**Meilenstein:** M06 (Liste aufräumen) IMPLEMENTED auf Zweig `m06-liste`. Er enthält auch `design-wissen`.
+
+**Geprüft:** Tests, Lint, alle vier Maestro-Abläufe, Gegenprobe zum Abhaken. Im Emulator hell, dunkel
+und mit 200 % Schrift angesehen. 11 Karten sichtbar statt 7 bis 8.
+
+**Offen:** Abnahme durch den Nutzer am Handy, danach Merge-Freigabe.
 
 **Pausiert:** M05 auf Zweig `m05-tempo` (nicht in main), Einzelheiten in `docs/STATUS.md` dort.
-Der Umbau ändert Dateien, die auch M05 ändert. Danach zusammenführen und das Startprofil neu aufzeichnen.
+Beide Zweige ändern `TaskListScreen.kt`. Nach M07 zusammenführen und das Startprofil neu aufzeichnen.
 
-**Offen:** Freigabe des Nutzers für M06.
-
-**Nächster Schritt:** M06 (Liste), dann M07 (Blatt), jeweils mit Abnahme dazwischen.
+**Nächster Schritt:** Nach der Abnahme M07 (Blatt), siehe `docs/milestones/M07.md`.

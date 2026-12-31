@@ -52,7 +52,7 @@ wichtig, obwohl nur der Name Pflicht ist.
 - Symbole und Texte stehen in jeder Karte an derselben Stelle. `[Q5]`
 - Antippbares MUSS mindestens 48 dp groß sein. `[Q6]`
 - Bei großer Schrift DARF nichts abgeschnitten werden, die Karte wächst mit. `[Regu]`
-- Ziel: mindestens 11 Karten sichtbar. Geschätzt, bei der Umsetzung nachmessen.
+- Ziel: mindestens 11 Karten sichtbar. Gemessen nach M06: 11 ganze Karten, eine davon mit zweizeiligem Namen.
 
 **Verworfen:** große Überschrift, auch die beim Scrollen schrumpfende.
 

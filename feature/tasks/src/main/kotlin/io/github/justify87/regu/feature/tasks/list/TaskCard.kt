@@ -27,7 +27,7 @@ import io.github.justify87.regu.feature.tasks.sharedKey
 internal fun TaskCard(
     item: RankedTask,
     shape: Shape,
-    onDone: () -> Unit,
+    onToggle: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -36,16 +36,18 @@ internal fun TaskCard(
         Row(
             modifier = Modifier
                 .clickable(onClickLabel = stringResource(R.string.tasks_open), onClick = onOpen)
-                .heightIn(min = 84.dp)
-                .padding(start = 8.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+                .heightIn(min = 68.dp)
+                .padding(start = 8.dp, end = 20.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            DoneButton(item.task.title, done = item.urgency.elapsedDays == 0L, colors, onDone)
+            DoneButton(item.task.title, done = item.urgency.elapsedDays == 0L, colors, onToggle)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(item.task.title, style = MaterialTheme.typography.titleLarge)
-                Text(dueText(item.urgency), style = MaterialTheme.typography.bodyLarge)
-                Text(intervalText(item.task), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = dueText(item.urgency) + " · " + intervalText(item.task.intervalDays),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
     }

@@ -7,7 +7,7 @@ https://github.com/shub39/Grit/tree/master/fastlane/metadata/android/en-US/image
 
 ## Aussehen
 
-- Kleine Kopfzeile: Titel und kurzer Status, z. B. "3 überfällig", in einer Zeile (D028, ab M06).
+- Kleine Kopfzeile: Titel und kurzer Status, z. B. "3 überfällig", in einer Zeile (D028).
 - Aufgaben als farbige, vollflächige Karten mit sehr kleinem Abstand. Außen stark gerundet, innen
   kaum, sodass die Liste wie ein zusammenhängender Block wirkt.
 - **Unsere Note: Die Kartenfläche selbst trägt die Dringlichkeitsfarbe.**

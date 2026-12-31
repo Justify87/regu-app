@@ -57,6 +57,7 @@
     <string name="tasks_done_today">Done today</string>
     <string name="tasks_do">Mark %s as done</string>
     <string name="tasks_is_done">%s is done for today</string>
+    <string name="tasks_take_back">Undo for today</string>
     <string name="tasks_done_message">%s done</string>
     <string name="tasks_undo">Undo</string>
     <string name="tasks_history_title">History</string>
