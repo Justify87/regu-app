@@ -25,12 +25,15 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D018 | Eine Erledigung je Aufgabe und Kalendertag, "zuletzt erledigt" ist der jüngste Eintrag | Rückgängig löscht genau einen Eintrag, der Verlauf entsteht nebenbei |
 | D019 | Schrift Google Sans Flex, fest eingebaut (OFL 1.1, Text in `LICENSES/`) | Vom Nutzer gewählt am 31.12.2026. Eine Datei für alle Stärken und Breiten, macht die APK rund 2 MB größer |
 | D020 | "Zuletzt erledigt" per Heute, Gestern oder Kalender statt als Zahl | Vom Nutzer gewählt am 31.12.2026 |
-| D021 | Übergang ins Detail: Fläche und Inhalt sind getrennt geteilte Elemente (`SharedCard`) | Als ein Element wurde die Karte unterwegs durchsichtig und beide Texte lagen übereinander |
+| D021 | Ersetzt durch D027. Übergang ins Detail: Fläche und Inhalt sind getrennt geteilte Elemente (`SharedCard`) | Als ein Element wurde die Karte unterwegs durchsichtig und beide Texte lagen übereinander |
 | D022 | Kategorie ist ein freier Text an der Aufgabe, höchstens eine (Nutzer, 31.12.2026) | Keine Verwaltung nötig: Ohne Aufgabe verschwindet die Kategorie von selbst |
 | D023 | Import fragt jedes Mal: ersetzen oder hinzufügen (Nutzer, 31.12.2026). In der leeren App ohne Rückfrage | Dort machen beide Wege keinen Unterschied |
 | D024 | Sicherung als JSON mit Versionsnummer, gelesen mit dem `org.json` von Android | Keine neue Bibliothek, Datei bleibt von Hand lesbar |
 | D025 | Startprofil als feste Datei in `app/src/main/baselineProfiles`, ohne das Baseline-Profile-Plugin | Android liest sie von selbst, ein Build-Plugin weniger. Neu aufzeichnen mit `scripts/startprofil.sh` |
 | D026 | Gemessen wird in einer eigenen App "Regu Messung" mit 500 Testaufgaben | Echte Aufgaben auf dem Handy bleiben unberührt |
+| D027 | Ein Blatt über der Liste zum Anlegen und Bearbeiten statt Formular- und Detailseite (Nutzer, 31.12.2026) | Weniger Handgriffe, siehe F1 und F3 in `docs/DESIGN-WISSEN.md`. |
+| D028 | Kleine Kopfzeile und zweizeilige Karten ohne Kategorie statt großer Überschrift (Nutzer, 31.12.2026) | Mehr Aufgaben auf einen Blick, siehe F2 |
+| D029 | Haken erneut antippen nimmt ihn zurück, "Tag nachtragen" im Verlauf (Nutzer, 31.12.2026) | Rückgängig war nach 10 Sekunden weg, Nachtragen überschrieb Einträge, siehe F4 |
 
 ## D009: Temporärer Dev-Schlüssel
 

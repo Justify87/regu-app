@@ -23,7 +23,7 @@ sobald dort eine Datei gelesen wird.
 |---|---|
 | Meilenstein beginnen | `docs/milestones/<ID>.md`, sonst keinen anderen Meilenstein |
 | Fachliche Regel unklar (Dringlichkeit, Ziele) | `SPEC.md` |
-| Oberfläche gestalten | `docs/DESIGN.md` |
+| Oberfläche gestalten | `docs/DESIGN.md` (Aussehen), `docs/DESIGN-WISSEN.md` (Bedienung) |
 | Neues Modul, neue Abhängigkeit, Datenfluss | `ARCHITECTURE.md` |
 | Fehler, Build-Problem, etwas klappt nicht | zuerst `LESSONS.md` nach Stichwort durchsuchen, nicht ganz lesen |
 | "Warum ist das so?" oder etwas umwerfen | `DECISIONS.md` nach ID oder Stichwort durchsuchen |

@@ -29,5 +29,8 @@ internal class RoomTaskRepository(private val dao: TaskDao) : TaskRepository {
     override suspend fun complete(taskId: Long, day: LocalDate): Long? =
         dao.insert(CompletionEntity(taskId = taskId, day = day.toEpochDay())).takeIf { it != -1L }
 
+    override suspend fun uncomplete(taskId: Long, day: LocalDate): Boolean =
+        dao.uncomplete(taskId, day.toEpochDay())
+
     override suspend fun undo(completionId: Long) = dao.deleteCompletion(completionId)
 }

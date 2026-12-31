@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -34,18 +33,19 @@ import io.github.justify87.regu.core.designsystem.DoneMark
 import io.github.justify87.regu.core.designsystem.UrgencyColors
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
-/** Offen: ein Ring. Heute erledigt: gefüllte Form mit Haken. */
+/** Offen: ein Ring. Heute erledigt: gefüllte Form mit Haken, noch einmal antippen nimmt ihn zurück. */
 @Composable
-internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onDone: () -> Unit) {
+internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onToggle: () -> Unit) {
     val description = stringResource(if (done) R.string.tasks_is_done else R.string.tasks_do, title)
+    val takeBack = stringResource(R.string.tasks_take_back)
     val haptics = LocalHapticFeedback.current
     Box(
         modifier = Modifier
             .size(56.dp)
             .clip(CircleShape)
-            .clickable(enabled = !done, role = Role.Button, onClick = {
-                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                onDone()
+            .clickable(role = Role.Button, onClickLabel = takeBack.takeIf { done }, onClick = {
+                haptics.performHapticFeedback(if (done) HapticFeedbackType.ToggleOff else HapticFeedbackType.Confirm)
+                onToggle()
             })
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
@@ -56,7 +56,7 @@ internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onD
 
 @Composable
 internal fun BackButton(onBack: () -> Unit) =
-    RoundButton(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), onBack, Modifier.padding(top = 8.dp))
+    RoundButton(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), onBack)
 
 @Composable
 internal fun RoundButton(
@@ -91,11 +91,11 @@ internal fun UndoSnackbarHost(
     host: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     if (undoable != null) {
-        val text = when (undoable) {
-            is Undoable.Completion -> R.string.tasks_done_message
-            is Undoable.Deletion -> R.string.tasks_deleted_message
+        val message = when (undoable) {
+            is Undoable.Completion -> stringResource(R.string.tasks_done_message, undoable.title)
+            is Undoable.Backfill -> stringResource(R.string.tasks_backfilled_message, undoable.day.asText())
+            is Undoable.Deletion -> stringResource(R.string.tasks_deleted_message, undoable.title)
         }
-        val message = stringResource(text, undoable.title)
         val undo = stringResource(R.string.tasks_undo)
         LaunchedEffect(undoable) {
             val result = host.showSnackbar(message, undo, duration = SnackbarDuration.Long)
@@ -104,6 +104,3 @@ internal fun UndoSnackbarHost(
     }
     SnackbarHost(host)
 }
-
-/** Verbindet die Karte in der Liste mit der großen Karte im Detail. */
-internal fun sharedKey(taskId: Long): String = "Aufgabe $taskId"

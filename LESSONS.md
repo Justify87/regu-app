@@ -26,6 +26,10 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L018 | test | Maestro tippt nach "Speichern" das Falsche an | Das alte Formular blendet noch aus, sein Text ist noch da | Erst `assertNotVisible: "Speichern"`, dann weiter |
 | L019 | pc | Maestro-Teil bricht mit `WindowsPathParser` ab | Der Name des Ablaufs wird zum Ordner, Windows verbietet darin Doppelpunkte | Kein `:` in `name` |
 | L020 | data | KSP: "not a valid name: import" | Room lehnt Kotlin-Schlüsselwörter als Funktionsnamen im Dao ab | Anders nennen, z. B. `importRecords` |
-| L021 | pc | Emulator ist nach dem Start wieder englisch, Abläufe scheitern | Er lädt einen alten Schnappschuss; das Speichern eines neuen ließ ihn abstürzen | Mit `-no-snapshot` starten, dann bleibt die Sprache erhalten |
-| L022 | pc | Emulator taucht nicht in `adb devices` auf | Er wartet auf ein Fenster, das nach einem Absturzbericht fragt | `-crash-report-mode never` |
-| L023 | tempo | Scrollen im Emulator mal 4, mal 8 ms je Bild, bei gleicher App | Der Emulator schwankt je nach Auslastung des PCs | Fassungen abwechselnd messen, gültig nur am Handy (D014) |
+| L021 | ui | Blatt schließt nach dem Umweg über den Verlauf nicht mehr | Navigation 3 (1.2.2) gibt einem Overlay bei der Rückkehr eine Lebensdauer, die nie startet, `collectAsStateWithLifecycle` liefert dann nichts | `LocalLifecycleOwner` der App hineinreichen, siehe `SheetScene.kt` |
+| L022 | ui | Wegwischen verliert Getipptes, `confirmValueChange` hält das Blatt nicht auf | `ModalBottomSheet` merkt sich `onDismissRequest` vom ersten Zeichnen | Aktuellen Stand per `rememberUpdatedState` abfragen, Blatt bei Bedarf mit `show()` zurückholen |
+| L023 | test | Ablauf war grün, obwohl Wegwischen kaputt war | `hideKeyboard` drückt Zurück, manchmal doppelt, und löste die Nachfrage selbst aus | `hideKeyboard` in Blättern weglassen |
+| L024 | ui | `ExtendedFloatingActionButton` hat keinen Namen für Vorlesehilfen | Sein Text wird nicht weitergegeben | Namen zusätzlich als `contentDescription` am Symbol |
+| L025 | pc | Emulator ist nach dem Start wieder englisch, Abläufe scheitern | Er lädt einen alten Schnappschuss; das Speichern eines neuen ließ ihn abstürzen | Mit `-no-snapshot` starten, dann bleibt die Sprache erhalten |
+| L026 | pc | Emulator taucht nicht in `adb devices` auf | Er wartet auf ein Fenster, das nach einem Absturzbericht fragt | `-crash-report-mode never` |
+| L027 | tempo | Scrollen im Emulator mal 4, mal 8 ms je Bild, bei gleicher App | Der Emulator schwankt je nach Auslastung des PCs | Fassungen abwechselnd messen, gültig nur am Handy (D014) |

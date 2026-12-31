@@ -53,6 +53,17 @@ internal interface TaskDao {
     @Query("DELETE FROM completions WHERE id = :id")
     suspend fun deleteCompletion(id: Long)
 
+    @Query("DELETE FROM completions WHERE taskId = :taskId AND day = :day")
+    suspend fun deleteDay(taskId: Long, day: Long)
+
+    /** Der einzige Eintrag bleibt stehen, sonst verschwände die Aufgabe aus [observeAll]. */
+    @Transaction
+    suspend fun uncomplete(taskId: Long, day: Long): Boolean {
+        if (days(taskId).none { it != day }) return false
+        deleteDay(taskId, day)
+        return true
+    }
+
     @Query("DELETE FROM completions WHERE taskId = :taskId AND day >= :day")
     suspend fun deleteDaysFrom(taskId: Long, day: Long)
 

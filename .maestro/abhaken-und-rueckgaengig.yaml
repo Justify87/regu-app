@@ -1,29 +1,27 @@
 # Überfällig steht oben, ist nach dem Abhaken frisch und nach Rückgängig wieder überfällig.
-# Gegenprobe (muss scheitern): maestro test -e UEBERFAELLIG="6 Tage überfällig" <diese Datei>
+# Gegenprobe (muss scheitern): maestro test -e UEBERFAELLIG="6 Tage überfällig.*" <diese Datei>
 # Der Emulator muss auf Deutsch stehen, auch der Kalender richtet sich danach.
 appId: io.github.justify87.regu.dev
 name: Abhaken und Rückgängig
 env:
-  UEBERFAELLIG: ${UEBERFAELLIG || "5 Tage überfällig"}
+  UEBERFAELLIG: ${UEBERFAELLIG || "5 Tage überfällig.*"}
 ---
 - launchApp:
     clearState: true
 
 # Zuerst eine frische Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Fenster putzen"
-- hideKeyboard
 - tapOn: "Speichern"
-- assertVisible: "in 7 Tagen fällig"
+- assertVisible: "in 7 Tagen fällig.*"
 
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Bad putzen"
+- tapOn: "jede Woche"
 - tapOn: "Alle"
 - eraseText: 4
 - inputText: "10"
-- hideKeyboard
+- tapOn: "Zuletzt: heute"
 - tapOn: "Anderer Tag"
 - evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 15); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
 - runFlow:
@@ -44,7 +42,7 @@ env:
 - takeScreenshot: 1-rot-oben
 
 - tapOn: "Bad putzen erledigen"
-- assertVisible: "in 10 Tagen fällig"
+- assertVisible: "in 10 Tagen fällig.*"
 - assertNotVisible: ${UEBERFAELLIG}
 - assertVisible:
     text: "Bad putzen"
@@ -56,15 +54,19 @@ env:
 - assertVisible:
     text: "Bad putzen"
     above: "Fenster putzen"
-- assertNotVisible: "in 10 Tagen fällig"
+- assertNotVisible: "in 10 Tagen fällig.*"
 - takeScreenshot: 3-wieder-rot
 
-# Im Detail abhaken und erst in der Liste zurücknehmen.
-- tapOn: "Bad putzen"
-- assertVisible: "Verlauf"
-- tapOn: "Erledigt"
-- assertVisible: "nach 15 Tagen"
-- takeScreenshot: 4-verlauf
-- tapOn: "Zurück"
-- tapOn: "Rückgängig"
+# Ohne den Hinweis: Haken noch einmal antippen.
+- tapOn: "Bad putzen erledigen"
+- assertVisible: "in 10 Tagen fällig.*"
+- tapOn: "Bad putzen ist heute erledigt"
 - assertVisible: ${UEBERFAELLIG}
+- assertNotVisible: "Rückgängig"
+
+# Ist der Haken der einzige Eintrag, öffnet sich das Bearbeiten.
+- tapOn: "Fenster putzen ist heute erledigt"
+- assertVisible: "Aufgabe bearbeiten"
+- takeScreenshot: 5-einziger-eintrag
+- tapOn: "Schließen"
+- assertVisible: "Fenster putzen ist heute erledigt"

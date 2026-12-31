@@ -1,61 +1,67 @@
-# Bearbeiten ändert die Aufgabe, Löschen lässt sich zurücknehmen, Kategorien filtern die Liste.
-# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS="alle 9 Tage.*" <diese Datei>
+# Bearbeiten ändert die Aufgabe, nichts Getipptes geht verloren, Löschen lässt sich zurücknehmen,
+# Kategorien filtern die Liste.
+# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS=".*alle 9 Tage" <diese Datei>
 appId: io.github.justify87.regu.dev
 name: Bearbeiten, Löschen, Filtern
 env:
-  RHYTHMUS: ${RHYTHMUS || "alle 3 Tage · Garten"}
+  RHYTHMUS: ${RHYTHMUS || ".*alle 3 Tage"}
 ---
 - launchApp:
     clearState: true
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Fenster putzen"
-- hideKeyboard
-- scrollUntilVisible:
-    element: "Speichern"
 - tapOn: "Speichern"
-- assertNotVisible: "Speichern" # Formular ist weg, sonst trifft der nächste Tipp noch dessen Text
+- assertNotVisible: "Speichern" # Blatt ist weg, sonst trifft der nächste Tipp noch dessen Text
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "B"
-- hideKeyboard
-- scrollUntilVisible:
-    element: "Speichern"
 - tapOn: "Speichern"
-- assertNotVisible: "Speichern" # Formular ist weg, sonst trifft der nächste Tipp noch dessen Text
+- assertNotVisible: "Speichern"
 
 - tapOn: "B"
-- tapOn: "Bearbeiten"
+- assertVisible: "Aufgabe bearbeiten"
 - tapOn: "Was ist zu tun.*"
 - inputText: "lumen gießen"
+- tapOn: "jede Woche"
 - tapOn: "Alle"
 - eraseText: 4
 - inputText: "3"
-- hideKeyboard
 - tapOn: "Tage"
-- scrollUntilVisible:
-    element: "Name \\(freiwillig\\)"
-- tapOn: "Name \\(freiwillig\\)"
+- tapOn: "Kategorie"
+- tapOn: "Neu"
 - inputText: "Garten"
-- hideKeyboard
 - takeScreenshot: 1-bearbeiten
-- scrollUntilVisible:
-    element: "Speichern"
 - tapOn: "Speichern"
-- assertNotVisible: "Speichern" # Formular ist weg, sonst trifft der nächste Tipp noch dessen Text
+- assertNotVisible: "Speichern"
 - assertVisible: ${RHYTHMUS}
-- takeScreenshot: 2-detail
 
+# Wegwischen mit ungespeicherter Änderung fragt nach und behält den Text.
+- tapOn: "Blumen gießen"
+- tapOn: "Was ist zu tun.*"
+- inputText: "neu" # landet dort, wo der Finger den Cursor hinsetzt, oft mitten im Wort
+- swipe:
+    from: "Aufgabe bearbeiten"
+    direction: DOWN
+- assertVisible: "Änderungen verwerfen\\?"
+- takeScreenshot: 2-nachfrage
+- tapOn: "Weiter bearbeiten"
+- assertVisible: ".*neu.*"
+- tapOn: "Schließen"
+- tapOn: "Verwerfen"
+- assertNotVisible: "Speichern"
+- assertVisible: "Blumen gießen"
+
+- tapOn: "Blumen gießen"
+- takeScreenshot: 3-blatt
 - tapOn: "Löschen"
 - assertVisible: "Blumen gießen gelöscht"
 - assertNotVisible: "Blumen gießen"
-- takeScreenshot: 3-geloescht
+- takeScreenshot: 4-geloescht
 - tapOn: "Rückgängig"
 - assertVisible: "Blumen gießen"
 
 - tapOn: "Garten"
 - assertNotVisible: "Fenster putzen"
 - assertVisible: "Blumen gießen"
-- takeScreenshot: 4-gefiltert
+- takeScreenshot: 5-gefiltert
 - tapOn: "Alle"
 - assertVisible: "Fenster putzen"

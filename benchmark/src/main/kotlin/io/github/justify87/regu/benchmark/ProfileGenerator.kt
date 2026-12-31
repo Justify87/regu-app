@@ -10,7 +10,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Zeichnet auf, welcher Code bei Start, Scrollen, Detail und Anlegen läuft. Aufruf: scripts/startprofil.sh */
+/** Zeichnet auf, welcher Code bei Start, Scrollen, Blatt und Verlauf läuft. Aufruf: scripts/startprofil.sh */
 @RunWith(AndroidJUnit4::class)
 class ProfileGenerator {
     @get:Rule val rule = BaselineProfileRule()
@@ -29,9 +29,11 @@ class ProfileGenerator {
         repeat(3) { fling(down = false) }
         tap(By.descEndsWith(" erledigen")) // abhaken
         tap(By.textStartsWith("Aufgabe "))
+        tap(By.text("Verlauf"))
         tap(By.desc("Zurück"))
+        tap(By.desc("Schließen"))
         tap(By.desc("Neue Aufgabe"))
-        tap(By.desc("Zurück"))
+        tap(By.desc("Schließen"))
     }
 
     private fun MacrobenchmarkScope.tap(what: BySelector) {

@@ -26,6 +26,12 @@ interface TaskRepository {
     /** Liefert die Kennung für [undo] oder `null`, wenn die Aufgabe an [day] schon erledigt war. */
     suspend fun complete(taskId: Long, day: LocalDate): Long?
 
+    /**
+     * Nimmt die Erledigung an [day] zurück. Liefert `false`, wenn sie der einzige Eintrag ist:
+     * Ohne Eintrag gäbe es keinen Tag, ab dem gerechnet wird.
+     */
+    suspend fun uncomplete(taskId: Long, day: LocalDate): Boolean
+
     /** Nimmt genau diese eine Erledigung zurück. */
     suspend fun undo(completionId: Long)
 }
