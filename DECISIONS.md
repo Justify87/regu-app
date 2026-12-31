@@ -23,6 +23,8 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D016 | Aufgaben aus M01 bekommen beim Update alle 7 Tage, zuletzt erledigt heute | Vom Nutzer gewählt am 31.12.2026. Ändern lässt es sich ab M04 |
 | D017 | Rhythmus in Tagen, Wochen oder Monaten eingeben, gespeichert in Tagen (Monat = 30) | Vom Nutzer gewählt am 31.12.2026. Hält die Rechnung einfach, 12 Monate sind dadurch 360 Tage |
 | D018 | Eine Erledigung je Aufgabe und Kalendertag, "zuletzt erledigt" ist der jüngste Eintrag | Rückgängig löscht genau einen Eintrag, der Verlauf entsteht nebenbei |
+| D019 | Schrift Google Sans Flex, fest eingebaut (OFL 1.1, Text in `LICENSES/`) | Vom Nutzer gewählt am 31.12.2026. Eine Datei für alle Stärken und Breiten, macht die APK rund 2 MB größer |
+| D020 | "Zuletzt erledigt" per Heute, Gestern oder Kalender statt als Zahl | Vom Nutzer gewählt am 31.12.2026 |
 
 ## D009: Temporärer Dev-Schlüssel
 

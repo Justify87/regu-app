@@ -1,14 +1,13 @@
-**Meilenstein:** M02 VERIFIED auf dem Zweig `m02-kernlogik` (31.12.2026), noch nicht in main.
-M03 nicht begonnen.
+**Meilenstein:** M03 in Arbeit auf dem Zweig `m03-design`. M02 ist VERIFIED und in main (PR Nr. 3).
 
-**Umgebung:** Entwickelt wird nur noch am PC. Build, Tests, Lint, Emulator `regu` und beide
-Maestro-Abläufe laufen dort. GitHub dient für Sicherung, CI und die APK.
+**M03, Teil 1 (Aussehen):** Liste, Anlegen, Detail und Kalender sind gestaltet. Screenshots in Hell,
+Dunkel und mit 200 % Schrift liegen dem Nutzer zur Abnahme vor (31.12.2026).
 
 **Offen:**
-- M02 braucht die Freigabe des Nutzers zum Merge.
-- Der Tageswechsel um Mitternacht ist nur im automatischen Test belegt, nicht im Emulator.
-- "Zuletzt erledigt" wird vorerst als "vor … Tagen" eingegeben. Ob ein Kalender kommt, in M03 klären.
+- Abnahme der Screenshots durch den Nutzer.
+- M03, Teil 2 (Bewegung) laut `docs/DESIGN.md`: Haken verformt sich, Haptik, Karte gleitet, Karte
+  wächst ins Detail, "Animationen reduzieren". Noch nichts davon begonnen.
+- Filter-Chips aus `docs/DESIGN.md` kommen erst mit den Kategorien in M04.
 - Rückgängig geht nur, solange die Meldung zu sehen ist (rund 10 Sekunden).
 
-**Nächster Schritt:** M03, siehe `docs/milestones/M03.md`. Erst nach dem Merge und ausdrücklichem
-"Los M03", auf einem neuen Zweig von main.
+**Nächster Schritt:** Nach der Abnahme Teil 2 auf demselben Zweig.

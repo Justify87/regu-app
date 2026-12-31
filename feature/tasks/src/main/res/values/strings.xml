@@ -1,16 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tasks_title">Aufgaben</string>
-    <string name="tasks_empty">Noch keine Aufgaben. Leg oben die erste an.</string>
-    <string name="tasks_new_label">Neue Aufgabe</string>
+    <string name="tasks_empty">Noch keine Aufgaben. Leg mit dem Plus die erste an.</string>
+    <plurals name="tasks_status_overdue">
+        <item quantity="one">%d überfällig</item>
+        <item quantity="other">%d überfällig</item>
+    </plurals>
+    <plurals name="tasks_status_today">
+        <item quantity="one">%d heute fällig</item>
+        <item quantity="other">%d heute fällig</item>
+    </plurals>
+    <string name="tasks_status_fine">Nichts überfällig</string>
+    <string name="tasks_open">Einzelheiten anzeigen</string>
+    <string name="tasks_back">Zurück</string>
+
+    <string name="tasks_new">Neue Aufgabe</string>
+    <string name="tasks_name_label">Was ist zu tun?</string>
     <string name="tasks_save">Speichern</string>
 
+    <string name="tasks_interval_title">Wie oft?</string>
     <string name="tasks_interval_label">Alle</string>
     <string name="tasks_unit_days">Tage</string>
     <string name="tasks_unit_weeks">Wochen</string>
     <string name="tasks_unit_months">Monate</string>
-    <string name="tasks_days_ago_label">Zuletzt erledigt vor … Tagen</string>
-    <string name="tasks_days_ago_hint">0 bedeutet heute</string>
+    <string name="tasks_last_done_title">Zuletzt erledigt</string>
+    <string name="tasks_today">Heute</string>
+    <string name="tasks_yesterday">Gestern</string>
+    <string name="tasks_other_day">Anderer Tag</string>
+    <string name="tasks_pick">Übernehmen</string>
+    <string name="tasks_cancel">Abbrechen</string>
 
     <plurals name="tasks_every_days">
         <item quantity="one">jeden Tag</item>
@@ -36,9 +54,14 @@
     </plurals>
 
     <string name="tasks_done">Erledigt</string>
+    <string name="tasks_done_today">Heute erledigt</string>
+    <string name="tasks_do">%s erledigen</string>
+    <string name="tasks_is_done">%s ist heute erledigt</string>
     <string name="tasks_done_message">%s erledigt</string>
     <string name="tasks_undo">Rückgängig</string>
-    <string name="tasks_history_open">Verlauf anzeigen</string>
-    <string name="tasks_history_title">Verlauf: %s</string>
-    <string name="tasks_history_close">Schließen</string>
+    <string name="tasks_history_title">Verlauf</string>
+    <plurals name="tasks_history_gap">
+        <item quantity="one">nach %d Tag</item>
+        <item quantity="other">nach %d Tagen</item>
+    </plurals>
 </resources>

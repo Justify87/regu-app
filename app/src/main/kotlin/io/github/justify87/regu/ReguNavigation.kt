@@ -2,6 +2,7 @@ package io.github.justify87.regu
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -13,15 +14,18 @@ import io.github.justify87.regu.feature.tasks.tasksEntries
 @Composable
 fun ReguNavigation() {
     val backStack = rememberNavBackStack(TaskListKey)
+    // Doppeltes Antippen öffnet nichts doppelt, und die Liste bleibt immer liegen.
+    val open: (NavKey) -> Unit = { if (backStack.lastOrNull() != it) backStack.add(it) }
+    val back: () -> Unit = { if (backStack.size > 1) backStack.removeLastOrNull() }
     NavDisplay(
         backStack = backStack,
-        onBack = { backStack.removeLastOrNull() },
+        onBack = back,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider {
-            tasksEntries()
+            tasksEntries(onOpen = open, onBack = back)
         },
     )
 }

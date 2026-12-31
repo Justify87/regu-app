@@ -1,57 +1,85 @@
 package io.github.justify87.regu.feature.tasks.list
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import io.github.justify87.regu.core.designsystem.SegmentGap
+import io.github.justify87.regu.core.designsystem.segmentShape
 import io.github.justify87.regu.feature.tasks.R
+import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
+import io.github.justify87.regu.core.designsystem.R as DesignR
 
 @Composable
-internal fun TaskListRoute(viewModel: TaskListViewModel = metroViewModel()) {
+internal fun TaskListRoute(
+    onAddTask: () -> Unit,
+    onOpenTask: (Long) -> Unit,
+    viewModel: TaskListViewModel = metroViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    TaskListScreen(state = state, onAction = viewModel::onAction)
+    TaskListScreen(state, viewModel::onAction, onAddTask, onOpenTask)
 }
 
-/** Bewusst schlicht, nur bedienbar. Das Design kommt in M03. */
 @Composable
-internal fun TaskListScreen(state: TaskListUiState, onAction: (TaskListAction) -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Box(modifier = Modifier.safeDrawingPadding()) {
-            TaskList(state, onAction)
-            if (state is TaskListUiState.Ready) {
-                UndoSnackbar(state.undoable, onAction, Modifier.align(Alignment.BottomCenter))
-                state.history?.let { HistoryDialog(it, onClose = { onAction(TaskListAction.HideHistory) }) }
+internal fun TaskListScreen(
+    state: TaskListUiState,
+    onAction: (TaskListAction) -> Unit,
+    onAddTask: () -> Unit,
+    onOpenTask: (Long) -> Unit,
+) {
+    Scaffold(
+        contentWindowInsets = WindowInsets.safeDrawing,
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAddTask, shape = CircleShape, modifier = Modifier.size(80.dp)) {
+                Icon(
+                    painter = painterResource(DesignR.drawable.ic_add),
+                    contentDescription = stringResource(R.string.tasks_new),
+                    modifier = Modifier.size(32.dp),
+                )
             }
-        }
+        },
+        snackbarHost = {
+            UndoSnackbarHost(
+                undoable = (state as? TaskListUiState.Ready)?.undoable,
+                onUndo = { onAction(TaskListAction.Undo(it)) },
+                onExpired = { onAction(TaskListAction.UndoExpired(it)) },
+            )
+        },
+    ) { insets ->
+        if (state is TaskListUiState.Ready) TaskList(state, onAction, onOpenTask, Modifier.padding(insets))
     }
 }
 
-/** Überschrift und Formular scrollen mit, damit auch bei offener Tastatur alles erreichbar ist. */
 @Composable
-private fun TaskList(state: TaskListUiState, onAction: (TaskListAction) -> Unit) {
+private fun TaskList(
+    state: TaskListUiState.Ready,
+    onAction: (TaskListAction) -> Unit,
+    onOpenTask: (Long) -> Unit,
+    modifier: Modifier,
+) {
     val listState = rememberLazyListState()
     // Sonst läuft die Liste einer Karte hinterher, die beim Abhaken nach unten wandert.
     SideEffect {
@@ -59,44 +87,39 @@ private fun TaskList(state: TaskListUiState, onAction: (TaskListAction) -> Unit)
     }
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(bottom = 88.dp), // Platz für die Meldung mit "Rückgängig"
+        modifier = modifier.fillMaxSize().padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(bottom = 112.dp), // Platz für den Plus-Knopf
+        verticalArrangement = Arrangement.spacedBy(SegmentGap),
     ) {
-        item(key = "title") {
-            Text(stringResource(R.string.tasks_title), style = MaterialTheme.typography.displaySmall)
-        }
-        item(key = "form") { AddTaskForm(onAdd = onAction) }
-        if (state is TaskListUiState.Ready) {
-            if (state.tasks.isEmpty()) item(key = "empty") { Text(stringResource(R.string.tasks_empty)) }
-            items(state.tasks, key = { it.task.id }) { item ->
-                TaskCard(
-                    item = item,
-                    onDone = { onAction(TaskListAction.Complete(item.task)) },
-                    onShowHistory = { onAction(TaskListAction.ShowHistory(item.task)) },
-                )
-            }
+        item(key = "title") { Header(state) }
+        itemsIndexed(state.tasks, key = { _, item -> item.task.id }) { index, item ->
+            TaskCard(
+                item = item,
+                shape = segmentShape(index, state.tasks.size),
+                onDone = { onAction(TaskListAction.Complete(item.task)) },
+                onOpen = { onOpenTask(item.task.id) },
+            )
         }
     }
 }
 
 @Composable
-private fun UndoSnackbar(
-    undoable: UndoableCompletion?,
-    onAction: (TaskListAction) -> Unit,
-    modifier: Modifier,
-) {
-    val host = remember { SnackbarHostState() }
-    if (undoable != null) {
-        val message = stringResource(R.string.tasks_done_message, undoable.title)
-        val undo = stringResource(R.string.tasks_undo)
-        LaunchedEffect(undoable) {
-            val result = host.showSnackbar(message, undo, duration = SnackbarDuration.Long)
-            onAction(
-                if (result == SnackbarResult.ActionPerformed) TaskListAction.Undo(undoable)
-                else TaskListAction.UndoExpired(undoable),
-            )
-        }
+private fun Header(state: TaskListUiState.Ready) {
+    Column(
+        modifier = Modifier.padding(start = 4.dp, top = 40.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(stringResource(R.string.tasks_title), style = MaterialTheme.typography.displayMedium)
+        Text(
+            text = when {
+                state.tasks.isEmpty() -> stringResource(R.string.tasks_empty)
+                state.overdue > 0 -> pluralStringResource(R.plurals.tasks_status_overdue, state.overdue, state.overdue)
+                state.dueToday > 0 ->
+                    pluralStringResource(R.plurals.tasks_status_today, state.dueToday, state.dueToday)
+                else -> stringResource(R.string.tasks_status_fine)
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
-    SnackbarHost(host, modifier)
 }

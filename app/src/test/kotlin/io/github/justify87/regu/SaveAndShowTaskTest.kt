@@ -4,6 +4,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -22,22 +23,30 @@ import org.robolectric.annotation.Config
 class SaveAndShowTaskTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
+    private fun waitFor(text: String) = app.waitUntilExactlyOneExists(hasText(text), 10_000)
+
     @Test
     fun `eine gespeicherte Aufgabe wird abgehakt und wieder zurueckgenommen`() {
         app.waitUntilExactlyOneExists(hasText("Noch keine Aufgaben", substring = true), 10_000)
 
-        app.onNode(hasSetTextAction() and hasText("Neue Aufgabe")).performTextInput("  Staub wischen ")
-        app.onNode(hasSetTextAction() and hasText("Alle")).performTextReplacement("10")
-        app.onNode(hasSetTextAction() and hasText("Zuletzt erledigt", substring = true))
-            .performTextReplacement("15")
-        app.onNodeWithText("Speichern").performClick()
+        app.onNodeWithContentDescription("Neue Aufgabe").performClick()
+        waitFor("Gestern")
+        app.onNode(hasSetTextAction() and hasText("Was ist zu tun?")).performTextInput("  Staub wischen ")
+        app.onNode(hasSetTextAction() and hasText("Alle")).performTextReplacement("1")
+        app.onNodeWithText("Gestern").performScrollTo().performClick()
+        app.onNodeWithText("Speichern").performScrollTo().performClick()
 
-        app.waitUntilExactlyOneExists(hasText("Staub wischen") and hasText("5 Tage überfällig"), 10_000)
+        waitFor("1 heute fällig")
+        waitFor("Staub wischen")
 
-        app.onNodeWithText("Erledigt").performScrollTo().performClick()
-        app.waitUntilExactlyOneExists(hasText("in 10 Tagen fällig"), 10_000)
+        app.onNodeWithContentDescription("Staub wischen erledigen").performClick()
+        waitFor("morgen fällig")
+        waitFor("Nichts überfällig")
 
         app.onNodeWithText("Rückgängig").performClick()
-        app.waitUntilExactlyOneExists(hasText("5 Tage überfällig"), 10_000)
+        waitFor("heute fällig")
+
+        app.onNodeWithText("Staub wischen").performClick()
+        waitFor("Verlauf")
     }
 }
