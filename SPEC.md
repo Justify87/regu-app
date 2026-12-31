@@ -65,7 +65,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 
 | ID | Inhalt | Fertig, wenn | Status |
 |---|---|---|---|
-| M01 | Fundament: Module, feste Versionen, Mini-Weg Speichern bis Anzeigen, CI mit installierbarer APK | CI grün; APK auf dem OnePlus 12 installiert, Aufgabe angelegt, App beendet und neu geöffnet, Aufgabe noch da | IMPLEMENTED (Test auf dem OnePlus 12 offen) |
+| M01 | Fundament: Module, feste Versionen, Mini-Weg Speichern bis Anzeigen, CI mit installierbarer APK | CI grün; APK auf dem OnePlus 12 installiert, Aufgabe angelegt, App beendet und neu geöffnet, Aufgabe noch da | VERIFIED (31.12.2026: CI grün, Test auf dem OnePlus 12 durch den Nutzer) |
 | M02 | Kernlogik: Rhythmus, Dringlichkeit, Sortierung, Abhaken, Rückgängig, Verlauf, Pflicht-Testfälle | Aufgabe "vor 15 Tagen, alle 10 Tage" steht rot ganz oben, nach Abhaken neutral, nach Rückgängig wieder rot | TODO |
 | M03 | Design und Bewegung. Zuerst Screenshots von Liste, Anlegen und Detail in Hell und Dunkel, dann Bewegung | Screenshots und APK abgenommen, auch mit großer Systemschrift lesbar | TODO |
 | M04 | Bearbeiten, Löschen mit Rückgängig, Kategorien als Filter, Export und Import, Deutsch und Englisch | Export, Neuinstallation und Import bringen alle Aufgaben samt Verlauf zurück | TODO |
