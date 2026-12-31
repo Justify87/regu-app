@@ -5,28 +5,20 @@ name: Teil Sichern
 - launchApp:
     clearState: true
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Bad putzen"
-- hideKeyboard
+- tapOn: "Zuletzt: heute"
 - tapOn: "Gestern"
-- scrollUntilVisible:
-    element: "Name \\(freiwillig\\)"
-- tapOn: "Name \\(freiwillig\\)"
+- tapOn: "Kategorie"
+- tapOn: "Neu"
 - inputText: "Haushalt"
-- hideKeyboard
-- scrollUntilVisible:
-    element: "Speichern"
 - tapOn: "Speichern"
 - tapOn: "Bad putzen erledigen"
 - assertVisible: "in 7 Tagen fällig.*"
 
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Reifen wechseln"
-- hideKeyboard
+- tapOn: "jede Woche"
 - tapOn: "Monate"
-- scrollUntilVisible:
-    element: "Speichern"
 - tapOn: "Speichern"
 - assertVisible: "Reifen wechseln"
 

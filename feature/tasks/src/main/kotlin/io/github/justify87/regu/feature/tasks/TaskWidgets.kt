@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -57,7 +56,7 @@ internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onT
 
 @Composable
 internal fun BackButton(onBack: () -> Unit) =
-    RoundButton(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), onBack, Modifier.padding(top = 8.dp))
+    RoundButton(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), onBack)
 
 @Composable
 internal fun RoundButton(
@@ -92,11 +91,11 @@ internal fun UndoSnackbarHost(
     host: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     if (undoable != null) {
-        val text = when (undoable) {
-            is Undoable.Completion -> R.string.tasks_done_message
-            is Undoable.Deletion -> R.string.tasks_deleted_message
+        val message = when (undoable) {
+            is Undoable.Completion -> stringResource(R.string.tasks_done_message, undoable.title)
+            is Undoable.Backfill -> stringResource(R.string.tasks_backfilled_message, undoable.day.asText())
+            is Undoable.Deletion -> stringResource(R.string.tasks_deleted_message, undoable.title)
         }
-        val message = stringResource(text, undoable.title)
         val undo = stringResource(R.string.tasks_undo)
         LaunchedEffect(undoable) {
             val result = host.showSnackbar(message, undo, duration = SnackbarDuration.Long)
@@ -105,6 +104,3 @@ internal fun UndoSnackbarHost(
     }
     SnackbarHost(host)
 }
-
-/** Verbindet die Karte in der Liste mit der großen Karte im Detail. */
-internal fun sharedKey(taskId: Long): String = "Aufgabe $taskId"

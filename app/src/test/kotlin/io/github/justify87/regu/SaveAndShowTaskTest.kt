@@ -7,7 +7,6 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
@@ -30,11 +29,16 @@ class SaveAndShowTaskTest {
         app.waitUntilExactlyOneExists(hasText("Noch keine Aufgaben", substring = true), 10_000)
 
         app.onNodeWithContentDescription("Neue Aufgabe").performClick()
-        waitFor("Gestern")
+        waitFor("Speichern")
         app.onNode(hasSetTextAction() and hasText("Was ist zu tun?")).performTextInput("  Staub wischen ")
+        app.onNodeWithText("jede Woche").performClick()
+        waitFor("Tage")
         app.onNode(hasSetTextAction() and hasText("Alle")).performTextReplacement("1")
-        app.onNodeWithText("Gestern").performScrollTo().performClick()
-        app.onNodeWithText("Speichern").performScrollTo().performClick()
+        app.onNodeWithText("Zuletzt: heute").performClick()
+        waitFor("Gestern")
+        app.onNodeWithText("Gestern").performClick()
+        waitFor("Zuletzt: gestern")
+        app.onNodeWithText("Speichern").performClick()
 
         waitFor("1 heute fällig")
         waitFor("Staub wischen")
@@ -53,15 +57,23 @@ class SaveAndShowTaskTest {
         waitFor("heute fällig · jeden Tag")
 
         app.onNodeWithText("Staub wischen").performClick()
-        waitFor("Verlauf")
+        waitFor("Aufgabe bearbeiten")
+        app.onNodeWithText("Verlauf").performClick()
+        waitFor("Tag nachtragen")
+        app.onNodeWithContentDescription("Zurück").performClick()
 
-        app.onNodeWithContentDescription("Bearbeiten").performClick()
-        waitFor("Name (freiwillig)")
-        app.onNode(hasSetTextAction() and hasText("Name (freiwillig)")).performScrollTo().performTextInput("Haushalt")
-        app.onNodeWithText("Speichern").performScrollTo().performClick()
-        waitFor("jeden Tag · Haushalt")
+        waitFor("Aufgabe bearbeiten")
+        app.onNodeWithText("Kategorie").performClick()
+        waitFor("Neu")
+        app.onNodeWithText("Neu").performClick()
+        waitFor("Neue Kategorie")
+        app.onNode(hasSetTextAction() and hasText("Neue Kategorie")).performTextInput("Haushalt")
+        app.onNodeWithText("Speichern").performClick()
+        waitFor("Haushalt")
 
-        app.onNodeWithContentDescription("Löschen").performClick()
+        app.onNodeWithText("Staub wischen").performClick()
+        waitFor("Löschen")
+        app.onNodeWithText("Löschen").performClick()
         waitFor("Staub wischen gelöscht")
         app.onNodeWithText("Rückgängig").performClick()
         waitFor("Haushalt")

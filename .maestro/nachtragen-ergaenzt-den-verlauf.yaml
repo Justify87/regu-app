@@ -1,0 +1,50 @@
+# Ein nachgetragener Tag kommt zum Verlauf dazu und überschreibt nichts, auch nicht beim Speichern danach.
+# Gegenprobe (muss scheitern): maestro test -e ABSTAND="nach 9 Tagen" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Nachtragen ergänzt den Verlauf
+env:
+  ABSTAND: ${ABSTAND || "nach 1 Tag"}
+---
+- launchApp:
+    clearState: true
+- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 2); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
+- tapOn: "Neue Aufgabe"
+- inputText: "Bad putzen"
+- tapOn: "Zuletzt: heute"
+- tapOn: "Gestern"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern"
+
+- tapOn: "Bad putzen"
+- tapOn: "Verlauf"
+- assertNotVisible: "nach .*"
+- tapOn: "Tag nachtragen"
+- runFlow:
+    when:
+      true: ${output.vormonat}
+    commands:
+      - tapOn: "Zum vorherigen Monat wechseln"
+- tapOn: ${output.tag}
+- tapOn: "Übernehmen"
+- assertVisible: ".* nachgetragen"
+- assertVisible: ${ABSTAND}
+- takeScreenshot: 1-verlauf
+
+- tapOn: "Rückgängig"
+- assertNotVisible: ${ABSTAND}
+
+# Heute abhaken geht hier nicht, aber heute nachtragen. Danach im Blatt etwas anderes speichern.
+- tapOn: "Tag nachtragen"
+- tapOn: "Heute.*"
+- tapOn: "Übernehmen"
+- assertVisible: ${ABSTAND}
+- tapOn: "Zurück"
+- assertVisible: "Zuletzt: heute"
+- tapOn: "jede Woche"
+- tapOn: "Monate"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern"
+- assertVisible: "Bad putzen ist heute erledigt"
+- tapOn: "Bad putzen"
+- tapOn: "Verlauf"
+- assertVisible: ${ABSTAND}

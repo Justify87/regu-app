@@ -1,10 +1,7 @@
-**Meilenstein:** M06 (Liste aufräumen) VERIFIED und vom Nutzer abgenommen (31.12.2026), Merge nach main
-freigegeben (Zweig `m06-liste`, enthält auch `design-wissen`). "Los M07" ist erteilt.
+**Meilenstein:** M07 (Blatt) VERIFIED und vom Nutzer abgenommen (31.12.2026), Merge nach main
+freigegeben (Zweig `m07-blatt`). "Los M05" ist erteilt.
 
-**Geprüft:** Tests, Lint, alle vier Maestro-Abläufe, Gegenprobe zum Abhaken. Im Emulator hell, dunkel
-und mit 200 % Schrift angesehen. 11 Karten sichtbar statt 7 bis 8.
+**Bekannt:** Ein falsch nachgetragener Tag lässt sich nur über "Rückgängig" direkt danach entfernen.
 
-**Pausiert:** M05 auf Zweig `m05-tempo` (nicht in main), Einzelheiten in `docs/STATUS.md` dort.
-Beide Zweige ändern `TaskListScreen.kt`. Nach M07 zusammenführen und das Startprofil neu aufzeichnen.
-
-**Nächster Schritt:** M07 (Blatt), siehe `docs/milestones/M07.md`, auf Zweig `m07-blatt`.
+**Nächster Schritt:** M05 (Tempo) auf Zweig `m05-tempo` wieder aufnehmen: mit M07 zusammenbringen,
+Startprofil neu aufzeichnen, dann Messung am OnePlus 12, nur mit Zustimmung des Nutzers.

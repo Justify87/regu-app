@@ -1,0 +1,58 @@
+package io.github.justify87.regu.feature.tasks
+
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
+/**
+ * Wählt einen Tag bis [latest]. Tage in [taken] sind gesperrt.
+ * Der Kalender rechnet in Millisekunden ab 1970 in UTC. Hier wird daraus sofort ein Kalendertag.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun Calendar(
+    selected: LocalDate?,
+    latest: LocalDate,
+    onPick: (LocalDate) -> Unit,
+    onClose: () -> Unit,
+    taken: Set<LocalDate> = emptySet(),
+) {
+    val dayMillis = ChronoUnit.DAYS.duration.toMillis()
+    val state = rememberDatePickerState(
+        initialSelectedDateMillis = selected?.let { it.toEpochDay() * dayMillis },
+        initialDisplayedMonthMillis = (selected ?: latest).toEpochDay() * dayMillis,
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                val day = LocalDate.ofEpochDay(utcTimeMillis / dayMillis)
+                return day <= latest && day !in taken
+            }
+
+            override fun isSelectableYear(year: Int) = year <= latest.year
+        },
+    )
+    DatePickerDialog(
+        onDismissRequest = onClose,
+        confirmButton = {
+            TextButton(
+                onClick = { state.selectedDateMillis?.let { onPick(LocalDate.ofEpochDay(it / dayMillis)) } },
+                enabled = state.selectedDateMillis != null,
+            ) {
+                Text(stringResource(R.string.tasks_pick))
+            }
+        },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.tasks_cancel)) } },
+    ) {
+        DatePicker(state, modifier = Modifier.verticalScroll(rememberScrollState()))
+    }
+}

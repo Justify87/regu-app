@@ -26,3 +26,7 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L018 | test | Maestro tippt nach "Speichern" das Falsche an | Das alte Formular blendet noch aus, sein Text ist noch da | Erst `assertNotVisible: "Speichern"`, dann weiter |
 | L019 | pc | Maestro-Teil bricht mit `WindowsPathParser` ab | Der Name des Ablaufs wird zum Ordner, Windows verbietet darin Doppelpunkte | Kein `:` in `name` |
 | L020 | data | KSP: "not a valid name: import" | Room lehnt Kotlin-Schlüsselwörter als Funktionsnamen im Dao ab | Anders nennen, z. B. `importRecords` |
+| L021 | ui | Blatt schließt nach dem Umweg über den Verlauf nicht mehr | Navigation 3 (1.2.2) gibt einem Overlay bei der Rückkehr eine Lebensdauer, die nie startet, `collectAsStateWithLifecycle` liefert dann nichts | `LocalLifecycleOwner` der App hineinreichen, siehe `SheetScene.kt` |
+| L022 | ui | Wegwischen verliert Getipptes, `confirmValueChange` hält das Blatt nicht auf | `ModalBottomSheet` merkt sich `onDismissRequest` vom ersten Zeichnen | Aktuellen Stand per `rememberUpdatedState` abfragen, Blatt bei Bedarf mit `show()` zurückholen |
+| L023 | test | Ablauf war grün, obwohl Wegwischen kaputt war | `hideKeyboard` drückt Zurück, manchmal doppelt, und löste die Nachfrage selbst aus | `hideKeyboard` in Blättern weglassen |
+| L024 | ui | `ExtendedFloatingActionButton` hat keinen Namen für Vorlesehilfen | Sein Text wird nicht weitergegeben | Namen zusätzlich als `contentDescription` am Symbol |
