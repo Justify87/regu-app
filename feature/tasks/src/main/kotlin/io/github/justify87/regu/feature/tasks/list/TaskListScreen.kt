@@ -1,5 +1,6 @@
 package io.github.justify87.regu.feature.tasks.list
 
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,6 +48,7 @@ internal fun TaskListRoute(
     viewModel: TaskListViewModel = metroViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    ReportDrawnWhen { state is TaskListUiState.Ready } // Android misst den Start bis hier.
     TaskListScreen(state, viewModel::onAction, onAddTask, onOpenTask)
 }
 
@@ -114,7 +116,7 @@ private fun TaskList(
     ) {
         item(key = "title") { Header(state, onAction) }
         if (state.categories.isNotEmpty()) item(key = "filter") { Filter(state, onAction) }
-        itemsIndexed(state.tasks, key = { _, item -> item.task.id }) { index, item ->
+        itemsIndexed(state.tasks, key = { _, item -> item.task.id }, contentType = { _, _ -> "task" }) { index, item ->
             TaskCard(
                 item = item,
                 shape = segmentShape(index, state.tasks.size),

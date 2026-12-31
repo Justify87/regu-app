@@ -9,6 +9,7 @@
 | `:core:data` | Room-Datenbank, Sicherungsdatei und Kalendertag des Handys, setzt die Schnittstellen um | `:core:domain` |
 | `:core:designsystem` | Theme und eigene Bausteine | nichts |
 | `:feature:tasks` | Bildschirme rund um Aufgaben | `:core:domain`, `:core:designsystem` |
+| `:benchmark` | Misst Start und Scrollen, erzeugt das Startprofil. Nicht Teil der App | `:app` (nur von außen) |
 
 `build-logic` enthält die gemeinsamen Build-Regeln (`regu.*`-Plugins). `scripts/check-rules.sh`
 prüft die Spalte "Darf kennen" automatisch.
@@ -46,6 +47,7 @@ Module für spätere Ideen (Widget, Erinnerungen) nicht vorab leer anlegen.
 |---|---|---|---|
 | `debug` | `io.github.justify87.regu` | lokaler Debug-Schlüssel | Tests am PC |
 | `dev` | `….regu.dev`, "Regu Dev" | aus der CI (D009), lokal Debug-Schlüssel | Ausprobieren, Vorab-Release |
+| `benchmark` | `….regu.benchmark`, "Regu Messung" | lokaler Debug-Schlüssel | Tempo messen, nur am PC gebaut |
 | `release` | `io.github.justify87.regu` | noch keiner | erste echte Version |
 
 ## Emulator und Maestro
