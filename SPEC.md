@@ -49,7 +49,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 |---|---|---|---|
 | M01 | Fundament: Module, feste Versionen, Mini-Weg Speichern bis Anzeigen, CI mit installierbarer APK | CI grün; APK auf dem OnePlus 12 installiert, Aufgabe angelegt, App beendet und neu geöffnet, Aufgabe noch da | VERIFIED (31.12.2026: CI grün, Test auf dem OnePlus 12 durch den Nutzer) |
 | [M02](docs/milestones/M02.md) | Kernlogik | Aufgabe "vor 15 Tagen, alle 10 Tage" steht rot ganz oben, nach Abhaken neutral, nach Rückgängig wieder rot | VERIFIED (31.12.2026: Tests, Maestro-Ablauf mit Gegenprobe und Update alter Daten im Emulator) |
-| [M03](docs/milestones/M03.md) | Design und Bewegung | Screenshots und App abgenommen, auch mit großer Systemschrift lesbar | IMPLEMENTED (Aussehen vom Nutzer abgenommen am 31.12.2026, Abnahme der Bewegungen offen) |
+| [M03](docs/milestones/M03.md) | Design und Bewegung | Screenshots und App abgenommen, auch mit großer Systemschrift lesbar | VERIFIED (31.12.2026: Aussehen und Bewegungen vom Nutzer abgenommen, 200 % Schrift im Emulator geprüft) |
 | [M04](docs/milestones/M04.md) | Alltagstauglich: Bearbeiten, Löschen, Kategorien, Export und Import, Deutsch und Englisch | Export, Neuinstallation und Import bringen alle Aufgaben samt Verlauf zurück | TODO |
 | [M05](docs/milestones/M05.md) | Tempo | Messwerte vorher und nachher liegen vor, kein sichtbares Ruckeln auf dem OnePlus 12 | TODO |
 

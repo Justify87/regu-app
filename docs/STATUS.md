@@ -1,13 +1,11 @@
-**Meilenstein:** M03 IMPLEMENTED auf dem Zweig `m03-design`, noch nicht in main. M02 ist in main.
+**Meilenstein:** M03 VERIFIED (31.12.2026), Merge nach main vom Nutzer freigegeben. M04 ist als
+Nächstes dran, "Los M04" ist erteilt.
 
-**Belegt (31.12.2026):** Tests, Lint und beide Maestro-Abläufe grün. Aussehen vom Nutzer
-abgenommen. Bewegungen im Emulator mit Zwischenbildern geprüft, auch mit abgeschalteten Animationen.
-Vibration laut Systemprotokoll ausgelöst.
+**Umgebung:** Entwickelt wird nur noch am PC. Build, Tests, Lint, Emulator `regu` und beide
+Maestro-Abläufe laufen dort. GitHub dient für Sicherung, CI und die APK.
 
 **Offen:**
-- Abnahme der Bewegungen durch den Nutzer, am besten mit "Regu Dev" auf dem Handy. Danach VERIFIED.
-- Freigabe des Nutzers zum Merge.
 - Wie sich die Vibration anfühlt und ob alles flüssig läuft, zeigt nur das echte Handy (Tempo: M05).
 - Filter-Chips aus `docs/DESIGN.md` kommen mit den Kategorien in M04.
 
-**Nächster Schritt:** Nach Abnahme und Merge M04, siehe `docs/milestones/M04.md`, erst nach "Los M04".
+**Nächster Schritt:** M04, siehe `docs/milestones/M04.md`, auf einem neuen Zweig von main.
