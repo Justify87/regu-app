@@ -1,0 +1,25 @@
+package io.github.justify87.regu.core.data
+
+import androidx.room3.migration.Migration
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
+import java.time.LocalDate
+
+/** Aufgaben aus Version 1 hatten keinen Rhythmus: alle 7 Tage, zuletzt erledigt heute (D016). */
+internal val MIGRATION_1_2 = object : Migration(1, 2) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        val today = LocalDate.now().toEpochDay()
+        connection.execSQL("ALTER TABLE `tasks` ADD COLUMN `intervalDays` INTEGER NOT NULL DEFAULT 7")
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `completions` (" +
+                "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "`taskId` INTEGER NOT NULL, `day` INTEGER NOT NULL, " +
+                "FOREIGN KEY(`taskId`) REFERENCES `tasks`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        connection.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_completions_taskId_day` " +
+                "ON `completions` (`taskId`, `day`)",
+        )
+        connection.execSQL("INSERT INTO `completions` (`taskId`, `day`) SELECT `id`, $today FROM `tasks`")
+    }
+}

@@ -1,0 +1,59 @@
+package io.github.justify87.regu.core.data
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.Task
+import java.io.File
+import java.time.LocalDate
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class MigrationTest {
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    /** Baut die Datenbank genau so auf, wie es die eingecheckte Schemadatei beschreibt. */
+    private fun createDatabase(version: Int, fill: SQLiteDatabase.() -> Unit) {
+        val schema = File("schemas/${ReguDatabase::class.qualifiedName}/$version.json").readText()
+        val json = JSONObject(schema).getJSONObject("database")
+        val file = context.getDatabasePath("regu.db").apply { parentFile!!.mkdirs() }
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
+            val entities = json.getJSONArray("entities")
+            for (i in 0 until entities.length()) {
+                val entity = entities.getJSONObject(i)
+                val sql = entity.getString("createSql")
+                db.execSQL(sql.replace("\${TABLE_NAME}", entity.getString("tableName")))
+            }
+            val setup = json.getJSONArray("setupQueries")
+            for (i in 0 until setup.length()) db.execSQL(setup.getString(i))
+            db.version = version
+            db.fill()
+        }
+    }
+
+    @Test
+    fun `Aufgaben aus Version 1 bekommen alle 7 Tage und gelten als heute erledigt`() = runTest {
+        createDatabase(version = 1) {
+            execSQL("INSERT INTO tasks (id, title) VALUES (1, 'Pflanzen gießen'), (5, 'Fenster putzen')")
+        }
+
+        // Room prüft beim Öffnen selbst, ob der Aufbau nach der Migration stimmt.
+        val database = ReguDatabase.open(context)
+        val repository = RoomTaskRepository(database.taskDao())
+        val today = LocalDate.now()
+
+        assertEquals(
+            listOf(Task(1, "Pflanzen gießen", 7, today), Task(5, "Fenster putzen", 7, today)),
+            repository.tasks.first(),
+        )
+        repository.add("Neu", 10, today)
+        assertEquals(listOf(1L, 5L, 6L), repository.tasks.first().map { it.id })
+        database.close()
+    }
+}

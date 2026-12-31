@@ -4,4 +4,41 @@
     <string name="tasks_empty">Noch keine Aufgaben. Leg oben die erste an.</string>
     <string name="tasks_new_label">Neue Aufgabe</string>
     <string name="tasks_save">Speichern</string>
+
+    <string name="tasks_interval_label">Alle</string>
+    <string name="tasks_unit_days">Tage</string>
+    <string name="tasks_unit_weeks">Wochen</string>
+    <string name="tasks_unit_months">Monate</string>
+    <string name="tasks_days_ago_label">Zuletzt erledigt vor … Tagen</string>
+    <string name="tasks_days_ago_hint">0 bedeutet heute</string>
+
+    <plurals name="tasks_every_days">
+        <item quantity="one">jeden Tag</item>
+        <item quantity="other">alle %d Tage</item>
+    </plurals>
+    <plurals name="tasks_every_weeks">
+        <item quantity="one">jede Woche</item>
+        <item quantity="other">alle %d Wochen</item>
+    </plurals>
+    <plurals name="tasks_every_months">
+        <item quantity="one">jeden Monat</item>
+        <item quantity="other">alle %d Monate</item>
+    </plurals>
+
+    <plurals name="tasks_due_in">
+        <item quantity="one">morgen fällig</item>
+        <item quantity="other">in %d Tagen fällig</item>
+    </plurals>
+    <string name="tasks_due_today">heute fällig</string>
+    <plurals name="tasks_overdue">
+        <item quantity="one">%d Tag überfällig</item>
+        <item quantity="other">%d Tage überfällig</item>
+    </plurals>
+
+    <string name="tasks_done">Erledigt</string>
+    <string name="tasks_done_message">%s erledigt</string>
+    <string name="tasks_undo">Rückgängig</string>
+    <string name="tasks_history_open">Verlauf anzeigen</string>
+    <string name="tasks_history_title">Verlauf: %s</string>
+    <string name="tasks_history_close">Schließen</string>
 </resources>
