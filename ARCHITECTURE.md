@@ -48,6 +48,13 @@ Module für spätere Ideen (Widget, Erinnerungen) nicht vorab leer anlegen.
 | `dev` | `….regu.dev`, "Regu Dev" | aus der CI (D009), lokal Debug-Schlüssel | Ausprobieren, Vorab-Release |
 | `release` | `io.github.justify87.regu` | noch keiner | erste echte Version |
 
+## Emulator und Maestro
+
+Laufen nur am PC, nicht in der CI. Der Emulator `regu` ist x86_64 mit Android 16 (API 36) in der
+Auflösung des OnePlus 12 (1440 x 3168). Maestro bedient darin die Variante `dev` wie ein Nutzer, die
+Abläufe liegen in `.maestro/`. `.mcp.json` bindet den MCP-Server von Maestro an, damit Claude den
+Bildschirm direkt lesen kann. Werkzeuge und Daten liegen unter `E:\Android`.
+
 ## CI
 
 `.github/workflows/build.yml`: Regeln, Tests, Lint, APK bauen, APK prüfen (Signatur, kein

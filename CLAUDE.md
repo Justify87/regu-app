@@ -45,4 +45,11 @@ Am Ende eines Arbeitspakets den Skill `abschluss` ausführen.
 scripts/check-rules.sh                                       # Architektur- und Harness-Regeln
 ./gradlew :core:domain:test testDebugUnitTest :app:lintDebug # Tests und Lint
 ./gradlew :app:assembleDev                                   # APK "Regu Dev"
+
+emulator -avd regu                                           # Emulator starten (im Hintergrund)
+adb -s emulator-5554 install -r app/build/outputs/apk/dev/app-dev.apk
+maestro --device emulator-5554 test --test-output-dir build/maestro .maestro  # alle Abläufe
+adb -s emulator-5554 emu kill                                # Emulator beenden
 ```
+
+Immer `emulator-5554` angeben, damit nie das echte Handy getroffen wird.

@@ -15,3 +15,8 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L007 | cloud | Release oder Secret anlegen: HTTP 403 "not permitted" | Cloud-Sitzungen dürfen das nicht | Über die CI erledigen oder am PC |
 | L008 | cloud | `curl` ohne Anmeldung an api.github.com zeigte trotzdem den privaten Entwurf | Der Proxy der Cloud hängt die Anmeldung an | Öffentliche Sichtbarkeit über github.com prüfen, nicht über die API |
 | L009 | pc | Lokal gebaute "Regu Dev" lässt sich nicht über die von GitHub installieren | Verschiedene Signierschlüssel | Lokal nur im Emulator. Auf dem Handy die APK aus dem Vorab-Release |
+| L010 | pc | `sdkmanager` meldet "Package x86_64 not found", installiert Plattform und Abbild nicht | Windows trennt Argumente an .bat-Dateien am Strichpunkt | `android sdk install platforms/android-37.1`, Namen mit Schrägstrich |
+| L011 | pc | `gradlew.bat` nach dem Klonen sofort geändert, Branchwechsel bricht ab | Lag mit CRLF im Repo, `.gitattributes` erwartet dort LF | `git add --renormalize gradlew.bat` und einchecken |
+| L012 | pc | Android Studio bringt Java 25 mit, Projekt und CI nutzen Java 21 | Neue Studio-Version | Temurin 21 installieren, `JAVA_HOME` darauf setzen, nicht auf `jbr` |
+| L013 | pc | `java`, `adb` und `maestro` in Claude Code nicht gefunden, obwohl installiert | Laufende Programme kennen neue Umgebungsvariablen nicht | Claude-App ganz beenden (auch im Infobereich) und neu öffnen |
+| L014 | build | "Timeout waiting to lock Configuration Cache", Build scheitert nach grünen Aufgaben | Zwei Gradle-Aufrufe liefen gleichzeitig im selben Ordner | Alle Aufgaben in einen Aufruf packen, Gradle verteilt sie selbst |
