@@ -12,7 +12,9 @@ env:
 - takeScreenshot: 1-leer
 
 - tapOn: "Neue Aufgabe"
+- tapOn: "Was ist zu tun.*"
 - inputText: ${AUFGABE}
+- hideKeyboard
 - tapOn: "Speichern"
 - assertVisible: ${AUFGABE}
 - takeScreenshot: 2-angelegt

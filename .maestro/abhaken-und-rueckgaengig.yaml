@@ -1,5 +1,6 @@
 # Überfällig steht oben, ist nach dem Abhaken frisch und nach Rückgängig wieder überfällig.
 # Gegenprobe (muss scheitern): maestro test -e UEBERFAELLIG="6 Tage überfällig" <diese Datei>
+# Der Kalender spricht die Sprache des Emulators (Englisch).
 appId: io.github.justify87.regu.dev
 name: Abhaken und Rückgängig
 env:
@@ -10,31 +11,39 @@ env:
 
 # Zuerst eine frische Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
 - tapOn: "Neue Aufgabe"
+- tapOn: "Was ist zu tun.*"
 - inputText: "Fenster putzen"
 - hideKeyboard
 - tapOn: "Speichern"
 - assertVisible: "in 7 Tagen fällig"
 
 - tapOn: "Neue Aufgabe"
+- tapOn: "Was ist zu tun.*"
 - inputText: "Bad putzen"
 - tapOn: "Alle"
 - eraseText: 4
 - inputText: "10"
-- tapOn: "Zuletzt erledigt vor.*"
-- eraseText: 4
-- inputText: "15"
 - hideKeyboard
+- tapOn: "Anderer Tag"
+- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 15); output.vormonat = d.getMonth() != heute; output.tag = ".*" + ["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear()}
+- runFlow:
+    when:
+      true: ${output.vormonat}
+    commands:
+      - tapOn: "Change to previous month"
+- tapOn: ${output.tag}
+- tapOn: "Übernehmen"
+- takeScreenshot: 0-anlegen
 - tapOn: "Speichern"
 
 - assertVisible: ${UEBERFAELLIG}
+- assertVisible: "1 überfällig"
 - assertVisible:
     text: "Bad putzen"
     above: "Fenster putzen"
 - takeScreenshot: 1-rot-oben
 
-- tapOn:
-    text: "Erledigt"
-    index: 0
+- tapOn: "Bad putzen erledigen"
 - assertVisible: "in 10 Tagen fällig"
 - assertNotVisible: ${UEBERFAELLIG}
 - assertVisible:
@@ -50,6 +59,12 @@ env:
 - assertNotVisible: "in 10 Tagen fällig"
 - takeScreenshot: 3-wieder-rot
 
+# Im Detail abhaken und erst in der Liste zurücknehmen.
 - tapOn: "Bad putzen"
-- assertVisible: "Verlauf: Bad putzen"
+- assertVisible: "Verlauf"
+- tapOn: "Erledigt"
+- assertVisible: "nach 15 Tagen"
 - takeScreenshot: 4-verlauf
+- tapOn: "Zurück"
+- tapOn: "Rückgängig"
+- assertVisible: ${UEBERFAELLIG}

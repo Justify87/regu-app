@@ -19,6 +19,7 @@ fun ReguTheme(
     MaterialExpressiveTheme(
         colorScheme = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context),
         motionScheme = MotionScheme.expressive(),
+        typography = ReguTypography,
         content = content,
     )
 }
