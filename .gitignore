@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+*.iml
+.DS_Store
+local.properties
+captures/
+
+# Signierschlüssel gehören nie ins Repo
+*.jks
+*.keystore
+*.p12

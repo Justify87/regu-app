@@ -1,0 +1,21 @@
+package io.github.justify87.regu.core.data
+
+import android.content.Context
+import androidx.room3.Database
+import androidx.room3.Room
+import androidx.room3.RoomDatabase
+import androidx.sqlite.driver.AndroidSQLiteDriver
+import kotlinx.coroutines.Dispatchers
+
+@Database(entities = [TaskEntity::class], version = 1)
+internal abstract class ReguDatabase : RoomDatabase() {
+    abstract fun taskDao(): TaskDao
+
+    companion object {
+        fun open(context: Context): ReguDatabase =
+            Room.databaseBuilder<ReguDatabase>(context, "regu.db")
+                .setDriver(AndroidSQLiteDriver())
+                .setQueryCoroutineContext(Dispatchers.IO)
+                .build()
+    }
+}

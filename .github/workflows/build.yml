@@ -1,0 +1,72 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+# Nie zwei Läufe gleichzeitig: Sonst könnten zwei verschiedene Dev-Schlüssel entstehen.
+concurrency:
+  group: build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Tests und Lint
+        run: ./gradlew :core:domain:test testDebugUnitTest :app:lintDebug
+
+      - name: Temporären Dev-Schlüssel holen oder erzeugen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/dev-keystore.sh "$RUNNER_TEMP/regu-dev.p12"
+
+      # Jeder Lauf lädt ihn neu hoch und verlängert so die Aufbewahrung um 90 Tage.
+      - name: Dev-Schlüssel aufbewahren
+        uses: actions/upload-artifact@v7
+        with:
+          name: regu-dev-key
+          path: ${{ runner.temp }}/regu-dev.p12
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: APK bauen
+        env:
+          REGU_DEV_KEYSTORE: ${{ runner.temp }}/regu-dev.p12
+          REGU_VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew :app:assembleDev
+
+      - name: APK prüfen
+        run: scripts/check-apk.sh app/build/outputs/apk/dev/app-dev.apk
+
+      - name: APK benennen
+        run: cp app/build/outputs/apk/dev/app-dev.apk "regu-dev-${{ github.run_number }}.apk"
+
+      # archive: false = direkt als .apk statt als ZIP, damit sie sich am Handy öffnen lässt.
+      - name: APK bereitstellen
+        uses: actions/upload-artifact@v7
+        with:
+          path: regu-dev-${{ github.run_number }}.apk
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Berichte bei Fehlern
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: berichte
+          path: "**/build/reports/"
+          retention-days: 7
