@@ -1,0 +1,61 @@
+# Bearbeiten ändert die Aufgabe, Löschen lässt sich zurücknehmen, Kategorien filtern die Liste.
+# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS="alle 9 Tage.*" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Bearbeiten, Löschen, Filtern
+env:
+  RHYTHMUS: ${RHYTHMUS || "alle 3 Tage · Garten"}
+---
+- launchApp:
+    clearState: true
+- tapOn: "Neue Aufgabe"
+- tapOn: "Was ist zu tun.*"
+- inputText: "Fenster putzen"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Speichern"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern" # Formular ist weg, sonst trifft der nächste Tipp noch dessen Text
+- tapOn: "Neue Aufgabe"
+- tapOn: "Was ist zu tun.*"
+- inputText: "B"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Speichern"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern" # Formular ist weg, sonst trifft der nächste Tipp noch dessen Text
+
+- tapOn: "B"
+- tapOn: "Bearbeiten"
+- tapOn: "Was ist zu tun.*"
+- inputText: "lumen gießen"
+- tapOn: "Alle"
+- eraseText: 4
+- inputText: "3"
+- hideKeyboard
+- tapOn: "Tage"
+- scrollUntilVisible:
+    element: "Name \\(freiwillig\\)"
+- tapOn: "Name \\(freiwillig\\)"
+- inputText: "Garten"
+- hideKeyboard
+- takeScreenshot: 1-bearbeiten
+- scrollUntilVisible:
+    element: "Speichern"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern" # Formular ist weg, sonst trifft der nächste Tipp noch dessen Text
+- assertVisible: ${RHYTHMUS}
+- takeScreenshot: 2-detail
+
+- tapOn: "Löschen"
+- assertVisible: "Blumen gießen gelöscht"
+- assertNotVisible: "Blumen gießen"
+- takeScreenshot: 3-geloescht
+- tapOn: "Rückgängig"
+- assertVisible: "Blumen gießen"
+
+- tapOn: "Garten"
+- assertNotVisible: "Fenster putzen"
+- assertVisible: "Blumen gießen"
+- takeScreenshot: 4-gefiltert
+- tapOn: "Alle"
+- assertVisible: "Fenster putzen"

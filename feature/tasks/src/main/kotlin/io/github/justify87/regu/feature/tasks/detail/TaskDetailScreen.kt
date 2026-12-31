@@ -3,6 +3,8 @@ package io.github.justify87.regu.feature.tasks.detail
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +21,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -36,29 +40,35 @@ import io.github.justify87.regu.core.designsystem.urgencyColors
 import io.github.justify87.regu.core.domain.RankedTask
 import io.github.justify87.regu.feature.tasks.BackButton
 import io.github.justify87.regu.feature.tasks.R
+import io.github.justify87.regu.feature.tasks.RoundButton
 import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
 import io.github.justify87.regu.feature.tasks.asText
 import io.github.justify87.regu.feature.tasks.dueText
 import io.github.justify87.regu.feature.tasks.intervalText
 import io.github.justify87.regu.feature.tasks.sharedKey
+import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 @Composable
 internal fun TaskDetailRoute(
     taskId: Long,
+    onEdit: () -> Unit,
     onBack: () -> Unit,
     viewModel: TaskDetailViewModel =
         assistedMetroViewModel<TaskDetailViewModel, TaskDetailViewModel.Factory> { create(taskId) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    TaskDetailScreen(state, viewModel::onAction, onBack)
+    val leave = state is TaskDetailUiState.Gone || (state as? TaskDetailUiState.Ready)?.deleted == true
+    LaunchedEffect(leave) { if (leave) onBack() }
+    TaskDetailScreen(state, viewModel::onAction, onEdit, onBack)
 }
 
 @Composable
 internal fun TaskDetailScreen(
     state: TaskDetailUiState,
     onAction: (TaskDetailAction) -> Unit,
+    onEdit: () -> Unit,
     onBack: () -> Unit,
 ) {
     Scaffold(
@@ -76,7 +86,20 @@ internal fun TaskDetailScreen(
             contentPadding = PaddingValues(bottom = 88.dp),
             verticalArrangement = Arrangement.spacedBy(SegmentGap),
         ) {
-            item(key = "back") { BackButton(onBack) }
+            item(key = "back") {
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BackButton(onBack)
+                    Spacer(Modifier.weight(1f))
+                    if (state is TaskDetailUiState.Ready) {
+                        RoundButton(DesignR.drawable.ic_edit, stringResource(R.string.tasks_edit), onEdit)
+                        RoundButton(
+                            icon = DesignR.drawable.ic_delete,
+                            description = stringResource(R.string.tasks_delete),
+                            onClick = { onAction(TaskDetailAction.Delete(state.item.task)) },
+                        )
+                    }
+                }
+            }
             if (state is TaskDetailUiState.Ready) {
                 item(key = "summary") {
                     Summary(state.item, onDone = { onAction(TaskDetailAction.Complete(state.item.task)) })
@@ -121,7 +144,7 @@ private fun Summary(item: RankedTask, onDone: () -> Unit) {
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(top = 8.dp),
             )
-            Text(intervalText(item.task.intervalDays), style = MaterialTheme.typography.bodyLarge)
+            Text(intervalText(item.task), style = MaterialTheme.typography.bodyLarge)
             Button(
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)

@@ -23,3 +23,10 @@ internal val MIGRATION_1_2 = object : Migration(1, 2) {
         connection.execSQL("INSERT INTO `completions` (`taskId`, `day`) SELECT `id`, $today FROM `tasks`")
     }
 }
+
+/** Kategorien (M04). Vorhandene Aufgaben haben zunächst keine. */
+internal val MIGRATION_2_3 = object : Migration(2, 3) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `tasks` ADD COLUMN `category` TEXT")
+    }
+}

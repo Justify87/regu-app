@@ -1,0 +1,36 @@
+# Export, leere App, Import: Alle Aufgaben samt Verlauf sind wieder da. Danach die Rückfrage beim Import.
+# Mit echter Neuinstallation dazwischen: scripts/neuinstallation.sh
+# Gegenprobe (muss scheitern): maestro test -e ERWARTET="5 Aufgaben" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Sicherung bringt alles zurück
+env:
+  ERWARTET: ${ERWARTET || "In der App sind schon 2 Aufgaben"}
+---
+- evalScript: ${output.datei = "regu-test-" + Date.now() + ".json"}
+- runFlow:
+    file: teile/sichern.yaml
+    env:
+      DATEI: ${output.datei}
+- runFlow:
+    file: teile/einspielen.yaml
+    env:
+      DATEI: ${output.datei}
+
+# Hinzufügen verdoppelt, Ersetzen stellt genau den Stand der Datei her.
+- tapOn: "Mehr"
+- tapOn: "Sicherung einspielen"
+- tapOn: ${output.datei}
+- assertVisible: ".*${ERWARTET}.*"
+- takeScreenshot: 1-rueckfrage
+- tapOn: "Hinzufügen"
+- tapOn: "Mehr"
+- tapOn: "Sicherung einspielen"
+- tapOn: ${output.datei}
+- assertVisible: ".*In der App sind schon 4 Aufgaben.*"
+- tapOn: "Ersetzen"
+- assertVisible:
+    text: "Bad putzen"
+    index: 0
+- assertNotVisible:
+    text: "Bad putzen"
+    index: 1

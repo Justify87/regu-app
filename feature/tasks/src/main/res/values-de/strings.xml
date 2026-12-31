@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasks_title">Aufgaben</string>
+    <string name="tasks_empty">Noch keine Aufgaben. Leg mit dem Plus die erste an.</string>
+    <plurals name="tasks_status_overdue">
+        <item quantity="one">%d überfällig</item>
+        <item quantity="other">%d überfällig</item>
+    </plurals>
+    <plurals name="tasks_status_today">
+        <item quantity="one">%d heute fällig</item>
+        <item quantity="other">%d heute fällig</item>
+    </plurals>
+    <string name="tasks_status_fine">Nichts überfällig</string>
+    <string name="tasks_open">Einzelheiten anzeigen</string>
+    <string name="tasks_back">Zurück</string>
+
+    <string name="tasks_new">Neue Aufgabe</string>
+    <string name="tasks_name_label">Was ist zu tun?</string>
+    <string name="tasks_save">Speichern</string>
+
+    <string name="tasks_interval_title">Wie oft?</string>
+    <string name="tasks_interval_label">Alle</string>
+    <string name="tasks_unit_days">Tage</string>
+    <string name="tasks_unit_weeks">Wochen</string>
+    <string name="tasks_unit_months">Monate</string>
+    <string name="tasks_last_done_title">Zuletzt erledigt</string>
+    <string name="tasks_today">Heute</string>
+    <string name="tasks_yesterday">Gestern</string>
+    <string name="tasks_other_day">Anderer Tag</string>
+    <string name="tasks_pick">Übernehmen</string>
+    <string name="tasks_cancel">Abbrechen</string>
+
+    <plurals name="tasks_every_days">
+        <item quantity="one">jeden Tag</item>
+        <item quantity="other">alle %d Tage</item>
+    </plurals>
+    <plurals name="tasks_every_weeks">
+        <item quantity="one">jede Woche</item>
+        <item quantity="other">alle %d Wochen</item>
+    </plurals>
+    <plurals name="tasks_every_months">
+        <item quantity="one">jeden Monat</item>
+        <item quantity="other">alle %d Monate</item>
+    </plurals>
+
+    <plurals name="tasks_due_in">
+        <item quantity="one">morgen fällig</item>
+        <item quantity="other">in %d Tagen fällig</item>
+    </plurals>
+    <string name="tasks_due_today">heute fällig</string>
+    <plurals name="tasks_overdue">
+        <item quantity="one">%d Tag überfällig</item>
+        <item quantity="other">%d Tage überfällig</item>
+    </plurals>
+
+    <string name="tasks_done">Erledigt</string>
+    <string name="tasks_done_today">Heute erledigt</string>
+    <string name="tasks_do">%s erledigen</string>
+    <string name="tasks_is_done">%s ist heute erledigt</string>
+    <string name="tasks_done_message">%s erledigt</string>
+    <string name="tasks_undo">Rückgängig</string>
+    <string name="tasks_history_title">Verlauf</string>
+    <plurals name="tasks_history_gap">
+        <item quantity="one">nach %d Tag</item>
+        <item quantity="other">nach %d Tagen</item>
+    </plurals>
+
+    <string name="tasks_edit">Bearbeiten</string>
+    <string name="tasks_delete">Löschen</string>
+    <string name="tasks_deleted_message">%s gelöscht</string>
+    <string name="tasks_category_title">Kategorie</string>
+    <string name="tasks_category_label">Name (freiwillig)</string>
+    <string name="tasks_filter_all">Alle</string>
+
+    <string name="tasks_more">Mehr</string>
+    <string name="tasks_backup_create">Sicherung erstellen</string>
+    <string name="tasks_backup_restore">Sicherung einspielen</string>
+    <plurals name="tasks_backup_exported">
+        <item quantity="one">%d Aufgabe gesichert</item>
+        <item quantity="other">%d Aufgaben gesichert</item>
+    </plurals>
+    <plurals name="tasks_backup_imported">
+        <item quantity="one">%d Aufgabe eingespielt</item>
+        <item quantity="other">%d Aufgaben eingespielt</item>
+    </plurals>
+    <string name="tasks_backup_export_failed">Die Sicherung konnte nicht gespeichert werden.</string>
+    <string name="tasks_backup_unreadable">Das ist keine lesbare Regu-Sicherung.</string>
+    <string name="tasks_backup_too_new">Diese Sicherung stammt aus einer neueren Version. Bitte zuerst Regu aktualisieren.</string>
+    <string name="tasks_backup_no_tasks">Die Sicherung enthält keine Aufgaben.</string>
+    <plurals name="tasks_import_in_file">
+        <item quantity="one">Die Datei enthält %d Aufgabe.</item>
+        <item quantity="other">Die Datei enthält %d Aufgaben.</item>
+    </plurals>
+    <plurals name="tasks_import_in_app">
+        <item quantity="one">In der App ist schon %d Aufgabe.</item>
+        <item quantity="other">In der App sind schon %d Aufgaben.</item>
+    </plurals>
+    <string name="tasks_import_explain">Ersetzen löscht alle vorhandenen Aufgaben samt Verlauf. Hinzufügen behält sie.</string>
+    <string name="tasks_import_add">Hinzufügen</string>
+    <string name="tasks_import_replace">Ersetzen</string>
+</resources>

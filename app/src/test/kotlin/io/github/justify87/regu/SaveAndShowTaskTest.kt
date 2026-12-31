@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
 /** Startet die echte App samt Metro, Navigation und Datenbank. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w480dp-h1056dp-xxhdpi")
+@Config(qualifiers = "de-w480dp-h1056dp-xxhdpi")
 class SaveAndShowTaskTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
@@ -48,5 +48,24 @@ class SaveAndShowTaskTest {
 
         app.onNodeWithText("Staub wischen").performClick()
         waitFor("Verlauf")
+
+        app.onNodeWithContentDescription("Bearbeiten").performClick()
+        waitFor("Name (freiwillig)")
+        app.onNode(hasSetTextAction() and hasText("Name (freiwillig)")).performScrollTo().performTextInput("Haushalt")
+        app.onNodeWithText("Speichern").performScrollTo().performClick()
+        waitFor("jeden Tag · Haushalt")
+
+        app.onNodeWithContentDescription("Löschen").performClick()
+        waitFor("Staub wischen gelöscht")
+        app.onNodeWithText("Rückgängig").performClick()
+        waitFor("jeden Tag · Haushalt")
+        app.onNodeWithText("Haushalt").performClick()
+        waitFor("Staub wischen")
+    }
+
+    @Test
+    @Config(qualifiers = "en-w480dp-h1056dp-xxhdpi")
+    fun `auf einem englischen Handy ist die App englisch`() {
+        app.waitUntilExactlyOneExists(hasText("No tasks yet", substring = true), 10_000)
     }
 }

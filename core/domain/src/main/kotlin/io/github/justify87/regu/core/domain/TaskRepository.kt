@@ -10,7 +10,18 @@ interface TaskRepository {
     /** Alle Tage, an denen die Aufgabe erledigt wurde, der jüngste zuerst. */
     fun history(taskId: Long): Flow<List<LocalDate>>
 
-    suspend fun add(title: String, intervalDays: Int, lastDone: LocalDate)
+    suspend fun add(input: TaskInput)
+
+    /**
+     * Ändert eine Aufgabe. Ein anderer Tag bei "zuletzt erledigt" berichtigt den jüngsten Eintrag.
+     * Einträge danach fallen weg, sonst wäre der neue Tag nicht der letzte.
+     */
+    suspend fun update(taskId: Long, input: TaskInput)
+
+    /** Liefert, was [restore] braucht, oder `null`, wenn es die Aufgabe nicht mehr gibt. */
+    suspend fun delete(taskId: Long): DeletedTask?
+
+    suspend fun restore(task: DeletedTask)
 
     /** Liefert die Kennung für [undo] oder `null`, wenn die Aufgabe an [day] schon erledigt war. */
     suspend fun complete(taskId: Long, day: LocalDate): Long?
