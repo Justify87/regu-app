@@ -31,4 +31,12 @@ internal fun intervalText(intervalDays: Int): String {
     return pluralStringResource(text, interval.count, interval.count)
 }
 
+/** Heute und gestern in Worten, sonst das Datum. Für die Mitte eines Satzes, also klein. */
+@Composable
+internal fun dayText(day: LocalDate, today: LocalDate): String = when (day) {
+    today -> stringResource(R.string.tasks_last_done_today)
+    today.minusDays(1) -> stringResource(R.string.tasks_last_done_yesterday)
+    else -> day.asText()
+}
+
 internal fun LocalDate.asText(): String = format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))

@@ -11,19 +11,17 @@ env:
 
 # Zuerst eine frische Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Fenster putzen"
-- hideKeyboard
 - tapOn: "Speichern"
 - assertVisible: "in 7 Tagen fällig.*"
 
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: "Bad putzen"
+- tapOn: "jede Woche"
 - tapOn: "Alle"
 - eraseText: 4
 - inputText: "10"
-- hideKeyboard
+- tapOn: "Zuletzt: heute"
 - tapOn: "Anderer Tag"
 - evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 15); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
 - runFlow:
@@ -68,17 +66,7 @@ env:
 
 # Ist der Haken der einzige Eintrag, öffnet sich das Bearbeiten.
 - tapOn: "Fenster putzen ist heute erledigt"
-- assertVisible: "Zuletzt erledigt"
+- assertVisible: "Aufgabe bearbeiten"
 - takeScreenshot: 5-einziger-eintrag
-- tapOn: "Zurück"
+- tapOn: "Schließen"
 - assertVisible: "Fenster putzen ist heute erledigt"
-
-# Im Detail abhaken und erst in der Liste zurücknehmen.
-- tapOn: "Bad putzen"
-- assertVisible: "Verlauf"
-- tapOn: "Erledigt"
-- assertVisible: "nach 15 Tagen"
-- takeScreenshot: 4-verlauf
-- tapOn: "Zurück"
-- tapOn: "Rückgängig"
-- assertVisible: ${UEBERFAELLIG}

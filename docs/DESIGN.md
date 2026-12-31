@@ -27,7 +27,7 @@ https://github.com/shub39/Grit/tree/master/fastlane/metadata/android/en-US/image
 - `MaterialExpressiveTheme` mit `MotionScheme.expressive()`, Federn statt fester Zeiten.
 - Abhaken: Symbol verformt sich, kurzes haptisches Feedback, Karte wird neutral und gleitet an
   ihren neuen Platz.
-- Antippen: Blatt gleitet von unten über die Liste (D027, ab M07).
+- Antippen: Blatt gleitet von unten über die Liste (D027).
 - Systemeinstellung "Animationen reduzieren" beachten.
 
 ## Schrift

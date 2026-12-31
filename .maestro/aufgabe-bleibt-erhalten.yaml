@@ -11,10 +11,9 @@ env:
 - assertVisible: "Noch keine Aufgaben.*"
 - takeScreenshot: 1-leer
 
+# Anlegen braucht nur zwei Handgriffe: Plus und Speichern. Der Cursor steht schon im Namen.
 - tapOn: "Neue Aufgabe"
-- tapOn: "Was ist zu tun.*"
 - inputText: ${AUFGABE}
-- hideKeyboard
 - tapOn: "Speichern"
 - assertVisible: ${AUFGABE}
 - takeScreenshot: 2-angelegt

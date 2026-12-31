@@ -14,6 +14,7 @@ import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.categories
+import io.github.justify87.regu.feature.tasks.TaskUndo
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,7 +27,7 @@ import kotlinx.coroutines.launch
 sealed interface EditTaskUiState {
     data object Loading : EditTaskUiState
 
-    /** [task] ist `null` beim Anlegen. Bei [finished] schließt sich der Bildschirm. */
+    /** [task] ist `null` beim Anlegen. Bei [finished] schließt sich das Blatt. */
     data class Ready(
         val today: LocalDate,
         val task: Task?,
@@ -37,6 +38,8 @@ sealed interface EditTaskUiState {
 
 sealed interface EditTaskAction {
     data class Save(val input: TaskInput) : EditTaskAction
+
+    data object Delete : EditTaskAction
 }
 
 @AssistedInject
@@ -44,6 +47,7 @@ class EditTaskViewModel(
     @Assisted private val taskId: Long?,
     private val repository: TaskRepository,
     today: Today,
+    private val undo: TaskUndo,
 ) : ViewModel() {
     private val saved = MutableStateFlow(false)
     private var saving = false
@@ -58,6 +62,7 @@ class EditTaskViewModel(
     fun onAction(action: EditTaskAction) {
         when (action) {
             is EditTaskAction.Save -> save(action.input)
+            EditTaskAction.Delete -> delete()
         }
     }
 
@@ -70,6 +75,12 @@ class EditTaskViewModel(
             if (taskId == null) repository.add(clean) else repository.update(taskId, clean)
             saved.value = true
         }
+    }
+
+    /** Ist die Aufgabe weg, schließt sich das Blatt von selbst. */
+    private fun delete() {
+        val task = (uiState.value as? EditTaskUiState.Ready)?.task ?: return
+        viewModelScope.launch { undo.delete(task) }
     }
 
     /** "haushalt" landet bei "Haushalt", statt eine zweite Kategorie anzulegen. */

@@ -50,9 +50,7 @@ import io.github.justify87.regu.core.designsystem.R as DesignR
 
 @Composable
 internal fun TaskListRoute(
-    onAddTask: () -> Unit,
-    onOpenTask: (Long) -> Unit,
-    onEditTask: (Long) -> Unit,
+    onEditTask: (Long?) -> Unit,
     viewModel: TaskListViewModel = metroViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -63,21 +61,20 @@ internal fun TaskListRoute(
             onEditTask(editTask)
         }
     }
-    TaskListScreen(state, viewModel::onAction, onAddTask, onOpenTask)
+    TaskListScreen(state, viewModel::onAction, onEditTask)
 }
 
 @Composable
 internal fun TaskListScreen(
     state: TaskListUiState,
     onAction: (TaskListAction) -> Unit,
-    onAddTask: () -> Unit,
-    onOpenTask: (Long) -> Unit,
+    onEditTask: (Long?) -> Unit,
 ) {
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = { if (state is TaskListUiState.Ready) TopArea(state, onAction) },
         floatingActionButton = {
-            FloatingActionButton(onClick = onAddTask, shape = CircleShape, modifier = Modifier.size(80.dp)) {
+            FloatingActionButton(onClick = { onEditTask(null) }, shape = CircleShape, modifier = Modifier.size(80.dp)) {
                 Icon(
                     painter = painterResource(DesignR.drawable.ic_add),
                     contentDescription = stringResource(R.string.tasks_new),
@@ -98,7 +95,7 @@ internal fun TaskListScreen(
         },
     ) { insets ->
         if (state is TaskListUiState.Ready) {
-            TaskList(state, onAction, onOpenTask, insets)
+            TaskList(state, onAction, onEditTask, insets)
             if (state.pendingImport != null) ImportDialog(state.pendingImport.size, state.total, onAction)
         }
     }
@@ -108,7 +105,7 @@ internal fun TaskListScreen(
 private fun TaskList(
     state: TaskListUiState.Ready,
     onAction: (TaskListAction) -> Unit,
-    onOpenTask: (Long) -> Unit,
+    onEditTask: (Long) -> Unit,
     insets: PaddingValues,
 ) {
     val listState = rememberLazyListState()
@@ -143,7 +140,7 @@ private fun TaskList(
                     val done = item.urgency.elapsedDays == 0L
                     onAction(if (done) TaskListAction.Uncomplete(item.task) else TaskListAction.Complete(item.task))
                 },
-                onOpen = { onOpenTask(item.task.id) },
+                onOpen = { onEditTask(item.task.id) },
                 modifier = Modifier.animateItem(placementSpec = glide),
             )
         }
