@@ -1,0 +1,25 @@
+# Eine angelegte Aufgabe ist nach dem vollständigen Beenden der App noch da.
+# Gegenprobe (muss scheitern): maestro test -e ERWARTET="Gibt es nicht" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Aufgabe bleibt erhalten
+env:
+  AUFGABE: Fenster putzen
+  ERWARTET: ${ERWARTET || "Fenster putzen"}
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Noch keine Aufgaben.*"
+- takeScreenshot: 1-leer
+
+- tapOn: "Neue Aufgabe"
+- inputText: ${AUFGABE}
+- tapOn: "Speichern"
+- assertVisible: ${AUFGABE}
+- takeScreenshot: 2-angelegt
+
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: ${ERWARTET}
+- assertNotVisible: "Noch keine Aufgaben.*"
+- takeScreenshot: 3-nach-neustart

@@ -6,7 +6,15 @@
       "Bash(./gradlew testDebugUnitTest *)",
       "Bash(./gradlew :app:assembleDev)",
       "Bash(scripts/check-rules.sh)",
-      "Bash(scripts/check-rules-test.sh)"
+      "Bash(scripts/check-rules-test.sh)",
+      "Bash(emulator -avd regu)",
+      "Bash(adb devices)",
+      "Bash(adb -s emulator-5554 install -r app/build/outputs/apk/dev/app-dev.apk)",
+      "Bash(adb -s emulator-5554 emu kill)",
+      "Bash(maestro --device emulator-5554 test *)",
+      "mcp__maestro__list_devices",
+      "mcp__maestro__inspect_screen",
+      "mcp__maestro__take_screenshot"
     ],
     "ask": [
       "Bash(gh pr merge *)",

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "maestro": {
+      "command": "cmd",
+      "args": ["/c", "maestro", "mcp", "--no-viewer"],
+      "env": { "MAESTRO_CLI_NO_ANALYTICS": "1" }
+    }
+  }
+}

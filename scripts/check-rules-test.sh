@@ -12,19 +12,32 @@ bad=0
 # Ohne Verstoß muss die Prüfung grün sein, sonst beweist der Rest nichts.
 bash scripts/check-rules.sh
 
-expect_failure() { # erwarteter Text, Befehl für den Verstoß
+check_case() { # erwarteter Text, Befehl für den Verstoß
   local copy
   copy=$(mktemp -d -p "$work")
   tar -xf "$work/base.tar" -C "$copy"
   (cd "$copy" && git init -q && eval "$2" && git add -A 2>/dev/null)
   local output
   if output=$(bash "$root/scripts/check-rules.sh" "$copy" 2>&1); then
-    echo "NICHT ERKANNT: $1"; bad=1
+    echo "NICHT ERKANNT: $1"; return 1
   elif ! grep -qF "$1" <<< "$output"; then
-    echo "FALSCHER GRUND für '$1': $output"; bad=1
+    echo "FALSCHER GRUND für '$1': $output"; return 1
   else
     echo "erkannt: $1"
   fi
+}
+
+# Jeder Fall hat seine eigene Kopie, deshalb laufen je 8 gleichzeitig (unter Windows sonst 1 Minute).
+pids=()
+collect() {
+  local pid
+  for pid in "${pids[@]}"; do wait "$pid" || bad=1; done
+  pids=()
+}
+expect_failure() {
+  check_case "$@" &
+  pids+=("$!")
+  if (( ${#pids[@]} == 8 )); then collect; fi
 }
 
 kt=src/main/kotlin/io/github/justify87/regu
@@ -51,5 +64,6 @@ expect_failure "doppelte ID D001" "echo '| D001 | x | y |' >> DECISIONS.md"
 expect_failure "Verweis auf L999" "echo 'siehe L999' >> SPEC.md"
 expect_failure "Datei fehlt" "rm docs/DESIGN.md"
 
+collect
 (( bad == 0 )) && echo "Alle Prüfungen schlagen an."
 exit "$bad"
