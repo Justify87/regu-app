@@ -2,6 +2,8 @@ package io.github.justify87.regu.core.data
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.Task
+import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.UrgencyLevel
 import io.github.justify87.regu.core.domain.rankedOn
 import java.time.LocalDate
@@ -26,8 +28,8 @@ class TaskPersistenceTest {
 
     @Test
     fun `Aufgaben sind nach dem Schliessen und erneuten Oeffnen noch da`() = runTest {
-        repository.add("Pflanzen gießen", 3, today)
-        repository.add("Fenster putzen", 90, today.minusDays(5))
+        repository.add(TaskInput("Pflanzen gießen", 3, today))
+        repository.add(TaskInput("Fenster putzen", 90, today.minusDays(5)))
         val before = repository.tasks.first()
         database.close()
 
@@ -41,8 +43,8 @@ class TaskPersistenceTest {
 
     @Test
     fun `Abhaken und Rueckgaengig stellt exakt den alten Zustand her`() = runTest {
-        repository.add("Bad putzen", 10, today.minusDays(15))
-        repository.add("Staub wischen", 10, today.minusDays(12))
+        repository.add(TaskInput("Bad putzen", 10, today.minusDays(15)))
+        repository.add(TaskInput("Staub wischen", 10, today.minusDays(12)))
         val before = repository.tasks.first()
         val id = before.first().id
         val historyBefore = repository.history(id).first()
@@ -63,11 +65,60 @@ class TaskPersistenceTest {
 
     @Test
     fun `zweimal am selben Tag abhaken zaehlt nur einmal`() = runTest {
-        repository.add("Bad putzen", 10, today)
+        repository.add(TaskInput("Bad putzen", 10, today))
         val id = repository.tasks.first().single().id
 
         assertNull(repository.complete(id, today))
         assertEquals(listOf(today), repository.history(id).first())
+    }
+
+    @Test
+    fun `Loeschen und Rueckgaengig bringt Aufgabe samt Verlauf unveraendert zurueck`() = runTest {
+        repository.add(TaskInput("Bad putzen", 10, today.minusDays(15), "Haushalt"))
+        repository.add(TaskInput("Staub wischen", 7, today))
+        val before = repository.tasks.first()
+        val id = before.first().id
+        repository.complete(id, today.minusDays(3))
+        val tasksBefore = repository.tasks.first()
+        val historyBefore = repository.history(id).first()
+
+        val deleted = repository.delete(id)!!
+        assertEquals(listOf("Staub wischen"), repository.tasks.first().map { it.title })
+        assertEquals(emptyList<LocalDate>(), repository.history(id).first())
+
+        repository.restore(deleted)
+        assertEquals(tasksBefore, repository.tasks.first())
+        assertEquals(historyBefore, repository.history(id).first())
+        assertNull(repository.delete(999))
+    }
+
+    @Test
+    fun `Bearbeiten ohne neuen Tag laesst den Verlauf in Ruhe`() = runTest {
+        repository.add(TaskInput("Bad", 10, today.minusDays(9)))
+        val id = repository.tasks.first().single().id
+        repository.complete(id, today.minusDays(2))
+
+        repository.update(id, TaskInput("Bad putzen", 14, today.minusDays(2), "Haushalt"))
+
+        assertEquals(
+            Task(id, "Bad putzen", 14, today.minusDays(2), "Haushalt"),
+            repository.tasks.first().single(),
+        )
+        assertEquals(listOf(today.minusDays(2), today.minusDays(9)), repository.history(id).first())
+    }
+
+    @Test
+    fun `ein anderer Tag bei zuletzt erledigt berichtigt den juengsten Eintrag`() = runTest {
+        repository.add(TaskInput("Bad", 10, today.minusDays(20)))
+        val id = repository.tasks.first().single().id
+        repository.complete(id, today.minusDays(10))
+        repository.complete(id, today.minusDays(5))
+
+        repository.update(id, TaskInput("Bad", 10, today.minusDays(1)))
+        assertEquals(listOf(1L, 10L, 20L).map(today::minusDays), repository.history(id).first())
+
+        repository.update(id, TaskInput("Bad", 10, today.minusDays(15)))
+        assertEquals(listOf(15L, 20L).map(today::minusDays), repository.history(id).first())
     }
 
     private fun assertNotNullId(id: Long?): Long {

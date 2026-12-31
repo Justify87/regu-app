@@ -1,8 +1,10 @@
 package io.github.justify87.regu.feature.tasks.list
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,11 +13,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -31,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import io.github.justify87.regu.core.designsystem.SegmentGap
 import io.github.justify87.regu.core.designsystem.segmentShape
+import io.github.justify87.regu.feature.tasks.Choice
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
 import io.github.justify87.regu.core.designsystem.R as DesignR
@@ -64,14 +69,21 @@ internal fun TaskListScreen(
             }
         },
         snackbarHost = {
+            val host = remember { SnackbarHostState() }
+            val ready = state as? TaskListUiState.Ready
+            BackupNoticeEffect(ready?.notice, host, onShown = { onAction(TaskListAction.NoticeShown) })
             UndoSnackbarHost(
-                undoable = (state as? TaskListUiState.Ready)?.undoable,
+                undoable = ready?.undoable,
                 onUndo = { onAction(TaskListAction.Undo(it)) },
                 onExpired = { onAction(TaskListAction.UndoExpired(it)) },
+                host = host,
             )
         },
     ) { insets ->
-        if (state is TaskListUiState.Ready) TaskList(state, onAction, onOpenTask, Modifier.padding(insets))
+        if (state is TaskListUiState.Ready) {
+            TaskList(state, onAction, onOpenTask, Modifier.padding(insets))
+            if (state.pendingImport != null) ImportDialog(state.pendingImport.size, state.total, onAction)
+        }
     }
 }
 
@@ -100,7 +112,8 @@ private fun TaskList(
         contentPadding = PaddingValues(bottom = 112.dp), // Platz für den Plus-Knopf
         verticalArrangement = Arrangement.spacedBy(SegmentGap),
     ) {
-        item(key = "title") { Header(state) }
+        item(key = "title") { Header(state, onAction) }
+        if (state.categories.isNotEmpty()) item(key = "filter") { Filter(state, onAction) }
         itemsIndexed(state.tasks, key = { _, item -> item.task.id }) { index, item ->
             TaskCard(
                 item = item,
@@ -114,15 +127,23 @@ private fun TaskList(
 }
 
 @Composable
-private fun Header(state: TaskListUiState.Ready) {
+private fun Header(state: TaskListUiState.Ready, onAction: (TaskListAction) -> Unit) {
+    Row(modifier = Modifier.padding(start = 4.dp, top = 40.dp, bottom = 24.dp)) {
+        Titles(state, Modifier.weight(1f))
+        BackupMenu(state.today, canExport = state.total > 0, onAction)
+    }
+}
+
+@Composable
+private fun Titles(state: TaskListUiState.Ready, modifier: Modifier) {
     Column(
-        modifier = Modifier.padding(start = 4.dp, top = 40.dp, bottom = 24.dp),
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(stringResource(R.string.tasks_title), style = MaterialTheme.typography.displayMedium)
         Text(
             text = when {
-                state.tasks.isEmpty() -> stringResource(R.string.tasks_empty)
+                state.total == 0 -> stringResource(R.string.tasks_empty)
                 state.overdue > 0 -> pluralStringResource(R.plurals.tasks_status_overdue, state.overdue, state.overdue)
                 state.dueToday > 0 ->
                     pluralStringResource(R.plurals.tasks_status_today, state.dueToday, state.dueToday)
@@ -131,5 +152,21 @@ private fun Header(state: TaskListUiState.Ready) {
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+@Composable
+private fun Filter(state: TaskListUiState.Ready, onAction: (TaskListAction) -> Unit) {
+    Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Choice(stringResource(R.string.tasks_filter_all), selected = state.category == null) {
+            onAction(TaskListAction.Filter(null))
+        }
+        state.categories.forEach { name ->
+            val selected = name == state.category
+            Choice(name, selected) { onAction(TaskListAction.Filter(if (selected) null else name)) }
+        }
     }
 }

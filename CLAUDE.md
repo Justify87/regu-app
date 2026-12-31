@@ -49,7 +49,9 @@ scripts/check-rules.sh                                       # Architektur- und 
 emulator -avd regu                                           # Emulator starten (im Hintergrund)
 adb -s emulator-5554 install -r app/build/outputs/apk/dev/app-dev.apk
 maestro --device emulator-5554 test --test-output-dir build/maestro .maestro  # alle Abläufe
+scripts/neuinstallation.sh                                   # sichern, neu installieren, einspielen
 adb -s emulator-5554 emu kill                                # Emulator beenden
 ```
 
 Immer `emulator-5554` angeben, damit nie das echte Handy getroffen wird.
+Der Emulator steht auf Deutsch, die Maestro-Abläufe erwarten deutsche Texte.

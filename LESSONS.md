@@ -23,3 +23,6 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L015 | pc | Emulator bricht ab: "Inconsistent display size", `skin.name` passt nicht zu `hw.lcd` | Die `config.ini` des Emulators hatte noch die Größe des Pixel 8 Pro | In `E:\Android\avd\regu.avd\config.ini` `hw.lcd.width=1440` und `hw.lcd.height=3168` setzen |
 | L016 | ui | Liste würde einer Karte nachlaufen, die beim Abhaken nach unten wandert | `LazyColumn` hält sich am Schlüssel der ersten sichtbaren Karte fest | `requestScrollToItem` in einem `SideEffect`, siehe `TaskListScreen.kt` |
 | L017 | test | Maestro ändert das Datum im Textfeld des Material-Kalenders nicht, `eraseText` löscht nichts | Nach dem Antippen steht der Cursor am Anfang des Feldes | Den Tag im Kalenderblatt antippen, siehe `abhaken-und-rueckgaengig.yaml` |
+| L018 | test | Maestro tippt nach "Speichern" das Falsche an | Das alte Formular blendet noch aus, sein Text ist noch da | Erst `assertNotVisible: "Speichern"`, dann weiter |
+| L019 | pc | Maestro-Teil bricht mit `WindowsPathParser` ab | Der Name des Ablaufs wird zum Ordner, Windows verbietet darin Doppelpunkte | Kein `:` in `name` |
+| L020 | data | KSP: "not a valid name: import" | Room lehnt Kotlin-Schlüsselwörter als Funktionsnamen im Dao ab | Anders nennen, z. B. `importRecords` |

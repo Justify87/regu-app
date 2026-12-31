@@ -1,16 +1,21 @@
 package io.github.justify87.regu.feature.tasks
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -50,21 +55,47 @@ internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onD
 }
 
 @Composable
-internal fun BackButton(onBack: () -> Unit) {
-    FilledTonalIconButton(onClick = onBack, modifier = Modifier.padding(top = 8.dp).size(48.dp)) {
-        Icon(painterResource(DesignR.drawable.ic_back), stringResource(R.string.tasks_back))
+internal fun BackButton(onBack: () -> Unit) =
+    RoundButton(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), onBack, Modifier.padding(top = 8.dp))
+
+@Composable
+internal fun RoundButton(
+    @DrawableRes icon: Int,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FilledTonalIconButton(onClick = onClick, modifier = modifier.size(48.dp)) {
+        Icon(painterResource(icon), description)
+    }
+}
+
+/** Verändert beim Auswählen die Form, nicht nur die Farbe. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun Choice(text: String, selected: Boolean, onSelect: () -> Unit) {
+    ToggleButton(
+        checked = selected,
+        onCheckedChange = { onSelect() },
+        modifier = Modifier.heightIn(min = 48.dp),
+    ) {
+        Text(text)
     }
 }
 
 @Composable
 internal fun UndoSnackbarHost(
-    undoable: UndoableCompletion?,
-    onUndo: (UndoableCompletion) -> Unit,
-    onExpired: (UndoableCompletion) -> Unit,
+    undoable: Undoable?,
+    onUndo: (Undoable) -> Unit,
+    onExpired: (Undoable) -> Unit,
+    host: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    val host = remember { SnackbarHostState() }
     if (undoable != null) {
-        val message = stringResource(R.string.tasks_done_message, undoable.title)
+        val text = when (undoable) {
+            is Undoable.Completion -> R.string.tasks_done_message
+            is Undoable.Deletion -> R.string.tasks_deleted_message
+        }
+        val message = stringResource(text, undoable.title)
         val undo = stringResource(R.string.tasks_undo)
         LaunchedEffect(undoable) {
             val result = host.showSnackbar(message, undo, duration = SnackbarDuration.Long)

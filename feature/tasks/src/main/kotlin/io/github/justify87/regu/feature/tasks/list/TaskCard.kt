@@ -45,7 +45,7 @@ internal fun TaskCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(item.task.title, style = MaterialTheme.typography.titleLarge)
                 Text(dueText(item.urgency), style = MaterialTheme.typography.bodyLarge)
-                Text(intervalText(item.task.intervalDays), style = MaterialTheme.typography.bodyMedium)
+                Text(intervalText(item.task), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

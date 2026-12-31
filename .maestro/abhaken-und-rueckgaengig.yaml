@@ -1,6 +1,6 @@
 # Überfällig steht oben, ist nach dem Abhaken frisch und nach Rückgängig wieder überfällig.
 # Gegenprobe (muss scheitern): maestro test -e UEBERFAELLIG="6 Tage überfällig" <diese Datei>
-# Der Kalender spricht die Sprache des Emulators (Englisch).
+# Der Emulator muss auf Deutsch stehen, auch der Kalender richtet sich danach.
 appId: io.github.justify87.regu.dev
 name: Abhaken und Rückgängig
 env:
@@ -25,12 +25,12 @@ env:
 - inputText: "10"
 - hideKeyboard
 - tapOn: "Anderer Tag"
-- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 15); output.vormonat = d.getMonth() != heute; output.tag = ".*" + ["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear()}
+- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 15); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
 - runFlow:
     when:
       true: ${output.vormonat}
     commands:
-      - tapOn: "Change to previous month"
+      - tapOn: "Zum vorherigen Monat wechseln"
 - tapOn: ${output.tag}
 - tapOn: "Übernehmen"
 - takeScreenshot: 0-anlegen

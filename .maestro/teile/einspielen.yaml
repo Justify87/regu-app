@@ -1,0 +1,18 @@
+# Spielt ${DATEI} in die leere App ein und prüft Aufgaben, Kategorie, Rhythmus und Verlauf.
+appId: io.github.justify87.regu.dev
+name: Teil Einspielen
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Noch keine Aufgaben.*"
+- tapOn: "Mehr"
+- tapOn: "Sicherung einspielen"
+- tapOn: ${DATEI}
+- assertVisible: "2 Aufgaben eingespielt"
+- assertVisible: "Reifen wechseln"
+- assertVisible: "alle 7 Monate"
+- tapOn: "Bad putzen"
+- assertVisible: "jede Woche · Haushalt"
+- assertVisible: "Heute erledigt"
+- assertVisible: "nach 1 Tag"
+- tapOn: "Zurück"

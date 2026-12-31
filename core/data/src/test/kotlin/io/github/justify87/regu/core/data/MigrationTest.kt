@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import io.github.justify87.regu.core.domain.Task
+import io.github.justify87.regu.core.domain.TaskInput
 import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
@@ -29,6 +30,11 @@ class MigrationTest {
                 val entity = entities.getJSONObject(i)
                 val sql = entity.getString("createSql")
                 db.execSQL(sql.replace("\${TABLE_NAME}", entity.getString("tableName")))
+                val indices = entity.optJSONArray("indices") ?: continue
+                for (n in 0 until indices.length()) {
+                    val index = indices.getJSONObject(n).getString("createSql")
+                    db.execSQL(index.replace("\${TABLE_NAME}", entity.getString("tableName")))
+                }
             }
             val setup = json.getJSONArray("setupQueries")
             for (i in 0 until setup.length()) db.execSQL(setup.getString(i))
@@ -52,8 +58,26 @@ class MigrationTest {
             listOf(Task(1, "Pflanzen gießen", 7, today), Task(5, "Fenster putzen", 7, today)),
             repository.tasks.first(),
         )
-        repository.add("Neu", 10, today)
+        repository.add(TaskInput("Neu", 10, today))
         assertEquals(listOf(1L, 5L, 6L), repository.tasks.first().map { it.id })
+        database.close()
+    }
+
+    @Test
+    fun `Aufgaben aus Version 2 behalten Rhythmus und Verlauf`() = runTest {
+        createDatabase(version = 2) {
+            execSQL("INSERT INTO tasks (id, title, intervalDays) VALUES (3, 'Bad putzen', 10)")
+            execSQL("INSERT INTO completions (taskId, day) VALUES (3, 20000), (3, 20012)")
+        }
+
+        val database = ReguDatabase.open(context)
+        val repository = RoomTaskRepository(database.taskDao())
+
+        assertEquals(
+            listOf(Task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), category = null)),
+            repository.tasks.first(),
+        )
+        assertEquals(listOf(20012L, 20000L).map(LocalDate::ofEpochDay), repository.history(3).first())
         database.close()
     }
 }
