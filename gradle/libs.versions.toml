@@ -1,0 +1,55 @@
+# Alle Versionen stehen fest hier. Keine "+"-Versionen.
+[versions]
+compileSdk = "37"
+compileSdkMinor = "1" # Compose 1.13.1 verlangt mindestens 37.1
+targetSdk = "37"
+minSdk = "33"
+# Neueste Android-Version, die Robolectric für Tests am PC nachbildet
+testSdk = "36"
+
+agp = "9.5.3"
+kotlin = "2.5.0"
+ksp = "2.3.16"
+metro = "1.6.1"
+composeBom = "2026.12.00" # enthält Material 3 1.5.0 (stabil), siehe D005
+navigation3 = "1.2.2"
+lifecycle = "2.11.1"
+activity = "1.13.1"
+room3 = "3.0.3"
+sqlite = "2.7.1"
+coroutines = "1.11.0"
+
+junit = "4.13.2"
+robolectric = "4.18.1"
+androidxTestCore = "1.7.0"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
+androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
+androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "sqlite" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+junit = { module = "junit:junit", version.ref = "junit" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+metrox-android = { module = "dev.zacsweers.metro:metrox-android", version.ref = "metro" }
+metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+
+# Gradle-Plugins, die build-logic in den Modulen anwendet
+plugin-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+plugin-compose = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+plugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+plugin-ksp = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
+plugin-metro = { module = "dev.zacsweers.metro:gradle-plugin", version.ref = "metro" }
+plugin-room3 = { module = "androidx.room3:room3-gradle-plugin", version.ref = "room3" }
+plugin-serialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }

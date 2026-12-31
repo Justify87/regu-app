@@ -1,0 +1,61 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: write # für das Vorab-Release und den Entwurf mit dem Dev-Schlüssel
+
+# Nie zwei Läufe gleichzeitig: Sonst könnten zwei verschiedene Dev-Schlüssel entstehen.
+concurrency:
+  group: build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Architektur- und Harness-Regeln
+        run: scripts/check-rules.sh && scripts/check-rules-test.sh
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Tests und Lint
+        run: ./gradlew :core:domain:test testDebugUnitTest :app:lintDebug
+
+      - name: Temporären Dev-Schlüssel holen oder erzeugen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/dev-keystore.sh "$RUNNER_TEMP/regu-dev.p12"
+
+      - name: APK bauen
+        env:
+          REGU_DEV_KEYSTORE: ${{ runner.temp }}/regu-dev.p12
+          REGU_VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew :app:assembleDev
+
+      - name: APK prüfen
+        run: scripts/check-apk.sh app/build/outputs/apk/dev/app-dev.apk
+
+      - name: Vorab-Release "Regu Dev" aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-dev.sh app/build/outputs/apk/dev/app-dev.apk
+
+      # Darf scheitern: Der Actions-Speicher des Kontos kann voll sein.
+      - name: Berichte bei Fehlern
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: berichte
+          path: "**/build/reports/"
+          retention-days: 3

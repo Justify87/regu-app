@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasks_title">Aufgaben</string>
+    <string name="tasks_empty">Noch keine Aufgaben. Leg oben die erste an.</string>
+    <string name="tasks_new_label">Neue Aufgabe</string>
+    <string name="tasks_save">Speichern</string>
+</resources>

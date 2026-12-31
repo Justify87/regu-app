@@ -1,0 +1,57 @@
+# Regu: Spezifikation
+
+Stand der Versionen und Quellen: 31.12.2026
+
+## Ziel
+
+Eine schlanke, sehr flüssige Android-App für Dinge, die **regelmäßig, aber ohne festen Termin**
+anfallen. Vorbild ist die eingestellte App "Regularly".
+
+**Kern:** Überfällige Aufgaben wechseln langsam die Farbe von Gelb über Orange zu Rot. So ist auf
+einen Blick klar, was am dringendsten ist.
+
+**Nicht-Ziele für Version 1:** Konto, Cloud, Werbung, Tracking, iOS, Desktop, feste
+Kalendertermine, Unteraufgaben, Rust. Die App bekommt keine Internet-Berechtigung.
+
+Zielgerät: OnePlus 12. `minSdk 33`, `targetSdk 37`, `compileSdk 37.1`.
+
+## Dringlichkeit
+
+`Dringlichkeit = Tage seit letzter Erledigung / Rhythmus in Tagen`
+
+| Dringlichkeit | Farbe | Beispiel: alle 10 Tage |
+|---|---|---|
+| unter 100 % | neutral (Farbe des Themes) | bis Tag 9 |
+| 100 % | Gelb | Tag 10 |
+| 125 % | Orange | ab Tag 13 |
+| 150 % und mehr | Rot | ab Tag 15 |
+
+- Zwischen den Stufen fließt die Farbe weich über. Die Schwellen stehen an **einer** Stelle im Code.
+- Sortierung: höchste Dringlichkeit oben.
+- Beim Abhaken startet der Rhythmus ab dem Erledigungstag neu, egal ob früh oder spät.
+- Gerechnet wird in Kalendertagen der Zeitzone des Handys. Um Mitternacht aktualisiert sich die Anzeige.
+- Neue Aufgabe: "Zuletzt erledigt" ist wählbar, Standard ist heute.
+- Farbe ist nie das einzige Signal. Auf jeder Karte steht auch Text, z. B. "3 Tage überfällig".
+
+Pflicht-Testfälle:
+
+1. Wöchentlich, 4 Tage zu spät (11/7, rund 157 %) steht **über** jährlich, 1 Woche zu spät
+   (372/365, rund 102 %).
+2. Alle 10 Tage: Tag 9 neutral, Tag 10 gelb, Tag 13 mindestens orange, Tag 15 rot.
+3. Sommer-/Winterzeit und Zeitzonenwechsel verändern die Tageszahl nicht falsch.
+4. Abhaken und Rückgängig stellt exakt den alten Zustand her.
+
+## Meilensteine
+
+Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
+
+| ID | Inhalt | Fertig, wenn | Status |
+|---|---|---|---|
+| M01 | Fundament: Module, feste Versionen, Mini-Weg Speichern bis Anzeigen, CI mit installierbarer APK | CI grün; APK auf dem OnePlus 12 installiert, Aufgabe angelegt, App beendet und neu geöffnet, Aufgabe noch da | VERIFIED (31.12.2026: CI grün, Test auf dem OnePlus 12 durch den Nutzer) |
+| [M02](docs/milestones/M02.md) | Kernlogik | Aufgabe "vor 15 Tagen, alle 10 Tage" steht rot ganz oben, nach Abhaken neutral, nach Rückgängig wieder rot | TODO |
+| [M03](docs/milestones/M03.md) | Design und Bewegung | Screenshots und App abgenommen, auch mit großer Systemschrift lesbar | TODO |
+| [M04](docs/milestones/M04.md) | Alltagstauglich: Bearbeiten, Löschen, Kategorien, Export und Import, Deutsch und Englisch | Export, Neuinstallation und Import bringen alle Aufgaben samt Verlauf zurück | TODO |
+| [M05](docs/milestones/M05.md) | Tempo | Messwerte vorher und nachher liegen vor, kein sichtbares Ruckeln auf dem OnePlus 12 | TODO |
+
+Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
+Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).
