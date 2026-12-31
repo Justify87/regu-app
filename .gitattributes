@@ -1,0 +1,7 @@
+# Einheitliche Zeilenenden, sonst laufen gradlew und die Skripte unter Windows nicht zuverlässig.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.webp binary
+*.ttf binary

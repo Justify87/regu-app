@@ -19,6 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Architektur- und Harness-Regeln
+        run: scripts/check-rules.sh && scripts/check-rules-test.sh
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

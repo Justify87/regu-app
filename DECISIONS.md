@@ -1,5 +1,8 @@
 # Entscheidungen
 
+Zum Durchsuchen nach ID oder Stichwort. Eine Zeile je Entscheidung, neue unten. Überholte Einträge
+bleiben stehen und bekommen "ersetzt durch Dxxx".
+
 | ID | Entscheidung | Grund |
 |---|---|---|
 | D001 | Kotlin ohne Rust | Eine To-do-App rechnet kaum, Rust macht jedes Feature aufwendiger |
@@ -14,6 +17,9 @@
 | D010 | Keine Cloud-Sicherung durch Android, Umzug von Handy zu Handy erlaubt | Cloud ist kein Ziel. Export und Import kommen in M04 |
 | D011 | Gebaut wird gegen Android 37.1 statt 37.0 | Compose 1.13.1 verlangt es. `targetSdk 37` und `minSdk 33` bleiben |
 | D012 | APK als fortlaufendes Vorab-Release `dev` statt als Actions-Artefakt | Der Actions-Speicher des Kontos war voll. Fester Link fürs Handy, vom Nutzer freigegeben am 31.12.2026. Gilt nicht für echte Releases |
+| D013 | Google-Skills einzeln lesen statt als Plugin installieren (Vorschlag) | Das Plugin lädt in jeder Sitzung rund 30.000 Zeichen Beschreibungen, auch für Auto, TV und Brillen. Die passende Datei steht im jeweiligen Meilenstein |
+| D014 | Tests im Emulator mit Maestro, OnePlus 12 erst wieder in M05 | Wiederholbar und ohne Handarbeit. Nur Tempo und Haptik brauchen das echte Gerät |
+| D015 | Regeln laden nach Pfad (`.claude/rules/`), Lehren und Entscheidungen werden durchsucht statt gelesen | Der Kontext bleibt klein, auch wenn das Projekt wächst |
 
 ## D009: Temporärer Dev-Schlüssel
 

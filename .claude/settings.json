@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew :core:domain:test *)",
+      "Bash(./gradlew testDebugUnitTest *)",
+      "Bash(./gradlew :app:assembleDev)",
+      "Bash(scripts/check-rules.sh)",
+      "Bash(scripts/check-rules-test.sh)"
+    ],
+    "ask": [
+      "Bash(gh pr merge *)",
+      "Bash(gh release *)",
+      "Bash(git push --force *)"
+    ],
+    "deny": [
+      "Read(**/*.p12)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)"
+    ]
+  }
+}
