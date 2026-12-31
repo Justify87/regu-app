@@ -19,7 +19,7 @@ import kotlinx.coroutines.withContext
 sealed interface Undoable {
     val title: String
 
-    data class Completion(val completionId: Long, override val title: String) : Undoable
+    data class Completion(val completionId: Long, val taskId: Long, override val title: String) : Undoable
 
     data class Deletion(val task: DeletedTask) : Undoable {
         override val title: String get() = task.record.title
@@ -35,7 +35,15 @@ class TaskUndo(private val repository: TaskRepository, private val today: Today)
 
     suspend fun complete(task: Task) {
         val id = repository.complete(task.id, today.observe().first()) ?: return
-        _undoable.value = Undoable.Completion(id, task.title)
+        _undoable.value = Undoable.Completion(id, task.id, task.title)
+    }
+
+    /** Nimmt den heutigen Haken zurück. `false`, wenn er der einzige Eintrag der Aufgabe ist. */
+    suspend fun uncomplete(task: Task): Boolean {
+        val done = repository.uncomplete(task.id, today.observe().first())
+        // Sonst böte der Hinweis noch an, was schon geschehen ist.
+        if (done) _undoable.update { if (it is Undoable.Completion && it.taskId == task.id) null else it }
+        return done
     }
 
     /** Das Detail schließt sich beim Löschen. Das darf das Merken für Rückgängig nicht abbrechen. */

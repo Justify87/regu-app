@@ -57,6 +57,7 @@
     <string name="tasks_done_today">Heute erledigt</string>
     <string name="tasks_do">%s erledigen</string>
     <string name="tasks_is_done">%s ist heute erledigt</string>
+    <string name="tasks_take_back">Haken zurücknehmen</string>
     <string name="tasks_done_message">%s erledigt</string>
     <string name="tasks_undo">Rückgängig</string>
     <string name="tasks_history_title">Verlauf</string>

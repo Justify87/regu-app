@@ -144,7 +144,10 @@ private fun Summary(item: RankedTask, onDone: () -> Unit) {
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(top = 8.dp),
             )
-            Text(intervalText(item.task), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = listOfNotNull(intervalText(item.task.intervalDays), item.task.category).joinToString(" · "),
+                style = MaterialTheme.typography.bodyLarge,
+            )
             Button(
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)

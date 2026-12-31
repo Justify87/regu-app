@@ -30,7 +30,10 @@ import kotlinx.coroutines.launch
 sealed interface TaskListUiState {
     data object Loading : TaskListUiState
 
-    /** [tasks] sind die angezeigten Aufgaben, [total] zählt auch die weggefilterten. */
+    /**
+     * [tasks] sind die angezeigten Aufgaben, [total] zählt auch die weggefilterten.
+     * [editTask] soll sich einmal zum Bearbeiten öffnen.
+     */
     data class Ready(
         val today: LocalDate,
         val tasks: List<RankedTask>,
@@ -40,6 +43,7 @@ sealed interface TaskListUiState {
         val undoable: Undoable? = null,
         val pendingImport: List<TaskRecord>? = null,
         val notice: BackupNotice? = null,
+        val editTask: Long? = null,
     ) : TaskListUiState {
         val overdue: Int get() = tasks.count { it.urgency.overdueDays > 0 }
         val dueToday: Int get() = tasks.count { it.urgency.overdueDays == 0L }
@@ -63,6 +67,11 @@ sealed interface BackupNotice {
 
 sealed interface TaskListAction {
     data class Complete(val task: Task) : TaskListAction
+
+    /** Haken zurücknehmen. Ist er der einzige Eintrag, öffnet sich stattdessen das Bearbeiten. */
+    data class Uncomplete(val task: Task) : TaskListAction
+
+    data object EditOpened : TaskListAction
 
     data class Undo(val step: Undoable) : TaskListAction
 
@@ -95,6 +104,7 @@ class TaskListViewModel(
         val category: String? = null,
         val pendingImport: List<TaskRecord>? = null,
         val notice: BackupNotice? = null,
+        val editTask: Long? = null,
     )
 
     private val local = MutableStateFlow(Local())
@@ -113,12 +123,15 @@ class TaskListViewModel(
                 undoable = undoable,
                 pendingImport = local.pendingImport,
                 notice = local.notice,
+                editTask = local.editTask,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskListUiState.Loading)
 
     fun onAction(action: TaskListAction) {
         when (action) {
             is TaskListAction.Complete -> viewModelScope.launch { undo.complete(action.task) }
+            is TaskListAction.Uncomplete -> viewModelScope.launch { uncomplete(action.task) }
+            TaskListAction.EditOpened -> local.update { it.copy(editTask = null) }
             is TaskListAction.Undo -> viewModelScope.launch { undo.undo(action.step) }
             is TaskListAction.UndoExpired -> undo.expire(action.step)
             is TaskListAction.Filter -> local.update { it.copy(category = action.category) }
@@ -128,6 +141,10 @@ class TaskListViewModel(
             TaskListAction.CancelImport -> local.update { it.copy(pendingImport = null) }
             TaskListAction.NoticeShown -> notify(null)
         }
+    }
+
+    private suspend fun uncomplete(task: Task) {
+        if (!undo.uncomplete(task)) local.update { it.copy(editTask = task.id) }
     }
 
     private fun notify(notice: BackupNotice?) = local.update { it.copy(notice = notice) }

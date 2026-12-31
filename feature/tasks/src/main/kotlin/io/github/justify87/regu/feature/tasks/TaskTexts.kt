@@ -5,7 +5,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.justify87.regu.core.domain.Interval
 import io.github.justify87.regu.core.domain.IntervalUnit
-import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.Urgency
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -21,17 +20,15 @@ internal fun dueText(urgency: Urgency): String {
     }
 }
 
-/** Rhythmus und, falls vorhanden, Kategorie in einer Zeile. */
 @Composable
-internal fun intervalText(task: Task): String {
-    val interval = Interval.ofDays(task.intervalDays)
+internal fun intervalText(intervalDays: Int): String {
+    val interval = Interval.ofDays(intervalDays)
     val text = when (interval.unit) {
         IntervalUnit.DAYS -> R.plurals.tasks_every_days
         IntervalUnit.WEEKS -> R.plurals.tasks_every_weeks
         IntervalUnit.MONTHS -> R.plurals.tasks_every_months
     }
-    return listOfNotNull(pluralStringResource(text, interval.count, interval.count), task.category)
-        .joinToString(" · ")
+    return pluralStringResource(text, interval.count, interval.count)
 }
 
 internal fun LocalDate.asText(): String = format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))

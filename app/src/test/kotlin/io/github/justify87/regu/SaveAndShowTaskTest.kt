@@ -40,11 +40,17 @@ class SaveAndShowTaskTest {
         waitFor("Staub wischen")
 
         app.onNodeWithContentDescription("Staub wischen erledigen").performClick()
-        waitFor("morgen fällig")
+        waitFor("morgen fällig · jeden Tag")
         waitFor("Nichts überfällig")
 
         app.onNodeWithText("Rückgängig").performClick()
-        waitFor("heute fällig")
+        waitFor("heute fällig · jeden Tag")
+
+        // Derselbe Weg ohne den Hinweis: Haken noch einmal antippen.
+        app.onNodeWithContentDescription("Staub wischen erledigen").performClick()
+        waitFor("morgen fällig · jeden Tag")
+        app.onNodeWithContentDescription("Staub wischen ist heute erledigt").performClick()
+        waitFor("heute fällig · jeden Tag")
 
         app.onNodeWithText("Staub wischen").performClick()
         waitFor("Verlauf")
@@ -58,7 +64,7 @@ class SaveAndShowTaskTest {
         app.onNodeWithContentDescription("Löschen").performClick()
         waitFor("Staub wischen gelöscht")
         app.onNodeWithText("Rückgängig").performClick()
-        waitFor("jeden Tag · Haushalt")
+        waitFor("Haushalt")
         app.onNodeWithText("Haushalt").performClick()
         waitFor("Staub wischen")
     }

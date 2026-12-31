@@ -51,7 +51,9 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M02](docs/milestones/M02.md) | Kernlogik | Aufgabe "vor 15 Tagen, alle 10 Tage" steht rot ganz oben, nach Abhaken neutral, nach Rückgängig wieder rot | VERIFIED (31.12.2026: Tests, Maestro-Ablauf mit Gegenprobe und Update alter Daten im Emulator) |
 | [M03](docs/milestones/M03.md) | Design und Bewegung | Screenshots und App abgenommen, auch mit großer Systemschrift lesbar | VERIFIED (31.12.2026: Aussehen und Bewegungen vom Nutzer abgenommen, 200 % Schrift im Emulator geprüft) |
 | [M04](docs/milestones/M04.md) | Alltagstauglich: Bearbeiten, Löschen, Kategorien, Export und Import, Deutsch und Englisch | Export, Neuinstallation und Import bringen alle Aufgaben samt Verlauf zurück | VERIFIED (31.12.2026: Maestro-Ablauf mit Gegenprobe, dazu echte Neuinstallation im Emulator) |
-| [M05](docs/milestones/M05.md) | Tempo | Messwerte vorher und nachher liegen vor, kein sichtbares Ruckeln auf dem OnePlus 12 | TODO |
+| [M05](docs/milestones/M05.md) | Tempo | Messwerte vorher und nachher liegen vor, kein sichtbares Ruckeln auf dem OnePlus 12 | TODO (pausiert, Zweig `m05-tempo`) |
+| [M06](docs/milestones/M06.md) | Liste aufräumen | Mindestens 11 Karten sichtbar, Haken durch erneutes Antippen zurücknehmbar | VERIFIED (31.12.2026: 11 Karten im Emulator gezählt, Tests und Maestro-Abläufe mit Gegenprobe, vom Nutzer abgenommen) |
+| [M07](docs/milestones/M07.md) | Blatt statt Formular und Detailseite, Tag nachtragen | Anlegen mit 2, Ändern mit 3 Handgriffen, nichts Getipptes geht verloren | TODO |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

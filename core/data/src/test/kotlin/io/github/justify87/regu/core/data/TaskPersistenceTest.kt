@@ -73,6 +73,22 @@ class TaskPersistenceTest {
     }
 
     @Test
+    fun `Haken zuruecknehmen entfernt nur heute und nie den einzigen Eintrag`() = runTest {
+        repository.add(TaskInput("Bad putzen", 10, today.minusDays(15)))
+        val id = repository.tasks.first().single().id
+        val before = repository.tasks.first()
+        repository.complete(id, today)
+
+        assertEquals(true, repository.uncomplete(id, today))
+        assertEquals(before, repository.tasks.first())
+
+        repository.add(TaskInput("Neu", 7, today))
+        val fresh = repository.tasks.first().last().id
+        assertEquals(false, repository.uncomplete(fresh, today))
+        assertEquals(listOf(today), repository.history(fresh).first())
+    }
+
+    @Test
     fun `Loeschen und Rueckgaengig bringt Aufgabe samt Verlauf unveraendert zurueck`() = runTest {
         repository.add(TaskInput("Bad putzen", 10, today.minusDays(15), "Haushalt"))
         repository.add(TaskInput("Staub wischen", 7, today))

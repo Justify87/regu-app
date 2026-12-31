@@ -18,7 +18,7 @@ name: Teil Sichern
     element: "Speichern"
 - tapOn: "Speichern"
 - tapOn: "Bad putzen erledigen"
-- assertVisible: "in 7 Tagen fällig"
+- assertVisible: "in 7 Tagen fällig.*"
 
 - tapOn: "Neue Aufgabe"
 - tapOn: "Was ist zu tun.*"

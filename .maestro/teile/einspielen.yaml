@@ -10,7 +10,7 @@ name: Teil Einspielen
 - tapOn: ${DATEI}
 - assertVisible: "2 Aufgaben eingespielt"
 - assertVisible: "Reifen wechseln"
-- assertVisible: "alle 7 Monate"
+- assertVisible: ".*alle 7 Monate"
 - tapOn: "Bad putzen"
 - assertVisible: "jede Woche · Haushalt"
 - assertVisible: "Heute erledigt"

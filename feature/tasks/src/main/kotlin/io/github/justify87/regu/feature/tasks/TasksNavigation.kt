@@ -20,7 +20,11 @@ data class TaskDetailKey(val taskId: Long) : NavKey
 /** Alle Bildschirme dieses Features. `:app` ruft das einmal auf. */
 fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: () -> Unit) {
     entry<TaskListKey> {
-        TaskListRoute(onAddTask = { onOpen(EditTaskKey()) }, onOpenTask = { onOpen(TaskDetailKey(it)) })
+        TaskListRoute(
+            onAddTask = { onOpen(EditTaskKey()) },
+            onOpenTask = { onOpen(TaskDetailKey(it)) },
+            onEditTask = { onOpen(EditTaskKey(it)) },
+        )
     }
     entry<EditTaskKey> { key -> EditTaskRoute(taskId = key.taskId, onBack = onBack) }
     entry<TaskDetailKey> { key ->
