@@ -44,3 +44,14 @@ internal val MIGRATION_3_4 = object : Migration(3, 4) {
         )
     }
 }
+
+/** Fester Takt (D033): `firstDue` wird zum nächsten offenen Termin. Er bleibt genau der, der bisher zu sehen war. */
+internal val MIGRATION_4_5 = object : Migration(4, 5) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `completions` ADD COLUMN `dueBefore` INTEGER")
+        connection.execSQL(
+            "UPDATE `tasks` SET `firstDue` = COALESCE(" +
+                "(SELECT MAX(`day`) FROM `completions` WHERE `taskId` = `tasks`.`id`) + `intervalDays`, `firstDue`)",
+        )
+    }
+}

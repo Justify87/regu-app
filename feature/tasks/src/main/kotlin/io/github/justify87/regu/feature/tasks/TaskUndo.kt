@@ -44,7 +44,7 @@ class TaskUndo(private val repository: TaskRepository, private val today: Today)
 
     /** Ergänzt einen vergangenen Tag. Vorhandene Einträge bleiben, wie sie sind. */
     suspend fun backfill(taskId: Long, title: String, day: LocalDate) {
-        val id = repository.complete(taskId, day) ?: return
+        val id = repository.backfill(taskId, day) ?: return
         _undoable.value = Undoable.Backfill(id, day, title)
     }
 

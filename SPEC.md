@@ -17,7 +17,7 @@ Zielgerät: OnePlus 12. `minSdk 33`, `targetSdk 37`, `compileSdk 37.1`.
 
 ## Dringlichkeit
 
-`Dringlichkeit = Tage seit letzter Erledigung / Rhythmus in Tagen`
+`Dringlichkeit = Tage seit dem vorigen Termin / Rhythmus in Tagen`
 
 | Dringlichkeit | Farbe | Beispiel: alle 10 Tage |
 |---|---|---|
@@ -30,7 +30,8 @@ Zielgerät: OnePlus 12. `minSdk 33`, `targetSdk 37`, `compileSdk 37.1`.
 - Gezeigt wird nach Tagen ([M08](docs/milestones/M08.md)): Überfälliges und heute Fälliges unter "Heute", höchste
   Dringlichkeit oben. Farbe gibt es nur dort.
 - Zähler: wie oft die Aufgabe seit der letzten Erledigung fällig war, sichtbar sobald sie überfällig ist.
-- Beim Abhaken startet der Rhythmus ab dem Erledigungstag neu, egal ob früh oder spät.
+- Der Takt ist fest (D033): Freitags fällig und erst am Sonntag erledigt heißt wieder Freitag. Vorziehen erledigt den
+  nächsten Termin. Verschieben lässt er sich im Blatt über "Fällig".
 - Gerechnet wird in Kalendertagen der Zeitzone des Handys. Um Mitternacht aktualisiert sich die Anzeige.
 - Neue Aufgabe: Der erste Termin ist wählbar, Standard ist der Tag der offenen Registerkarte.
 - Farbe ist nie das einzige Signal. Überfälliges trägt den Zähler.

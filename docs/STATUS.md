@@ -8,6 +8,6 @@ es stammt aus der Zeit vor M08.
 
 **Wichtig:** Robolectric-Tests liefen bis M07 nie (L028). Seit M08 laufen sie wirklich.
 
-**Offene Frage an den Nutzer:** Zählt der Rhythmus ab dem Erledigungstag (jetzt) oder ab dem festen Termin?
+**Takt:** Termine sind fest (D033). Monate zählen weiter als 30 Tage (D017), sie wandern also im Kalender.
 
 **Nächster Schritt:** Rückmeldung zu M08 einarbeiten.

@@ -41,6 +41,7 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import io.github.justify87.regu.core.domain.Interval
 import io.github.justify87.regu.core.domain.IntervalUnit
 import io.github.justify87.regu.core.domain.TaskInput
+import io.github.justify87.regu.core.domain.dueWithInterval
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.RoundButton
 import io.github.justify87.regu.core.designsystem.R as DesignR
@@ -83,27 +84,17 @@ internal fun EditTaskSheet(
     var title by rememberSaveable { mutableStateOf(titleBefore) }
     var count by rememberSaveable { mutableStateOf(before.count.toString()) }
     var unit by rememberSaveable { mutableStateOf(before.unit) }
-    // Noch nie erledigt: Der Tag ist der erste Termin. Sonst ist er die letzte Erledigung.
-    val lastDone = task?.lastDone
-    val dayBefore = lastDone ?: task?.firstDue ?: firstDue
-    // Bleibt leer, solange niemand einen Tag wählt: Der Verlauf kann inzwischen einen neueren kennen.
-    var pickedDay by rememberSaveable(lastDone == null) { mutableStateOf<LocalDate?>(null) }
+    // Bleibt leer, solange niemand einen Tag wählt: Dann folgt der Termin dem Rhythmus.
+    var pickedDay by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var category by rememberSaveable { mutableStateOf(categoryBefore) }
 
     val interval = count.toIntOrNull()?.takeIf { it > 0 }?.let { Interval(it, unit) }
-    val day = pickedDay ?: dayBefore
+    val dueOn = pickedDay ?: task?.dueWithInterval(interval?.days ?: task.intervalDays, state.today) ?: firstDue
     val changed = title != titleBefore || interval?.days != before.days ||
-        day != dayBefore || category != categoryBefore
+        dueOn != (task?.dueOn ?: firstDue) || category != categoryBefore
     val save = {
         if (title.isNotBlank() && interval != null) {
-            val input = TaskInput(
-                title = title,
-                intervalDays = interval.days,
-                lastDone = day.takeIf { lastDone != null },
-                firstDue = if (lastDone == null) day else task.firstDue,
-                category = category,
-            )
-            onAction(EditTaskAction.Save(input))
+            onAction(EditTaskAction.Save(TaskInput(title, interval.days, dueOn, category)))
         }
     }
 
@@ -136,9 +127,8 @@ internal fun EditTaskSheet(
                 unit = unit,
                 onUnit = { unit = it },
                 today = state.today,
-                day = day,
-                isLastDone = lastDone != null,
-                onDay = { pickedDay = it },
+                dueOn = dueOn,
+                onDueOn = { pickedDay = it },
                 categories = state.categories,
                 category = category,
                 onCategory = { category = it },

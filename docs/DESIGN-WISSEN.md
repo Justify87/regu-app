@@ -35,7 +35,7 @@ wichtig, obwohl nur der Name Pflicht ist.
 
 - Plus MUSS ein Blatt von unten öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
 - Speichern MUSS direkt über der Tastatur sichtbar bleiben. `[Q1]`
-- Rhythmus, Tag ("Fällig", nach der ersten Erledigung "Zuletzt") und Kategorie sind vorbelegte Knöpfe, die ihren Wert zeigen. `[Q2]`
+- Rhythmus, der nächste Termin ("Fällig") und Kategorie sind vorbelegte Knöpfe, die ihren Wert zeigen. `[Q2]`
 - Eine Auswahl klappt **im** Blatt auf, immer nur eine. Blätter DÜRFEN NICHT übereinanderliegen. `[Q3]`
 - Das Blatt MUSS kurz bleiben und einen sichtbaren Schließen-Knopf haben, Zurück schließt es. `[Q3]`
 - Wegwischen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`

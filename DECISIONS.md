@@ -37,6 +37,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D030 | Liste nach Tagen mit Registerkarten und "Später", neue Aufgaben haben einen ersten Termin statt einer erfundenen Erledigung (Nutzer, 01.01.2027) | Nur der heutige Tag zählt. Ohne echten Termin stünde im Verlauf etwas, das nie geschehen ist. Ersetzt den zweizeiligen Teil von D028 |
 | D031 | Eine Breite und zwei Stärken in der ganzen App (Nutzer, 01.01.2027) | Der breite, fette Titel wirkte wie eine andere Schrift |
 | D032 | Einstellungen in DataStore 1.3.0, nicht Teil der Sicherung | Sie gehören zum Handy, nicht zu den Aufgaben |
+| D033 | Fester Takt: Der nächste Termin bleibt auf seinem Wochentag, egal wann abgehakt wird (Nutzer, 01.01.2027). Die Aufgabe merkt sich ihren nächsten Termin | Vorher zählte der Rhythmus ab dem Erledigungstag. Aus dem Verlauf allein ließe sich der Takt nicht zuverlässig errechnen |
 
 ## D009: Temporärer Dev-Schlüssel
 

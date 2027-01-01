@@ -32,9 +32,9 @@ class BackupTest {
     private suspend fun everything() = database.taskDao().allRecords()
 
     private suspend fun fill() {
-        repository.add(input("Bad \"putzen\" 🛁", 10, today.minusDays(15), "Haushalt"))
-        repository.add(input("Ölstand prüfen", 90, today))
-        repository.add(TaskInput("Noch nie gemacht", 7, lastDone = null, firstDue = today.plusDays(3)))
+        database.taskDao().insertRecord(record("Bad \"putzen\" 🛁", 10, today.minusDays(15), "Haushalt"))
+        database.taskDao().insertRecord(record("Ölstand prüfen", 90, today))
+        repository.add(TaskInput("Noch nie gemacht", 7, dueOn = today.plusDays(3)))
         val id = repository.tasks.first().first().id
         repository.complete(id, today.minusDays(4))
         repository.complete(id, today)
@@ -61,7 +61,7 @@ class BackupTest {
         fill()
         backup.export(uri)
         val saved = everything()
-        repository.add(input("Neu", 3, today))
+        database.taskDao().insertRecord(record("Neu", 3, today))
 
         backup.import(readTasks(), replace = true)
         assertEquals(saved, everything())
@@ -86,12 +86,15 @@ class BackupTest {
             """{"format":"regu-backup","version":$version,"tasks":[$tasks]}"""
 
         assertEquals(1, (BackupFormat.decode(file(task)) as BackupContent.Tasks).tasks.size)
-        assertEquals(BackupContent.TooNew, BackupFormat.decode(file(task, version = 3)))
+        assertEquals(BackupContent.TooNew, BackupFormat.decode(file(task, version = 4)))
         // Alte Dateien ohne ersten Termin bleiben lesbar, neue dürfen einen leeren Verlauf haben.
         val old = (BackupFormat.decode(file(task)) as BackupContent.Tasks).tasks.single()
-        assertEquals(today, old.firstDue)
+        assertEquals(today.plusDays(7), old.dueOn)
         val never = """{"title":"a","intervalDays":7,"firstDue":"2027-01-04","completedOn":[]}"""
-        assertEquals(1, (BackupFormat.decode(file(never, version = 2)) as BackupContent.Tasks).tasks.size)
+        assertEquals(LocalDate.of(2027, 1, 4), (BackupFormat.decode(file(never, version = 2)) as BackupContent.Tasks).tasks.single().dueOn)
+        // Version 2 mit Verlauf: Auch hier zählte der Rhythmus ab der letzten Erledigung.
+        val done = never.replace("[]", "[\"2026-12-31\"]")
+        assertEquals(today.plusDays(7), (BackupFormat.decode(file(done, version = 2)) as BackupContent.Tasks).tasks.single().dueOn)
         listOf(
             "", "Hallo", "[]", "{}", """{"format":"anders","version":1,"tasks":[]}""", file(task).dropLast(5),
             file(task.replace("7", "0")), file(task.replace("\"a\"", "\" \"")),

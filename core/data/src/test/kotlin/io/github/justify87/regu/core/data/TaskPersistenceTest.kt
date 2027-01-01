@@ -28,8 +28,8 @@ class TaskPersistenceTest {
 
     @Test
     fun `Aufgaben sind nach dem Schliessen und erneuten Oeffnen noch da`() = runTest {
-        repository.add(input("Pflanzen gießen", 3, today))
-        repository.add(input("Fenster putzen", 90, today.minusDays(5)))
+        database.taskDao().insertRecord(record("Pflanzen gießen", 3, today))
+        database.taskDao().insertRecord(record("Fenster putzen", 90, today.minusDays(5)))
         val before = repository.tasks.first()
         database.close()
 
@@ -43,8 +43,8 @@ class TaskPersistenceTest {
 
     @Test
     fun `Abhaken und Rueckgaengig stellt exakt den alten Zustand her`() = runTest {
-        repository.add(input("Bad putzen", 10, today.minusDays(15)))
-        repository.add(input("Staub wischen", 10, today.minusDays(12)))
+        database.taskDao().insertRecord(record("Bad putzen", 10, today.minusDays(15)))
+        database.taskDao().insertRecord(record("Staub wischen", 10, today.minusDays(12)))
         val before = repository.tasks.first()
         val id = before.first().id
         val historyBefore = repository.history(id).first()
@@ -65,7 +65,7 @@ class TaskPersistenceTest {
 
     @Test
     fun `zweimal am selben Tag abhaken zaehlt nur einmal`() = runTest {
-        repository.add(input("Bad putzen", 10, today))
+        database.taskDao().insertRecord(record("Bad putzen", 10, today))
         val id = repository.tasks.first().single().id
 
         assertNull(repository.complete(id, today))
@@ -74,7 +74,7 @@ class TaskPersistenceTest {
 
     @Test
     fun `Haken zuruecknehmen entfernt nur heute, auch den einzigen Eintrag`() = runTest {
-        repository.add(input("Bad putzen", 10, today.minusDays(15)))
+        database.taskDao().insertRecord(record("Bad putzen", 10, today.minusDays(15)))
         val id = repository.tasks.first().single().id
         val before = repository.tasks.first()
         repository.complete(id, today)
@@ -82,7 +82,7 @@ class TaskPersistenceTest {
         repository.uncomplete(id, today)
         assertEquals(before, repository.tasks.first())
 
-        repository.add(TaskInput("Neu", 7, lastDone = null, firstDue = today))
+        repository.add(TaskInput("Neu", 7, dueOn = today))
         val fresh = repository.tasks.first().last()
         repository.complete(fresh.id, today)
         assertEquals(today.plusDays(7), repository.tasks.first().last().dueOn)
@@ -93,8 +93,8 @@ class TaskPersistenceTest {
 
     @Test
     fun `Loeschen und Rueckgaengig bringt Aufgabe samt Verlauf unveraendert zurueck`() = runTest {
-        repository.add(input("Bad putzen", 10, today.minusDays(15), "Haushalt"))
-        repository.add(input("Staub wischen", 7, today))
+        database.taskDao().insertRecord(record("Bad putzen", 10, today.minusDays(15), "Haushalt"))
+        database.taskDao().insertRecord(record("Staub wischen", 7, today))
         val before = repository.tasks.first()
         val id = before.first().id
         repository.complete(id, today.minusDays(3))
@@ -112,43 +112,47 @@ class TaskPersistenceTest {
     }
 
     @Test
-    fun `Bearbeiten ohne neuen Tag laesst den Verlauf in Ruhe`() = runTest {
-        repository.add(input("Bad", 10, today.minusDays(9)))
+    fun `Bearbeiten laesst den Verlauf in Ruhe`() = runTest {
+        database.taskDao().insertRecord(record("Bad", 10, today.minusDays(9)))
         val id = repository.tasks.first().single().id
         repository.complete(id, today.minusDays(2))
 
-        repository.update(id, input("Bad putzen", 14, today.minusDays(2), "Haushalt"))
+        repository.update(id, TaskInput("Bad putzen", 14, today.plusDays(5), "Haushalt"))
 
         assertEquals(
-            Task(id, "Bad putzen", 14, today.minusDays(2), today.minusDays(2), "Haushalt"),
+            Task(id, "Bad putzen", 14, today.minusDays(2), today.plusDays(5), "Haushalt"),
             repository.tasks.first().single(),
         )
         assertEquals(listOf(today.minusDays(2), today.minusDays(9)), repository.history(id).first())
     }
 
     @Test
-    fun `ein anderer Tag bei zuletzt erledigt berichtigt den juengsten Eintrag`() = runTest {
-        repository.add(input("Bad", 10, today.minusDays(20)))
+    fun `spaetes Abhaken verschiebt den Wochentag nicht, Zuruecknehmen stellt den Termin wieder her`() = runTest {
+        val friday = LocalDate.of(2027, 1, 1)
+        repository.add(TaskInput("Bad", 7, dueOn = friday))
         val id = repository.tasks.first().single().id
-        repository.complete(id, today.minusDays(10))
-        repository.complete(id, today.minusDays(5))
+        suspend fun due() = repository.tasks.first().single().dueOn
 
-        repository.update(id, input("Bad", 10, today.minusDays(1)))
-        assertEquals(listOf(1L, 10L, 20L).map(today::minusDays), repository.history(id).first())
-
-        repository.update(id, input("Bad", 10, today.minusDays(15)))
-        assertEquals(listOf(15L, 20L).map(today::minusDays), repository.history(id).first())
+        repository.complete(id, friday.plusDays(16))
+        assertEquals(friday.plusDays(21), due())
+        repository.uncomplete(id, friday.plusDays(16))
+        assertEquals(friday, due())
     }
 
     @Test
-    fun `der erste Termin laesst sich verschieben, solange nichts erledigt ist`() = runTest {
-        repository.add(TaskInput("Neu", 7, lastDone = null, firstDue = today))
+    fun `Nachtragen ergaenzt den Verlauf und verschiebt nur passende Termine`() = runTest {
+        val friday = LocalDate.of(2027, 1, 1)
+        repository.add(TaskInput("Bad", 7, dueOn = friday))
         val id = repository.tasks.first().single().id
+        suspend fun due() = repository.tasks.first().single().dueOn
 
-        repository.update(id, TaskInput("Neu", 7, lastDone = null, firstDue = today.plusDays(2)))
-
-        assertEquals(today.plusDays(2), repository.tasks.first().single().dueOn)
-        assertEquals(emptyList<LocalDate>(), repository.history(id).first())
+        repository.backfill(id, friday.minusDays(7))
+        assertEquals(friday, due())
+        val step = repository.backfill(id, friday.plusDays(1))
+        assertEquals(friday.plusDays(7), due())
+        repository.undo(assertNotNullId(step))
+        assertEquals(friday, due())
+        assertEquals(listOf(friday.minusDays(7)), repository.history(id).first())
     }
 
     private fun assertNotNullId(id: Long?): Long {

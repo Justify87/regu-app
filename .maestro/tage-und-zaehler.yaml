@@ -45,15 +45,15 @@ env:
 - assertVisible: ${ZAEHLER}
 - takeScreenshot: 1-heute
 
-# Nach dem Abhaken: heute unten mit Haken, in zwei Tagen wieder dran, morgen nicht.
+# Der Takt bleibt fest: Nächster Termin ist morgen, nicht zwei Tage nach dem Abhaken.
 - tapOn: "Bad putzen erledigen"
 - assertVisible: "Bad putzen ist heute erledigt"
 - assertNotVisible: ".*verpasst"
-- tapOn: ${output.morgen}
-- assertNotVisible: "Bad putzen"
 - tapOn: ${output.danach}
+- assertNotVisible: "Bad putzen"
+- tapOn: ${output.morgen}
 - assertVisible: "Bad putzen"
-- takeScreenshot: 2-uebermorgen
+- takeScreenshot: 2-morgen
 
 # Vorziehen: Fenster putzen schon heute erledigen.
 - tapOn: ${output.morgen}
@@ -76,7 +76,9 @@ env:
     clearState: false
 - assertVisible: ${output.morgen}
 - assertNotVisible: ${output.danach}
-- tapOn: "Später"
+- tapOn: ${output.morgen}
 - assertVisible: "Bad putzen"
+- tapOn: "Später"
+- assertNotVisible: "Bad putzen"
 - assertVisible: "Fenster putzen"
 - takeScreenshot: 4-spaeter

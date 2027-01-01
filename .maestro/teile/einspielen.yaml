@@ -20,7 +20,7 @@ name: Teil Einspielen
 - tapOn: "Bad putzen"
 - assertVisible: "jede Woche"
 - assertVisible: "Haushalt"
-- assertVisible: "Zuletzt: heute"
+- assertVisible: "Fällig: .*"
 - tapOn: "Verlauf"
 - assertVisible: "nach 1 Tag"
 - tapOn: "Zurück"

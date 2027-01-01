@@ -54,10 +54,10 @@ class MigrationTest {
         val today = LocalDate.now()
 
         assertEquals(
-            listOf(Task(1, "Pflanzen gießen", 7, today, today), Task(5, "Fenster putzen", 7, today, today)),
+            listOf(Task(1, "Pflanzen gießen", 7, today, today.plusDays(7)), Task(5, "Fenster putzen", 7, today, today.plusDays(7))),
             repository.tasks.first(),
         )
-        repository.add(input("Neu", 10, today))
+        database.taskDao().insertRecord(record("Neu", 10, today))
         assertEquals(listOf(1L, 5L, 6L), repository.tasks.first().map { it.id })
         database.close()
     }
@@ -73,7 +73,7 @@ class MigrationTest {
         val repository = RoomTaskRepository(database.taskDao())
 
         assertEquals(
-            listOf(Task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), LocalDate.ofEpochDay(20000), category = null)),
+            listOf(Task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), LocalDate.ofEpochDay(20022), category = null)),
             repository.tasks.first(),
         )
         assertEquals(listOf(20012L, 20000L).map(LocalDate::ofEpochDay), repository.history(3).first())
@@ -81,7 +81,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `Aufgaben aus Version 3 behalten alles und bekommen den aeltesten Tag als ersten Termin`() = runTest {
+    fun `Aufgaben aus Version 3 behalten alles und stehen an ihrem bisherigen Termin`() = runTest {
         createDatabase(version = 3) {
             execSQL("INSERT INTO tasks (id, title, intervalDays, category) VALUES (3, 'Bad', 10, 'Haushalt'), (4, 'Auto', 7, NULL)")
             execSQL("INSERT INTO completions (taskId, day) VALUES (3, 20000), (3, 20012), (4, 20005)")
@@ -92,10 +92,30 @@ class MigrationTest {
         val day = LocalDate::ofEpochDay
 
         assertEquals(
-            listOf(Task(3, "Bad", 10, day(20012), day(20000), "Haushalt"), Task(4, "Auto", 7, day(20005), day(20005))),
+            listOf(Task(3, "Bad", 10, day(20012), day(20022), "Haushalt"), Task(4, "Auto", 7, day(20005), day(20012))),
             repository.tasks.first(),
         )
         assertEquals(listOf(day(20012), day(20000)), repository.history(3).first())
+        database.close()
+    }
+
+    @Test
+    fun `Aufgaben aus Version 4 behalten ihren Termin, erledigt oder nicht`() = runTest {
+        createDatabase(version = 4) {
+            execSQL("INSERT INTO tasks (id, title, intervalDays, firstDue) VALUES (3, 'Bad', 10, 19990), (4, 'Neu', 7, 20030)")
+            execSQL("INSERT INTO completions (taskId, day) VALUES (3, 20000), (3, 20012)")
+        }
+
+        val database = ReguDatabase.open(context)
+        val repository = RoomTaskRepository(database.taskDao())
+        val day = LocalDate::ofEpochDay
+
+        assertEquals(
+            listOf(Task(3, "Bad", 10, day(20012), day(20022)), Task(4, "Neu", 7, null, day(20030))),
+            repository.tasks.first(),
+        )
+        repository.uncomplete(3, day(20012)) // Alter Eintrag ohne gemerkten Termin.
+        assertEquals(day(20012), repository.tasks.first().first().dueOn)
         database.close()
     }
 }

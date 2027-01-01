@@ -12,10 +12,7 @@ interface TaskRepository {
 
     suspend fun add(input: TaskInput)
 
-    /**
-     * Ändert eine Aufgabe. Ein anderer Tag bei "zuletzt erledigt" berichtigt den jüngsten Eintrag.
-     * Einträge danach fallen weg, sonst wäre der neue Tag nicht der letzte. Ohne Tag bleibt der Verlauf, wie er ist.
-     */
+    /** Ändert die Aufgabe. Der Verlauf bleibt, wie er ist. */
     suspend fun update(taskId: Long, input: TaskInput)
 
     /** Liefert, was [restore] braucht, oder `null`, wenn es die Aufgabe nicht mehr gibt. */
@@ -23,10 +20,13 @@ interface TaskRepository {
 
     suspend fun restore(task: DeletedTask)
 
-    /** Liefert die Kennung für [undo] oder `null`, wenn die Aufgabe an [day] schon erledigt war. */
+    /** Hakt den nächsten Termin ab, auch vorzeitig. Liefert die Kennung für [undo] oder `null`, wenn die Aufgabe an [day] schon erledigt war. */
     suspend fun complete(taskId: Long, day: LocalDate): Long?
 
-    /** Nimmt die Erledigung an [day] zurück. */
+    /** Trägt einen vergessenen Tag nach. Der nächste Termin rückt nur weiter, wenn der Tag zu ihm gehört. */
+    suspend fun backfill(taskId: Long, day: LocalDate): Long?
+
+    /** Nimmt die Erledigung an [day] zurück, der Termin davor ist wieder offen. */
     suspend fun uncomplete(taskId: Long, day: LocalDate)
 
     /** Nimmt genau diese eine Erledigung zurück. */

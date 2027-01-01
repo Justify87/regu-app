@@ -32,7 +32,6 @@
     <string name="tasks_unit_weeks">Weeks</string>
     <string name="tasks_unit_months">Months</string>
     <string name="tasks_today">Today</string>
-    <string name="tasks_yesterday">Yesterday</string>
     <string name="tasks_other_day">Another day</string>
     <string name="tasks_pick">Apply</string>
     <string name="tasks_cancel">Cancel</string>
@@ -62,7 +61,6 @@
     </plurals>
 
     <string name="tasks_close">Close</string>
-    <string name="tasks_last_done">Last done: %s</string>
     <string name="tasks_day_today">today</string>
     <string name="tasks_day_yesterday">yesterday</string>
     <string name="tasks_category_new">New</string>

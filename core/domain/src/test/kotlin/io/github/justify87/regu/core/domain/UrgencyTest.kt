@@ -10,7 +10,7 @@ import org.junit.Test
 class UrgencyTest {
     private val today = LocalDate.of(2026, 12, 31)
 
-    private fun done(id: Long, intervalDays: Int, day: LocalDate) = Task(id, "Aufgabe $id", intervalDays, day, firstDue = day)
+    private fun done(id: Long, intervalDays: Int, day: LocalDate) = Task(id, "Aufgabe $id", intervalDays, day, day.plusDays(intervalDays.toLong()))
 
     private fun task(id: Long, intervalDays: Int, daysAgo: Long) =
         done(id, intervalDays, today.minusDays(daysAgo))

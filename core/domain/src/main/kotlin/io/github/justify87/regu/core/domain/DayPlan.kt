@@ -29,7 +29,7 @@ fun List<Task>.planFrom(today: LocalDate, daysAhead: Int): List<PlannedDay> {
         done.map { PlannedTask(it.task, Mark.DONE) }
     val next = (1L..daysAhead).map { offset ->
         val day = today.plusDays(offset)
-        PlannedDay(day, ranked.filter { it.task.comesUpOn(day, today) }.map { it.task.plannedOn(day, today) })
+        PlannedDay(day, ranked.filter { it.task.comesUpOn(day) }.map { it.task.plannedOn(day, today) })
     }
     val later = ranked.map { it.task }
         .filter { it.dueOn > today.plusDays(daysAhead.toLong()) }
@@ -38,9 +38,9 @@ fun List<Task>.planFrom(today: LocalDate, daysAhead: Int): List<PlannedDay> {
     return listOf(PlannedDay(today, now)) + next + PlannedDay(null, later)
 }
 
-/** Geht davon aus, dass Offenes heute erledigt wird. */
-private fun Task.comesUpOn(day: LocalDate, today: LocalDate): Boolean {
-    val distance = ChronoUnit.DAYS.between(maxOf(dueOn, today), day)
+/** Überfälliges steht schon bei heute, seine nächsten Termine folgen dem festen Takt. */
+private fun Task.comesUpOn(day: LocalDate): Boolean {
+    val distance = ChronoUnit.DAYS.between(dueOn, day)
     return distance >= 0 && distance % intervalDays == 0L
 }
 

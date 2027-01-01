@@ -40,7 +40,7 @@ env:
 - tapOn: "Übernehmen"
 - assertVisible: ${ABSTAND}
 - tapOn: "Zurück"
-- assertVisible: "Zuletzt: heute"
+- assertVisible: "Fällig: .*"
 - tapOn: "jede Woche"
 - tapOn: "Monate"
 - tapOn: "Speichern"

@@ -14,7 +14,7 @@ import org.json.JSONObject
  */
 internal object BackupFormat {
     private const val FORMAT = "regu-backup"
-    private const val VERSION = 2
+    private const val VERSION = 3
 
     fun encode(tasks: List<TaskRecord>): String = JSONObject()
         .put("format", FORMAT)
@@ -27,7 +27,7 @@ internal object BackupFormat {
                         .put("title", task.title)
                         .put("intervalDays", task.intervalDays)
                         .putOpt("category", task.category)
-                        .put("firstDue", task.firstDue.toString())
+                        .put("dueOn", task.dueOn.toString())
                         .put("completedOn", JSONArray(task.history.map(LocalDate::toString)))
                 },
             ),
@@ -53,12 +53,17 @@ internal object BackupFormat {
     private fun task(json: JSONObject): TaskRecord {
         val days = json.getJSONArray("completedOn")
         val history = List(days.length()) { LocalDate.parse(days.getString(it)) }
+        val intervalDays = json.getInt("intervalDays").also { require(it > 0) }
         return TaskRecord(
             title = json.getString("title").trim().also { require(it.isNotEmpty()) },
-            intervalDays = json.getInt("intervalDays").also { require(it > 0) },
+            intervalDays = intervalDays,
             category = if (json.isNull("category")) null else json.getString("category").trim().ifEmpty { null },
-            // Version 1 kannte keinen ersten Termin, hatte dafür immer einen Verlauf.
-            firstDue = if (json.has("firstDue")) LocalDate.parse(json.getString("firstDue")) else requireNotNull(history.minOrNull()),
+            dueOn = when {
+                json.has("dueOn") -> LocalDate.parse(json.getString("dueOn"))
+                // Bis Version 2 zählte der Rhythmus ab der letzten Erledigung, ohne eine galt der erste Termin.
+                history.isNotEmpty() -> history.max().plusDays(intervalDays.toLong())
+                else -> LocalDate.parse(json.getString("firstDue"))
+            },
             history = history,
         )
     }

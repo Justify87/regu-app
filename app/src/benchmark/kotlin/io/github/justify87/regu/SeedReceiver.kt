@@ -37,7 +37,7 @@ class SeedReceiver : BroadcastReceiver() {
             title = "Aufgabe ${n + 1}" + if (n % 4 == 0) " mit einem etwas längeren Namen" else "",
             intervalDays = interval,
             category = listOf(null, "Haushalt", "Garten", "Auto")[n % 4],
-            firstDue = last,
+            dueOn = last.plusDays(interval.toLong()),
             history = List(10) { last.minusDays((it * interval).toLong()) },
         )
     }

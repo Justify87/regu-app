@@ -9,10 +9,10 @@ class DayPlanTest {
     private val friday = LocalDate.of(2027, 1, 1)
 
     private fun new(title: String, every: Int, dueIn: Long) =
-        Task(title.hashCode().toLong(), title, every, lastDone = null, firstDue = friday.plusDays(dueIn))
+        Task(title.hashCode().toLong(), title, every, lastDone = null, dueOn = friday.plusDays(dueIn))
 
     private fun done(title: String, every: Int, daysAgo: Long) =
-        Task(title.hashCode().toLong(), title, every, friday.minusDays(daysAgo), firstDue = friday.minusDays(99))
+        Task(title.hashCode().toLong(), title, every, friday.minusDays(daysAgo), dueOn = friday.plusDays(every - daysAgo))
 
     private fun List<PlannedDay>.titles() = map { day -> day.tasks.map { it.task.title } }
 
@@ -92,9 +92,16 @@ class DayPlanTest {
     }
 
     @Test
-    fun `ohne Erledigung zaehlt der erste Termin, danach der Rhythmus`() {
-        assertEquals(friday.plusDays(3), new("neu", 7, dueIn = 3).dueOn)
-        assertEquals(friday.plusDays(5), done("alt", 7, daysAgo = 2).dueOn)
+    fun `ueberfaellige Aufgaben stehen auch an ihrem naechsten festen Termin`() {
+        // Mittwochs, letzter Mittwoch verpasst: heute ueberfaellig und naechsten Mittwoch als Ausblick.
+        val plan = listOf(new("mittwochs", 7, dueIn = -2)).planFrom(friday, 6)
+
+        assertEquals(listOf(0, 5), plan.indices.filter { plan[it].tasks.isNotEmpty() })
+        assertEquals(Mark.PREVIEW, plan[5].tasks.single().mark)
+    }
+
+    @Test
+    fun `nach der Datumsgrenze zaehlt morgen erledigt als heute`() {
         assertTrue(done("Datumsgrenze", 7, daysAgo = -1).isDoneOn(friday))
     }
 }

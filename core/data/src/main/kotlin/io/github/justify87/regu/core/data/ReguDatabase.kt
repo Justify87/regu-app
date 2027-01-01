@@ -7,7 +7,7 @@ import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import kotlinx.coroutines.Dispatchers
 
-@Database(entities = [TaskEntity::class, CompletionEntity::class], version = 4)
+@Database(entities = [TaskEntity::class, CompletionEntity::class], version = 5)
 internal abstract class ReguDatabase : RoomDatabase() {
     abstract fun taskDao(): TaskDao
 
@@ -15,7 +15,7 @@ internal abstract class ReguDatabase : RoomDatabase() {
         fun open(context: Context): ReguDatabase =
             Room.databaseBuilder<ReguDatabase>(context, "regu.db")
                 .setDriver(AndroidSQLiteDriver())
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build()
     }
