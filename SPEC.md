@@ -67,7 +67,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M11](docs/milestones/M11.md) | Neue Einstellungsseite: Erledigtes, Hell und Dunkel, Farbe der App, Namen lesen, Kategorien, Über Regu | Jede Einstellung wirkt und übersteht den Neustart, vom Nutzer abgenommen | VERIFIED (01.01.2027: 95 Tests, neun Maestro-Abläufe, zwei Gegenproben, hell, dunkel und 200 % Schrift angesehen, vom Nutzer abgenommen) |
 | [M12](docs/milestones/M12.md) | Farben der Aufgaben selbst einstellen | wird bei Beginn festgelegt | TODO |
 | [M13](docs/milestones/M13.md) | Pause, Tagesbeginn, automatische Sicherung | wird bei Beginn festgelegt | TODO |
-| [M14](docs/milestones/M14.md) | Schneller testen: mehr am PC, drei Abläufe im Emulator | Prüfung am Meilensteinende höchstens 7 Minuten, keine Prüfung ersatzlos weg, vom Nutzer abgenommen | IMPLEMENTED |
+| [M14](docs/milestones/M14.md) | Schneller testen: mehr am PC, drei Abläufe im Emulator | Prüfung am Meilensteinende höchstens 7 Minuten, keine Prüfung ersatzlos weg, vom Nutzer abgenommen | VERIFIED |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).
