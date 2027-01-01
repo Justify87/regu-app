@@ -14,6 +14,8 @@ import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.categories
+import io.github.justify87.regu.core.domain.firstDue
+import io.github.justify87.regu.feature.tasks.LastStep
 import io.github.justify87.regu.feature.tasks.TaskUndo
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,11 +29,12 @@ import kotlinx.coroutines.launch
 sealed interface EditTaskUiState {
     data object Loading : EditTaskUiState
 
-    /** [task] ist `null` beim Anlegen. Bei [finished] schließt sich das Blatt. */
+    /** [task] ist `null` beim Anlegen. [titles] sind alle vergebenen Namen. Bei [finished] schließt sich die Seite. */
     data class Ready(
         val today: LocalDate,
         val task: Task?,
         val categories: List<String>,
+        val titles: Set<String>,
         val finished: Boolean = false,
     ) : EditTaskUiState
 }
@@ -56,7 +59,7 @@ class EditTaskViewModel(
         combine(today.observe(), repository.tasks, saved) { day, tasks, saved ->
             val task = tasks.find { it.id == taskId }
             val missing = taskId != null && task == null
-            EditTaskUiState.Ready(day, task, tasks.categories(), finished = saved || missing)
+            EditTaskUiState.Ready(day, task, tasks.categories(), tasks.map { it.title }.toSet(), finished = saved || missing)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EditTaskUiState.Loading)
 
     fun onAction(action: EditTaskAction) {
@@ -66,18 +69,25 @@ class EditTaskViewModel(
         }
     }
 
+    /** Ohne neue Regel bleibt der Termin, dann muss die Liste auch nirgends hinspringen. */
     private fun save(input: TaskInput) {
         val title = input.title.trim()
-        if (saving || title.isEmpty() || input.intervalDays < 1) return
+        if (saving || title.isEmpty() || taskId == null && input.rule == null) return
         saving = true // Doppeltes Antippen legt nur eine Aufgabe an.
         viewModelScope.launch {
-            val clean = input.copy(title = title, category = knownCategory(input.category))
+            val clean = input.copy(
+                title = title,
+                category = knownCategory(input.category),
+                note = input.note?.trim()?.ifEmpty { null },
+            )
+            val lastDone = repository.tasks.first().find { it.id == taskId }?.lastDone
             if (taskId == null) repository.add(clean) else repository.update(taskId, clean)
+            undo.announce(LastStep.Saved(title, clean.rule?.firstDue(lastDone), clean.category, isNew = taskId == null))
             saved.value = true
         }
     }
 
-    /** Ist die Aufgabe weg, schließt sich das Blatt von selbst. */
+    /** Ist die Aufgabe weg, schließt sich die Seite von selbst. */
     private fun delete() {
         val task = (uiState.value as? EditTaskUiState.Ready)?.task ?: return
         viewModelScope.launch { undo.delete(task) }

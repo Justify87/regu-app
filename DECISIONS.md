@@ -29,9 +29,18 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D022 | Kategorie ist ein freier Text an der Aufgabe, höchstens eine (Nutzer, 31.12.2026) | Keine Verwaltung nötig: Ohne Aufgabe verschwindet die Kategorie von selbst |
 | D023 | Import fragt jedes Mal: ersetzen oder hinzufügen (Nutzer, 31.12.2026). In der leeren App ohne Rückfrage | Dort machen beide Wege keinen Unterschied |
 | D024 | Sicherung als JSON mit Versionsnummer, gelesen mit dem `org.json` von Android | Keine neue Bibliothek, Datei bleibt von Hand lesbar |
-| D027 | Ein Blatt über der Liste zum Anlegen und Bearbeiten statt Formular- und Detailseite (Nutzer, 31.12.2026) | Weniger Handgriffe, siehe F1 und F3 in `docs/DESIGN-WISSEN.md`. Die zwei Nummern davor liegen auf `m05-tempo` |
+| D025 | Startprofil als feste Datei in `app/src/main/baselineProfiles`, ohne das Baseline-Profile-Plugin | Android liest sie von selbst, ein Build-Plugin weniger. Neu aufzeichnen mit `scripts/startprofil.sh` |
+| D026 | Gemessen wird in einer eigenen App "Regu Messung" mit 500 Testaufgaben | Echte Aufgaben auf dem Handy bleiben unberührt |
+| D027 | Ein Blatt über der Liste zum Anlegen und Bearbeiten statt Formular- und Detailseite (Nutzer, 31.12.2026) | Weniger Handgriffe, siehe F1 und F3 in `docs/DESIGN-WISSEN.md`. |
 | D028 | Kleine Kopfzeile und zweizeilige Karten ohne Kategorie statt großer Überschrift (Nutzer, 31.12.2026) | Mehr Aufgaben auf einen Blick, siehe F2 |
 | D029 | Haken erneut antippen nimmt ihn zurück, "Tag nachtragen" im Verlauf (Nutzer, 31.12.2026) | Rückgängig war nach 10 Sekunden weg, Nachtragen überschrieb Einträge, siehe F4 |
+| D030 | Liste nach Tagen mit Registerkarten und "Später", neue Aufgaben haben einen ersten Termin statt einer erfundenen Erledigung (Nutzer, 01.01.2027) | Nur der heutige Tag zählt. Ohne echten Termin stünde im Verlauf etwas, das nie geschehen ist. Ersetzt den zweizeiligen Teil von D028 |
+| D031 | Eine Breite und zwei Stärken in der ganzen App (Nutzer, 01.01.2027) | Der breite, fette Titel wirkte wie eine andere Schrift |
+| D032 | Einstellungen in DataStore 1.3.0, nicht Teil der Sicherung | Sie gehören zum Handy, nicht zu den Aufgaben |
+| D033 | Fester Takt: Der nächste Termin bleibt auf seinem Wochentag, egal wann abgehakt wird (Nutzer, 01.01.2027). Die Aufgabe merkt sich ihren nächsten Termin | Vorher zählte der Rhythmus ab dem Erledigungstag. Aus dem Verlauf allein ließe sich der Takt nicht zuverlässig errechnen |
+| D034 | Ganze Seite zum Anlegen und Bearbeiten, Schritt für Schritt (Nutzer, 01.01.2027) | Ersetzt D027. Mit Notiz, Kategorie, Beginn und Regeln wird ein Blatt zu eng. Mehr Handgriffe, dafür ist immer nur der nächste Schritt zu überlegen |
+| D035 | Echte Wiederholungsregeln (`Recurrence`) statt einer Zahl von Tagen (Nutzer, 01.01.2027) | Ersetzt D017. "Jeden Monat am 15." und "3. Dienstag" lassen sich in Tagen nicht ausdrücken. Die Dringlichkeit misst sich am üblichen Abstand, damit die Farben wie gewohnt wandern |
+| D036 | Beendete Aufgaben stehen blass am Ende von "Später" | Sonst wären sie unauffindbar und ließen sich weder löschen noch neu starten |
 
 ## D009: Temporärer Dev-Schlüssel
 

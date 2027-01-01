@@ -11,6 +11,7 @@ room3 {
 
 dependencies {
     api(project(":core:domain"))
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.room3.runtime)
     implementation(libs.androidx.sqlite.framework)
     implementation(libs.kotlinx.coroutines.android)

@@ -1,72 +1,60 @@
-# Überfällig steht oben, ist nach dem Abhaken frisch und nach Rückgängig wieder überfällig.
-# Gegenprobe (muss scheitern): maestro test -e UEBERFAELLIG="6 Tage überfällig.*" <diese Datei>
+# Überfällig steht oben, ist nach dem Abhaken unten mit Haken und nach Rückgängig wieder überfällig.
+# Gegenprobe (muss scheitern): maestro test -e VERPASST="2-mal verpasst" <diese Datei>
 # Der Emulator muss auf Deutsch stehen, auch der Kalender richtet sich danach.
 appId: io.github.justify87.regu.dev
 name: Abhaken und Rückgängig
 env:
-  UEBERFAELLIG: ${UEBERFAELLIG || "5 Tage überfällig.*"}
+  VERPASST: ${VERPASST || "1-mal verpasst"}
 ---
 - launchApp:
     clearState: true
 
-# Zuerst eine frische Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
-- tapOn: "Neue Aufgabe"
-- inputText: "Fenster putzen"
-- tapOn: "Speichern"
-- assertVisible: "in 7 Tagen fällig.*"
-
-- tapOn: "Neue Aufgabe"
-- inputText: "Bad putzen"
-- tapOn: "jede Woche"
-- tapOn: "Alle"
-- eraseText: 4
-- inputText: "10"
-- tapOn: "Zuletzt: heute"
-- tapOn: "Anderer Tag"
-- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 15); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
+# Zuerst eine heute fällige Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
 - runFlow:
-    when:
-      true: ${output.vormonat}
-    commands:
-      - tapOn: "Zum vorherigen Monat wechseln"
-- tapOn: ${output.tag}
-- tapOn: "Übernehmen"
-- takeScreenshot: 0-anlegen
-- tapOn: "Speichern"
+    file: teile/neu.yaml
+    env:
+      NAME: "Fenster putzen"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
+- assertVisible: "Fenster putzen"
 
-- assertVisible: ${UEBERFAELLIG}
-- assertVisible: "1 überfällig"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Ab Datum …"
+- runFlow:
+    file: teile/tag-waehlen.yaml
+    env:
+      TAGE: "5"
+- takeScreenshot: 0-anlegen
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
+
+- assertVisible: ${VERPASST}
 - assertVisible:
     text: "Bad putzen"
     above: "Fenster putzen"
 - takeScreenshot: 1-rot-oben
 
 - tapOn: "Bad putzen erledigen"
-- assertVisible: "in 10 Tagen fällig.*"
-- assertNotVisible: ${UEBERFAELLIG}
+- assertVisible: "Bad putzen ist heute erledigt"
+- assertNotVisible: ${VERPASST}
 - assertVisible:
     text: "Bad putzen"
     below: "Fenster putzen"
 - takeScreenshot: 2-abgehakt
 
 - tapOn: "Rückgängig"
-- assertVisible: ${UEBERFAELLIG}
+- assertVisible: ${VERPASST}
 - assertVisible:
     text: "Bad putzen"
     above: "Fenster putzen"
-- assertNotVisible: "in 10 Tagen fällig.*"
 - takeScreenshot: 3-wieder-rot
 
-# Ohne den Hinweis: Haken noch einmal antippen.
+# Ohne den Hinweis: Haken noch einmal antippen. Das geht auch beim allerersten Haken.
 - tapOn: "Bad putzen erledigen"
-- assertVisible: "in 10 Tagen fällig.*"
 - tapOn: "Bad putzen ist heute erledigt"
-- assertVisible: ${UEBERFAELLIG}
+- assertVisible: ${VERPASST}
 - assertNotVisible: "Rückgängig"
-
-# Ist der Haken der einzige Eintrag, öffnet sich das Bearbeiten.
-- tapOn: "Fenster putzen ist heute erledigt"
-- assertVisible: "Aufgabe bearbeiten"
-- takeScreenshot: 5-einziger-eintrag
-- tapOn: "Schließen"
-- assertVisible: "Fenster putzen ist heute erledigt"
+- assertVisible: "Bad putzen erledigen"

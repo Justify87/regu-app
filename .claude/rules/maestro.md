@@ -15,3 +15,4 @@ paths:
 - Screenshots mit `takeScreenshot`, Ausgabe nach `build/maestro` (nicht im Repo).
 - Neuer Ablauf: zweimal grün, dazu eine Gegenprobe, die scheitern muss. Vorlage steht oben in
   `aufgabe-bleibt-erhalten.yaml`.
+- Vor `inputText` auf der frisch geöffneten Seite `waitForAnimationToEnd` (L030).

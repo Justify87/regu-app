@@ -1,0 +1,128 @@
+package io.github.justify87.regu.feature.tasks.settings
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import io.github.justify87.regu.core.domain.Backup
+import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.Settings
+import io.github.justify87.regu.core.domain.TaskRecord
+import io.github.justify87.regu.core.domain.TaskRepository
+import io.github.justify87.regu.core.domain.Today
+import io.github.justify87.regu.feature.tasks.TaskUndo
+import java.time.LocalDate
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+sealed interface SettingsUiState {
+    data object Loading : SettingsUiState
+
+    data class Ready(
+        val today: LocalDate,
+        val daysAhead: Int,
+        val taskCount: Int,
+        val pendingImport: List<TaskRecord>? = null,
+        val notice: BackupNotice? = null,
+    ) : SettingsUiState
+}
+
+/** Ergebnis einer Sicherung, einmal kurz eingeblendet. */
+sealed interface BackupNotice {
+    data class Exported(val count: Int) : BackupNotice
+
+    data class Imported(val count: Int) : BackupNotice
+
+    data object ExportFailed : BackupNotice
+
+    data object Unreadable : BackupNotice
+
+    data object TooNew : BackupNotice
+
+    data object NoTasks : BackupNotice
+}
+
+sealed interface SettingsAction {
+    data class ShowDaysAhead(val days: Int) : SettingsAction
+
+    data class Export(val file: String) : SettingsAction
+
+    data class ReadBackup(val file: String) : SettingsAction
+
+    data class Import(val replace: Boolean) : SettingsAction
+
+    data object CancelImport : SettingsAction
+
+    data object NoticeShown : SettingsAction
+}
+
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class SettingsViewModel(
+    private val repository: TaskRepository,
+    today: Today,
+    private val settings: Settings,
+    private val undo: TaskUndo,
+    private val backup: Backup,
+) : ViewModel() {
+    private data class Local(val pendingImport: List<TaskRecord>? = null, val notice: BackupNotice? = null)
+
+    private val local = MutableStateFlow(Local())
+
+    val uiState: StateFlow<SettingsUiState> =
+        combine(repository.tasks, today.observe(), settings.daysAhead, local) { tasks, day, daysAhead, local ->
+            SettingsUiState.Ready(day, daysAhead, tasks.size, local.pendingImport, local.notice)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState.Loading)
+
+    fun onAction(action: SettingsAction) {
+        when (action) {
+            is SettingsAction.ShowDaysAhead -> viewModelScope.launch { settings.setDaysAhead(action.days) }
+            is SettingsAction.Export -> viewModelScope.launch { export(action.file) }
+            is SettingsAction.ReadBackup -> viewModelScope.launch { readBackup(action.file) }
+            is SettingsAction.Import -> confirmImport(action.replace)
+            SettingsAction.CancelImport -> local.update { it.copy(pendingImport = null) }
+            SettingsAction.NoticeShown -> notify(null)
+        }
+    }
+
+    private fun notify(notice: BackupNotice?) = local.update { it.copy(notice = notice) }
+
+    private suspend fun export(file: String) {
+        val count = backup.export(file)
+        notify(if (count == null) BackupNotice.ExportFailed else BackupNotice.Exported(count))
+    }
+
+    private suspend fun readBackup(file: String) {
+        when (val content = backup.read(file)) {
+            BackupContent.Unreadable -> notify(BackupNotice.Unreadable)
+            BackupContent.TooNew -> notify(BackupNotice.TooNew)
+            is BackupContent.Tasks -> when {
+                content.tasks.isEmpty() -> notify(BackupNotice.NoTasks)
+                // In der leeren App machen Ersetzen und Hinzufügen keinen Unterschied.
+                repository.tasks.first().isEmpty() -> import(content.tasks, replace = false)
+                else -> local.update { it.copy(pendingImport = content.tasks) }
+            }
+        }
+    }
+
+    private fun confirmImport(replace: Boolean) {
+        val tasks = local.value.pendingImport ?: return
+        local.update { it.copy(pendingImport = null) } // Doppeltes Antippen importiert nur einmal.
+        viewModelScope.launch { import(tasks, replace) }
+    }
+
+    private suspend fun import(tasks: List<TaskRecord>, replace: Boolean) {
+        backup.import(tasks, replace)
+        undo.clear()
+        notify(BackupNotice.Imported(tasks.size))
+    }
+}

@@ -16,66 +16,72 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
-/** Der letzte Schritt, solange er sich zurücknehmen lässt. */
-sealed interface Undoable {
+/** Was zuletzt geschah und unten kurz gemeldet wird. Bis auf [Saved] lässt es sich dort zurücknehmen. */
+sealed interface LastStep {
     val title: String
 
-    data class Completion(val completionId: Long, val taskId: Long, override val title: String) : Undoable
+    data class Completion(val completionId: Long, val taskId: Long, override val title: String) : LastStep
 
     /** Ein im Verlauf nachgetragener Tag. */
-    data class Backfill(val completionId: Long, val day: LocalDate, override val title: String) : Undoable
+    data class Backfill(val completionId: Long, val day: LocalDate, override val title: String) : LastStep
 
-    data class Deletion(val task: DeletedTask) : Undoable {
+    data class Deletion(val task: DeletedTask) : LastStep {
         override val title: String get() = task.record.title
     }
+
+    /** [day] ist der nächste Termin, falls er sich geändert hat. */
+    data class Saved(override val title: String, val day: LocalDate?, val category: String?, val isNew: Boolean) : LastStep
 }
 
-/** Von allen Bildschirmen geteilt: Was im Blatt oder im Verlauf passiert, lässt sich danach in der Liste zurücknehmen. */
+/** Von allen Bildschirmen geteilt: Was beim Bearbeiten oder im Verlauf passiert, lässt sich danach in der Liste zurücknehmen. */
 @SingleIn(AppScope::class)
 @Inject
 class TaskUndo(private val repository: TaskRepository, private val today: Today) {
-    private val _undoable = MutableStateFlow<Undoable?>(null)
-    val undoable: StateFlow<Undoable?> = _undoable.asStateFlow()
+    private val _lastStep = MutableStateFlow<LastStep?>(null)
+    val lastStep: StateFlow<LastStep?> = _lastStep.asStateFlow()
 
     suspend fun complete(task: Task) {
         val id = repository.complete(task.id, today.observe().first()) ?: return
-        _undoable.value = Undoable.Completion(id, task.id, task.title)
+        _lastStep.value = LastStep.Completion(id, task.id, task.title)
     }
 
     /** Ergänzt einen vergangenen Tag. Vorhandene Einträge bleiben, wie sie sind. */
     suspend fun backfill(taskId: Long, title: String, day: LocalDate) {
-        val id = repository.complete(taskId, day) ?: return
-        _undoable.value = Undoable.Backfill(id, day, title)
+        val id = repository.backfill(taskId, day) ?: return
+        _lastStep.value = LastStep.Backfill(id, day, title)
     }
 
-    /** Nimmt den heutigen Haken zurück. `false`, wenn er der einzige Eintrag der Aufgabe ist. */
-    suspend fun uncomplete(task: Task): Boolean {
-        val done = repository.uncomplete(task.id, today.observe().first())
+    suspend fun uncomplete(task: Task) {
+        repository.uncomplete(task.id, today.observe().first())
         // Sonst böte der Hinweis noch an, was schon geschehen ist.
-        if (done) _undoable.update { if (it is Undoable.Completion && it.taskId == task.id) null else it }
-        return done
+        _lastStep.update { if (it is LastStep.Completion && it.taskId == task.id) null else it }
     }
 
-    /** Das Blatt schließt sich beim Löschen. Das darf das Merken für Rückgängig nicht abbrechen. */
+    /** Die Seite schließt sich beim Löschen. Das darf das Merken für Rückgängig nicht abbrechen. */
     suspend fun delete(task: Task) = withContext(NonCancellable) {
         val deleted = repository.delete(task.id) ?: return@withContext
-        _undoable.value = Undoable.Deletion(deleted)
+        _lastStep.value = LastStep.Deletion(deleted)
     }
 
-    suspend fun undo(step: Undoable) = withContext(NonCancellable) {
+    fun announce(step: LastStep.Saved) {
+        _lastStep.value = step
+    }
+
+    suspend fun undo(step: LastStep) = withContext(NonCancellable) {
         expire(step)
         when (step) {
-            is Undoable.Completion -> repository.undo(step.completionId)
-            is Undoable.Backfill -> repository.undo(step.completionId)
-            is Undoable.Deletion -> repository.restore(step.task)
+            is LastStep.Completion -> repository.undo(step.completionId)
+            is LastStep.Backfill -> repository.undo(step.completionId)
+            is LastStep.Deletion -> repository.restore(step.task)
+            is LastStep.Saved -> Unit
         }
     }
 
     /** Nur den genannten Schritt vergessen, nicht einen inzwischen neueren. */
-    fun expire(step: Undoable) = _undoable.update { if (it == step) null else it }
+    fun expire(step: LastStep) = _lastStep.update { if (it == step) null else it }
 
     /** Nach einem Import passt der gemerkte Schritt nicht mehr zum Bestand. */
     fun clear() {
-        _undoable.value = null
+        _lastStep.value = null
     }
 }

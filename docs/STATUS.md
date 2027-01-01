@@ -1,7 +1,15 @@
-**Meilenstein:** M07 (Blatt) VERIFIED und vom Nutzer abgenommen (31.12.2026), Merge nach main
-freigegeben (Zweig `m07-blatt`). "Los M05" ist erteilt.
+**Meilenstein:** M08 und M09 sind abgenommen und zum Zusammenführen freigegeben (Zweig `m09-neue-aufgabe`).
+Darin steckt auch der bisherige Stand von M05.
 
-**Bekannt:** Ein falsch nachgetragener Tag lässt sich nur über "Rückgängig" direkt danach entfernen.
+**M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
+`scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
+danach beide Mess-Apps vom Handy entfernen. Das Startprofil vorher neu aufzeichnen (`scripts/startprofil.sh`),
+es stammt aus der Zeit vor M08.
 
-**Nächster Schritt:** M05 (Tempo) auf Zweig `m05-tempo` wieder aufnehmen: mit M07 zusammenbringen,
-Startprofil neu aufzeichnen, dann Messung am OnePlus 12, nur mit Zustimmung des Nutzers.
+**Termine:** Die Regel einer Aufgabe ist `Recurrence` (D035), Termine sind fest (D033).
+
+**Erinnerungen:** noch nicht gebaut. Der Nutzer entscheidet später, getrennt von der Aufgabe.
+
+**Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
+
+**Nächster Schritt:** Der Nutzer entscheidet, was als Nächstes kommt.

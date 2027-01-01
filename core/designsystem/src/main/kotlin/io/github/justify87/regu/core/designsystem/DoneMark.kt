@@ -23,6 +23,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 
+/** Einmal für alle Karten: Das Berechnen ist teuer und bremste sonst jede Karte beim Scrollen. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private val RingToCookie by lazy { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
+
 /** Ein offener Ring, der sich beim Erledigen federnd in eine gefüllte Form mit Haken verwandelt. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -33,26 +37,25 @@ fun DoneMark(done: Boolean, colors: UrgencyColors, modifier: Modifier = Modifier
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "Erledigt",
     )
-    val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
     val path = remember { Path() }
     Box(
-        modifier = modifier.size(28.dp).graphicsLayer {
+        modifier = modifier.size(22.dp).graphicsLayer {
             scaleX = 1f + 0.2f * progress
             scaleY = scaleX
         },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            morph.toPath(progress.coerceIn(0f, 1f), path)
+            RingToCookie.toPath(progress.coerceIn(0f, 1f), path)
             path.transform(Matrix().apply { scale(size.width, size.height) })
             drawPath(path, colors.content, alpha = progress.coerceIn(0f, 1f))
-            drawPath(path, colors.content, style = Stroke(3.5.dp.toPx()))
+            drawPath(path, colors.content, style = Stroke(2.dp.toPx()))
         }
         Icon(
             painter = painterResource(R.drawable.ic_check),
             contentDescription = null,
             tint = colors.container,
-            modifier = Modifier.size(18.dp).graphicsLayer {
+            modifier = Modifier.size(15.dp).graphicsLayer {
                 scaleX = progress.coerceAtLeast(0f)
                 scaleY = scaleX
                 alpha = progress.coerceIn(0f, 1f)

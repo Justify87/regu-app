@@ -7,25 +7,27 @@ env:
 ---
 - launchApp:
     clearState: true
-- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - 2); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
-- tapOn: "Neue Aufgabe"
-- inputText: "Bad putzen"
-- tapOn: "Zuletzt: heute"
-- tapOn: "Gestern"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"
+- assertVisible: "Noch nie erledigt"
+- tapOn: "Tag nachtragen"
+- runFlow:
+    file: teile/tag-waehlen.yaml
+    env:
+      TAGE: "1"
 - assertNotVisible: "nach .*"
 - tapOn: "Tag nachtragen"
 - runFlow:
-    when:
-      true: ${output.vormonat}
-    commands:
-      - tapOn: "Zum vorherigen Monat wechseln"
-- tapOn: ${output.tag}
-- tapOn: "Übernehmen"
+    file: teile/tag-waehlen.yaml
+    env:
+      TAGE: "2"
 - assertVisible: ".* nachgetragen"
 - assertVisible: ${ABSTAND}
 - takeScreenshot: 1-verlauf
@@ -33,17 +35,26 @@ env:
 - tapOn: "Rückgängig"
 - assertNotVisible: ${ABSTAND}
 
-# Heute abhaken geht hier nicht, aber heute nachtragen. Danach im Blatt etwas anderes speichern.
+# Heute abhaken geht hier nicht, aber heute nachtragen. Danach auf der Seite etwas anderes speichern.
 - tapOn: "Tag nachtragen"
 - tapOn: "Heute.*"
 - tapOn: "Übernehmen"
 - assertVisible: ${ABSTAND}
 - tapOn: "Zurück"
-- assertVisible: "Zuletzt: heute"
-- tapOn: "jede Woche"
-- tapOn: "Monate"
+- assertVisible: "Jeden .*"
+- tapOn: "Monat"
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"
+# Die Liste zeigt den neuen Termin. Der Haken von heute steht weiter unter "Heute".
+- assertVisible: "Gespeichert: .*"
+- repeat:
+    while:
+      notVisible: "Heute .*"
+    times: 8
+    commands:
+      - swipe:
+          direction: RIGHT
+- tapOn: "Heute .*"
 - assertVisible: "Bad putzen ist heute erledigt"
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"

@@ -5,6 +5,8 @@ plugins {
 // Kommt aus der CI. Fehlt er, wird mit dem lokalen Debug-Schlüssel signiert.
 val devKeystore = providers.environmentVariable("REGU_DEV_KEYSTORE").orNull
 
+val shrink = providers.gradleProperty("regu.shrink").orNull != "false"
+
 android {
     namespace = "io.github.justify87.regu"
 
@@ -26,6 +28,13 @@ android {
     }
 
     buildTypes {
+        // R8 verkleinert und beschleunigt. Nur zum Aufzeichnen des Startprofils aus (scripts/startprofil.sh),
+        // denn das Profil braucht die ursprünglichen Namen.
+        release {
+            isMinifyEnabled = shrink
+            isShrinkResources = shrink
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
         // Zum Ausprobieren auf dem Handy: so schnell wie ein Release, aber als eigene App
         // "Regu Dev" mit temporärem Schlüssel (siehe D009). Der Release-Build bleibt unsigniert.
         create("dev") {
@@ -34,6 +43,15 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             signingConfig = signingConfigs.getByName(if (devKeystore != null) "dev" else "debug")
+        }
+        // Zum Messen (Modul :benchmark): wie "Regu Dev", aber mit eigener Kennung und Testaufgaben.
+        create("benchmark") {
+            initWith(getByName("dev"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".benchmark"
+            versionNameSuffix = "-messung"
+            signingConfig = signingConfigs.getByName("debug")
+            isProfileable = true
         }
     }
 

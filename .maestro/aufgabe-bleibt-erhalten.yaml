@@ -11,10 +11,13 @@ env:
 - assertVisible: "Noch keine Aufgaben.*"
 - takeScreenshot: 1-leer
 
-# Anlegen braucht nur zwei Handgriffe: Plus und Speichern. Der Cursor steht schon im Namen.
-- tapOn: "Neue Aufgabe"
-- inputText: ${AUFGABE}
-- tapOn: "Speichern"
+# Mit "Weiter" gelten alle Vorschläge.
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: ${AUFGABE}
+- tapOn: "Aufgabe hinzufügen"
+- assertVisible: "Hinzugefügt: heute"
 - assertVisible: ${AUFGABE}
 - takeScreenshot: 2-angelegt
 

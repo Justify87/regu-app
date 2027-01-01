@@ -1,0 +1,13 @@
+# Öffnet die Seite, tippt ${NAME} und nimmt alle Vorschläge: keine Kategorie, Tag der offenen Karte, jede Woche.
+# Danach sind alle Schritte offen, angelegt ist noch nichts.
+appId: io.github.justify87.regu.dev
+name: Teil Neu
+---
+- tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
+- inputText: ${NAME}
+- repeat:
+    times: 4
+    commands:
+      - tapOn: "Weiter"
+- assertVisible: "Aufgabe hinzufügen"

@@ -23,7 +23,5 @@ internal fun Project.configureAndroid(android: CommonExtension) {
     android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
     android.testOptions.unitTests.isIncludeAndroidResources = true
-    android.testOptions.unitTests.all {
-        it.systemProperty("robolectric.enabledSdks", libs.int("testSdk"))
-    }
+    android.sourceSets.findByName("test")?.resources?.srcDir(rootProject.file("build-logic/robolectric"))
 }

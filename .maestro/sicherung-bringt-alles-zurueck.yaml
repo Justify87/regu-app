@@ -18,16 +18,18 @@ env:
 
 # Hinzufügen verdoppelt, Ersetzen stellt genau den Stand der Datei her.
 - tapOn: "Mehr"
+- tapOn: "Einstellungen"
 - tapOn: "Sicherung einspielen"
 - tapOn: ${output.datei}
 - assertVisible: ".*${ERWARTET}.*"
 - takeScreenshot: 1-rueckfrage
 - tapOn: "Hinzufügen"
-- tapOn: "Mehr"
 - tapOn: "Sicherung einspielen"
 - tapOn: ${output.datei}
 - assertVisible: ".*In der App sind schon 4 Aufgaben.*"
 - tapOn: "Ersetzen"
+- assertVisible: "2 Aufgaben eingespielt"
+- tapOn: "Zurück"
 - assertVisible:
     text: "Bad putzen"
     index: 0

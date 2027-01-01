@@ -4,25 +4,44 @@ name: Teil Sichern
 ---
 - launchApp:
     clearState: true
-- tapOn: "Neue Aufgabe"
-- inputText: "Bad putzen"
-- tapOn: "Zuletzt: heute"
-- tapOn: "Gestern"
-- tapOn: "Kategorie"
-- tapOn: "Neu"
-- inputText: "Haushalt"
-- tapOn: "Speichern"
-- tapOn: "Bad putzen erledigen"
-- assertVisible: "in 7 Tagen fällig.*"
+- runFlow:
+    file: neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "\\+ Neu"
+- inputText: "Putzen"
+- tapOn: "Notiz"
+- inputText: "Mit Essig"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Bad putzen"
+- tapOn: "Verlauf"
+- tapOn: "Tag nachtragen"
+- runFlow:
+    file: tag-waehlen.yaml
+    env:
+      TAGE: "1"
+- tapOn: "Tag nachtragen"
+- tapOn: "Heute.*"
+- tapOn: "Übernehmen"
+- assertVisible: "nach 1 Tag"
+- tapOn: "Zurück"
+- tapOn: "Schließen"
+- assertNotVisible: "Speichern"
+- assertVisible: "Bad putzen ist heute erledigt"
 
-- tapOn: "Neue Aufgabe"
-- inputText: "Reifen wechseln"
-- tapOn: "jede Woche"
-- tapOn: "Monate"
-- tapOn: "Speichern"
+- runFlow:
+    file: neu.yaml
+    env:
+      NAME: "Reifen wechseln"
+- tapOn: "Monat"
+- tapOn: "andere"
+- inputText: "7"
+- tapOn: "Aufgabe hinzufügen"
 - assertVisible: "Reifen wechseln"
 
 - tapOn: "Mehr"
+- tapOn: "Einstellungen"
 - tapOn: "Sicherung erstellen"
 - tapOn:
     id: "android:id/title"
