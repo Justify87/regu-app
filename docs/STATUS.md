@@ -1,7 +1,7 @@
 **Meilenstein:** M01 bis M11 sind in `main` (M05 ohne Handy-Messung).
 
-**In Arbeit:** nichts. Geplant sind M14 (schneller testen, `docs/milestones/M14.md`, empfohlen zuerst) und M12 (Farben der
-Aufgaben, `docs/milestones/M12.md`). Entwurf zu M12 mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
+**In Arbeit:** M14 (schneller testen, `docs/milestones/M14.md`), Zweig `m14-schneller-testen`. Schritt 1 ist gebaut.
+Danach M12 (Farben der Aufgaben, `docs/milestones/M12.md`). Entwurf zu M12 mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
 in `StoredSettings` speichern, in `SettingsScreen` zeigen.
@@ -19,4 +19,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Der Nutzer entscheidet, ob M14 oder M12 zuerst kommt.
+**Nächster Schritt:** Nach Freigabe M14, Schritt 2 (Probe an den Einstellungen).
