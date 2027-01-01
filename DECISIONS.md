@@ -41,6 +41,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D034 | Ganze Seite zum Anlegen und Bearbeiten, Schritt für Schritt (Nutzer, 01.01.2027) | Ersetzt D027. Mit Notiz, Kategorie, Beginn und Regeln wird ein Blatt zu eng. Mehr Handgriffe, dafür ist immer nur der nächste Schritt zu überlegen |
 | D035 | Echte Wiederholungsregeln (`Recurrence`) statt einer Zahl von Tagen (Nutzer, 01.01.2027) | Ersetzt D017. "Jeden Monat am 15." und "3. Dienstag" lassen sich in Tagen nicht ausdrücken. Die Dringlichkeit misst sich am üblichen Abstand, damit die Farben wie gewohnt wandern |
 | D036 | Beendete Aufgaben stehen blass am Ende von "Später" | Sonst wären sie unauffindbar und ließen sich weder löschen noch neu starten |
+| D037 | Ruhige Seite: Karten mit aktuellem Wert, Auswahl erst beim Antippen, im Aussehen des Karteikastens (Nutzer, 01.01.2027) | Ersetzt die Schritte aus D034, die ganze Seite bleibt. Die Seite mit allen Knöpfen hat den Nutzer erschlagen. Rhythmus ändern kostet dafür einen Tipp mehr |
 
 ## D009: Temporärer Dev-Schlüssel
 

@@ -63,6 +63,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M07](docs/milestones/M07.md) | Blatt statt Formular und Detailseite, Tag nachtragen | Anlegen mit 2, Ändern mit 3 Handgriffen, nichts Getipptes geht verloren | VERIFIED (31.12.2026: Tests und fünf Maestro-Abläufe mit Gegenproben, vom Nutzer abgenommen. Rhythmus ändern braucht 4 Handgriffe) |
 | [M08](docs/milestones/M08.md) | Tage als Registerkarten, schlanke Karten, Einstellungsseite | Tage, Nachrücken, Zähler, Einstellung und Sicherung belegt, vom Nutzer abgenommen | VERIFIED (01.01.2027: Tests und Maestro-Abläufe, vom Nutzer abgenommen) |
 | [M09](docs/milestones/M09.md) | Ganze Seite "Neue Aufgabe" mit echten Wiederholungsregeln und Notiz | Terminregeln, Umstellung alter Daten, Umentscheiden und Bearbeiten belegt, vom Nutzer abgenommen | VERIFIED (01.01.2027: Tests, sieben Maestro-Abläufe, zwei Gegenproben, Update von Build 29 auf 30, vom Nutzer abgenommen) |
+| [M10](docs/milestones/M10.md) | Ruhige Aufgabenseite: Werte zeigen, Auswahl beim Antippen | Anlegen mit 2 Handgriffen, alle Regeln weiter erreichbar, Aussehen wie die Liste, vom Nutzer abgenommen | TODO (Entwurf beim Nutzer) |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

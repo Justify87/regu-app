@@ -15,8 +15,11 @@ Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eige
 - Heute Erledigtes steht unten, mit Haken und blasserem Namen.
 - Blasser Ring: nur Ausblick, hier lässt sich noch nichts abhaken.
 
-- **Auswahl:** gestrichelt ist ein Vorschlag, getönt mit Rand gewählt (`OptionChip`). Voll gefüllt ist je Seite nur
-  der Hauptknopf. Was zusammengehört, liegt in einem Kasten.
+- **Jede Seite ist Karteikasten:** blauer Kopf, eine Registerkarte mit dem Titel, darunter Papier. Das gilt auch für
+  Blätter von unten und neue Seiten (Nutzer, 01.01.2027). Nichts darf wie eine fremde App aussehen.
+- **Angaben** stehen auf Karten in Form und Abstand der Aufgabenkarten, in neutraler Farbe.
+- **Gewählt** sieht überall gleich aus: Knöpfe wie "Alle" im Filter, Listenzeilen in der Farbe des Kopfes mit Haken.
+  Einen eigenen Stil für Vorschläge gibt es nicht.
 
 ## Farbe
 
@@ -29,7 +32,7 @@ Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eige
 
 - `MaterialExpressiveTheme` mit `MotionScheme.expressive()`, Federn statt fester Zeiten.
 - Abhaken: Symbol verformt sich, kurzes haptisches Feedback, Karte wird neutral und gleitet nach unten.
-- Plus: Die Seite wächst aus dem Knopf heraus. Neue Schritte gleiten von unten ins Bild (D034).
+- Plus: Die Seite wächst aus dem Knopf heraus. Auswahlblätter gleiten von unten ins Bild (D037).
 - Tage wechseln per Tipp oder Wischen.
 - Systemeinstellung "Animationen reduzieren" beachten.
 

@@ -4,7 +4,7 @@ zweck: Belegte Regeln zur Bedienung, dazu was der Nutzer daraus entschieden hat
 stand: 2027-01-01
 gilt_fuer: Oberfläche in :feature:tasks und :core:designsystem
 aussehen: docs/DESIGN.md
-umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md, docs/milestones/M09.md]
+umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md, docs/milestones/M09.md, docs/milestones/M10.md]
 ---
 
 # Design-Wissen
@@ -18,32 +18,39 @@ umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.
 | `[Q1]` | Beleg, siehe [Quellen](#quellen) |
 | `[Regu]` | Eigene Ableitung oder Entscheidung, keine fremde Quelle |
 
-**Leitsatz:** Häufiges mit einem Tipp, Seltenes höchstens eine Ebene tiefer, nichts geht verloren.
+**Leitsatz:** Die Seite zeigt Antworten, keine Möglichkeiten. Auswahl kommt beim Antippen, nichts geht verloren.
 
 | Aufgabe | Handgriffe vorher | Ziel |
 |---|---|---|
-| Wochenaufgabe anlegen, ohne Tippen gezählt | 4 | 6, mit einer Idee 3 (D034) |
-| Aufgabe ändern | 4 | 3 |
+| Wochenaufgabe anlegen, ohne Tippen gezählt | 6 | 2 (D037) |
+| Rhythmus einer Aufgabe ändern | 3 | 4, dafür ruhige Seite (D037) |
 | Abhaken | 1 | 1 |
 | Abhaken zurücknehmen, nach dem Hinweis | nur über das Datum | 1 |
 | Nach Kategorie filtern | 1 | 1 |
 
-## F1 Anlegen: eine Seite, Schritt für Schritt
+## F1 Anlegen: eine ruhige Seite
 
-**Befund des Nutzers (01.01.2027):** Das kleine Blatt reicht nicht. Es fehlen Notiz und echte Regeln, und alles
-auf einmal überflutet.
+**Befund des Nutzers (01.01.2027):** Zu viele Knöpfe auf einmal, man wird erschlagen. Die Seite muss trotzdem
+aussehen wie der Rest der App.
 
 - Plus MUSS eine ganze Seite öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
-- Schritte MÜSSEN nacheinander erscheinen und danach stehen bleiben. Das Neue scrollt von selbst ins Bild. `[Regu]`
-- Der Hauptknopf MUSS immer unten sichtbar sein, auch über der Tastatur. Nur er ist voll gefüllt. `[Q1]`
-- Gestrichelt heißt Vorschlag, den "Weiter" übernimmt. Getönt mit Rand heißt gewählt. `[Regu]`
-- Es DARF NUR zu sehen sein, was zur gewählten Einheit passt. Seltenes ist eingeklappt. `[Q2]`
-- Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. Vorschläge folgen dem Datum. `[Regu]`
-- Unten steht die Regel als Satz mit den nächsten drei Terminen. `[Regu]`
+- Jede Angabe MUSS als Karte mit Bezeichnung und aktuellem Wert erscheinen, sinnvoll vorbelegt. `[Q9]`
+- Auswahl DARF erst beim Antippen erscheinen, immer nur eine zugleich, als Blatt von unten. `[Q3]` `[Q10]`
+- Blätter DARF man NICHT stapeln. "Eigener Rhythmus" ist darum eine eigene Seite. `[Q3]`
+- Die Rhythmusliste zeigt acht übliche Werte von oft nach selten, dann höchstens zwei zuletzt benutzte eigene. `[Regu]`
+- Der Name DARF den Vorschlag bestimmen, solange nichts selbst gewählt ist. Die Reihenfolge bleibt gleich. `[Regu]`
+- Freiwilliges (Kategorie, Notiz) steht hinter einer beschrifteten Zeile, ausgefüllt ist es sichtbar. `[Q2]`
+- "Nächster Termin" bietet nur Tage an, die zur Regel passen. `[Regu]`
+- Regel als Satz und die nächsten Termine stehen nur auf der Seite "Eigener Rhythmus". `[Regu]`
+- Der Hauptknopf MUSS immer unten sichtbar sein, auch über der Tastatur. `[Q1]`
+- Höchstens ein Hauptknopf, drei Schriftgrößen und eine offene Auswahl zugleich. `[Q11]`
+- Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. `[Regu]`
 - Schließen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`
 - Nach dem Speichern springt die Liste zu dem Tag, an dem die Aufgabe steht. `[Regu]`
 
-**Verworfen:** Blatt über der Liste (bis M08, D027). Plus und Minus für den Abstand, zu viele Tipps.
+**Verworfen:** Blatt für die ganze Aufgabe (D027). Schritte mit "Weiter" (D034), bei häufiger Nutzung lästig `[Q12]`.
+Knopfreihen zum Wischen und Ideen als Knöpfe. Gestrichelte Vorschläge. Schlichte Seite ohne blauen Kopf und Karten,
+sie wirkte wie eine fremde App.
 
 ## F2 Liste: mehr Aufgaben auf einen Blick
 
@@ -63,7 +70,7 @@ auf einmal überflutet.
 
 **Befund:** Die Detailseite ist ein Umweg. Stift und Papierkorb sind gleich auffällig und unbeschriftet.
 
-- Antippen einer Karte MUSS die ausgefüllte Seite öffnen, alle Schritte offen, die Tastatur bleibt zu. `[Regu]`
+- Antippen einer Karte MUSS die ausgefüllte Seite öffnen, die Tastatur bleibt zu. `[Regu]`
 - "Verlauf" und "Löschen" stehen beschriftet unter den Angaben, Löschen abgesetzt. `[Q1]`
 - Verlauf MUSS eine eigene Seite sein, weil er lang wird. `[Q3]`
 - Löschen ohne Sicherheitsfrage, dafür mit gut sichtbarem Rückgängig. `[Q7]`
@@ -91,7 +98,7 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 
 **Befund:** Fürs Wählen einer vorhandenen Kategorie steht ein großes Textfeld im Weg.
 
-- Vorhandene Kategorien als Knöpfe, dahinter "Neu". Erst dann erscheint ein Textfeld. `[Q2]`
+- Beim Bearbeiten: vorhandene Kategorien als Liste im Blatt, zuletzt "Neue Kategorie". Erst dann erscheint ein Textfeld. `[Q2]`
 - Die Filterleiste bleibt sichtbar, der aktive Filter ist immer erkennbar. `[Q2]`
 
 **Abweichung:** Das Drei-Punkte-Menü bleibt, obwohl Google es in der Kopfzeile möglichst vermeidet
@@ -122,7 +129,7 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 
 ## Quellen
 
-Gelesen am 31.12.2026. Bei Q1 bis Q3, Q6 und Q7 liegt eine Zusammenfassung zugrunde.
+Gelesen am 31.12.2026, ab Q9 am 01.01.2027. Bei Q1 bis Q3, Q6, Q7 und ab Q9 liegt eine Zusammenfassung zugrunde.
 
 | Nr. | Quelle | Aussage | Einordnung |
 |---|---|---|---|
@@ -134,3 +141,7 @@ Gelesen am 31.12.2026. Bei Q1 bis Q3, Q6 und Q7 liegt eine Zusammenfassung zugru
 | Q6 | [Android, Core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | Mindestens 48 dp, Kontrast 4,5 zu 1, kein Datenverlust bei Zurück | Offizielle Richtlinie |
 | Q7 | [NN/g, Contextual Swipe](https://www.nngroup.com/articles/contextual-swipe/) | Wischgesten werden übersehen und lösen versehentlich aus | Unabhängig, von 2017 |
 | Q8 | [Material 3, Snackbar](https://m3.material.io/components/snackbar/guidelines) | Hinweis mit Knopf soll stehen bleiben und nie der einzige Weg sein | Offizielle Richtlinie |
+| Q9 | [Android, Settings](https://developer.android.com/design/ui/mobile/guides/patterns/settings) | Name als Haupttext, aktueller Wert darunter, Auswahl im Fenster oder auf einer Unterseite | Offizielle Richtlinie |
+| Q10 | [NN/g, Simplicity vs. Choice](https://www.nngroup.com/articles/simplicity-vs-choice/) | Jede zusätzliche Option kostet Zeit und verdeckt die gesuchte | Unabhängig |
+| Q11 | [NN/g, Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | Höchstens drei Schriftgrößen und drei Kontraststufen | Unabhängig |
+| Q12 | [NN/g, Wizards](https://www.nngroup.com/articles/wizards/) | Schritt für Schritt passt zu Seltenem, bei häufiger Nutzung stört es | Unabhängig, von 2017 |

@@ -1,5 +1,5 @@
-**Meilenstein:** M08 und M09 sind abgenommen und zum Zusammenführen freigegeben (Zweig `m09-neue-aufgabe`).
-Darin steckt auch der bisherige Stand von M05.
+**Meilenstein:** M10 (ruhige Aufgabenseite) auf Zweig `m10-ruhige-seite`. Regeln sind geändert, der Code noch nicht.
+Der Entwurf liegt beim Nutzer. M08 und M09 sind in `main`.
 
 **M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
 `scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
@@ -12,4 +12,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Der Nutzer entscheidet, was als Nächstes kommt.
+**Nächster Schritt:** Nach Freigabe des Entwurfs M10 umsetzen.
