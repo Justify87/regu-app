@@ -1,7 +1,8 @@
 **Meilenstein:** M01 bis M10 sind in `main` (M05 ohne Handy-Messung).
 
 **In Arbeit:** Konzept für mehr Einstellungen (Zweig `m11-einstellungen`), noch nichts eingebaut. Entwurf:
-`build/einstellungen/index.html`, https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q. Der Meilenstein M11 entsteht erst nach der Zustimmung.
+`build/einstellungen/index.html`, https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q. Alles außer der
+Farbseite findet der Nutzer gut (01.01.2027). Die Farbseite ist neu: Vorlagen, eigener Verlauf, Tempo, Wirkung.
 
 **M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
 `scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
@@ -16,4 +17,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Der Nutzer sieht sich den Entwurf an und sagt, was davon gebaut wird.
+**Nächster Schritt:** Der Nutzer sieht sich die Farbseite an. Danach Meilenstein M11 anlegen und bauen.
