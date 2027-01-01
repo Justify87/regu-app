@@ -5,7 +5,8 @@ description: Schließt ein Arbeitspaket oder einen Meilenstein in Regu ab. Verwe
 # Abschluss
 
 1. **Prüfen:** `scripts/check-rules.sh`, dann Tests und Lint (Befehle in `CLAUDE.md`). Hat sich die
-   Oberfläche geändert, auch die Maestro-Abläufe im Emulator. Bei Fehlern: beheben oder ehrlich melden.
+   Oberfläche geändert, die Bilder in `feature/tasks/build/bilder` ansehen. Am Ende eines Meilensteins
+   auch die drei Maestro-Abläufe (`scripts/ablaeufe.sh`). Bei Fehlern: beheben oder ehrlich melden.
 2. **Gelerntes sichern:** Hat etwas nicht funktioniert und Zeit gekostet? Eine Zeile in `LESSONS.md`.
    Gilt es dauerhaft für einen Teil des Codes, zusätzlich als Regel in `.claude/rules/`.
 3. **Entscheidungen sichern:** Neue Weichenstellung? Eine Zeile in `DECISIONS.md`.

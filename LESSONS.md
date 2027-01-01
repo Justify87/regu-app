@@ -22,7 +22,7 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L014 | build | "Timeout waiting to lock Configuration Cache", Build scheitert nach grünen Aufgaben | Zwei Gradle-Aufrufe liefen gleichzeitig im selben Ordner | Alle Aufgaben in einen Aufruf packen, Gradle verteilt sie selbst |
 | L015 | pc | Emulator bricht ab: "Inconsistent display size", `skin.name` passt nicht zu `hw.lcd` | Die `config.ini` des Emulators hatte noch die Größe des Pixel 8 Pro | In `E:\Android\avd\regu.avd\config.ini` `hw.lcd.width=1440` und `hw.lcd.height=3168` setzen |
 | L016 | ui | Liste würde einer Karte nachlaufen, die beim Abhaken nach unten wandert | `LazyColumn` hält sich am Schlüssel der ersten sichtbaren Karte fest | `requestScrollToItem` in einem `SideEffect`, siehe `TaskListScreen.kt` |
-| L017 | test | Maestro ändert das Datum im Textfeld des Material-Kalenders nicht, `eraseText` löscht nichts | Nach dem Antippen steht der Cursor am Anfang des Feldes | Den Tag im Kalenderblatt antippen, siehe `abhaken-und-rueckgaengig.yaml` |
+| L017 | test | Maestro ändert das Datum im Textfeld des Material-Kalenders nicht, `eraseText` löscht nichts | Nach dem Antippen steht der Cursor am Anfang des Feldes | Den Tag im Kalenderblatt antippen, siehe `teile/tag-waehlen.yaml` |
 | L018 | test | Maestro tippt nach "Speichern" das Falsche an | Das alte Formular blendet noch aus, sein Text ist noch da | Erst `assertNotVisible: "Speichern"`, dann weiter |
 | L019 | pc | Maestro-Teil bricht mit `WindowsPathParser` ab | Der Name des Ablaufs wird zum Ordner, Windows verbietet darin Doppelpunkte | Kein `:` in `name` |
 | L020 | data | KSP: "not a valid name: import" | Room lehnt Kotlin-Schlüsselwörter als Funktionsnamen im Dao ab | Anders nennen, z. B. `importRecords` |
@@ -41,3 +41,4 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L034 | test | Maestro findet getippten Text im Namensfeld nicht, obwohl er zu sehen ist | Das Feld meldet sich anders als normaler Text | Erst nach dem Speichern in der Liste prüfen |
 | L033 | test | Lokale App lässt sich im Emulator nicht installieren: "VERSION_DOWNGRADE", dann "signatures do not match" | Vorher lief dort die Fassung von GitHub: höhere Nummer, anderer Schlüssel | Im Emulator zuerst `adb uninstall`. Dort liegen nur Testdaten, auf dem Handy niemals |
 | L035 | test | Bild vom PC zeigt die Seite, aber nicht das offene Blatt | `captureToImage` nimmt auch beim Blatt das Hauptfenster auf | Fenster mit `ShadowDialog` holen und mit `PixelCopy` aufnehmen, siehe `SettingsPicturesTest` |
+| L036 | test | Test bleibt grün, obwohl "Rückgängig" fälschlich stehen bleibt | Beim Warten läuft die Testuhr weiter, der Hinweis verschwindet nach 10 s von selbst | Nur kurz warten (2 s), siehe `TasksTest` |

@@ -1,6 +1,6 @@
 **Meilenstein:** M01 bis M11 sind in `main` (M05 ohne Handy-Messung).
 
-**In Arbeit:** M14 (schneller testen, `docs/milestones/M14.md`), Zweig `m14-schneller-testen`. Schritte 1 und 2 sind gebaut.
+**In Arbeit:** M14 (schneller testen, `docs/milestones/M14.md`), Zweig `m14-schneller-testen`. Alle drei Schritte sind gebaut, die Abnahme fehlt.
 Danach M12 (Farben der Aufgaben, `docs/milestones/M12.md`). Entwurf zu M12 mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
@@ -19,4 +19,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Der Nutzer sieht sich Zeiten und Bilder an. Nach Freigabe M14, Schritt 3 (Umzug).
+**Nächster Schritt:** Der Nutzer nimmt M14 ab. Danach Merge in frischer Haiku-Sitzung, dann M12.

@@ -1,0 +1,52 @@
+# Echte Eingaben: Die Tastatur ist gleich da, getippte Zahlen ersetzen die alte, Zurück fragt vor dem Verwerfen, Wischen wechselt den Tag.
+# Gegenprobe (muss scheitern): scripts/ablaeufe.sh -e ABSTAND="Alle 9 Tage" .maestro/bedienung.yaml
+appId: io.github.justify87.regu.dev
+name: Bedienung
+env:
+  ABSTAND: ${ABSTAND || "Alle 10 Tage"}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Blumen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
+
+- tapOn: "Blumen"
+- assertVisible: "Verlauf"
+- tapOn: "Blumen" # der Cursor steht dann hinten
+- inputText: " gießen"
+- tapOn: "Jeden .*" # schließt die Tastatur und öffnet die Auswahl
+- tapOn: "Tag"
+- runFlow:
+    file: teile/abstand-tippen.yaml
+    env:
+      JETZT: "Jeden Tag"
+      ZAHL: "10"
+- assertVisible: ${ABSTAND}
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern"
+
+- tapOn: "Blumen gießen"
+- tapOn: "Notiz"
+- inputText: "Nicht zu viel"
+- hideKeyboard
+- back
+- assertVisible: "Änderungen verwerfen\\?"
+- takeScreenshot: 1-nachfrage
+- tapOn: "Weiter bearbeiten"
+- assertVisible: "Nicht zu viel"
+- back
+- tapOn: "Verwerfen"
+- assertNotVisible: "Speichern"
+
+- assertVisible: "Blumen gießen"
+- swipe:
+    direction: LEFT
+- assertVisible: "Nichts zu tun"
+- takeScreenshot: 2-gewischt
+- swipe:
+    direction: RIGHT
+- assertVisible: "Blumen gießen"

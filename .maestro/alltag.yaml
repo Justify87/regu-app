@@ -1,0 +1,73 @@
+# Die fertige, verkleinerte App: anlegen, abhaken, ganz beenden, alles noch da, jede Seite einmal offen.
+# Gegenprobe (muss scheitern): scripts/ablaeufe.sh -e ERWARTET="Gibt es nicht" .maestro/alltag.yaml
+appId: io.github.justify87.regu.dev
+name: Alltag
+env:
+  ERWARTET: ${ERWARTET || "Fenster putzen ist heute erledigt"}
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Noch keine Aufgaben.*"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Fenster putzen"
+- runFlow:
+    file: teile/neue-kategorie.yaml
+    env:
+      KATEGORIE: "Haushalt"
+- tapOn: "Hinzufügen"
+- assertVisible: "Hinzugefügt: heute"
+- tapOn: "Fenster putzen erledigen"
+- assertVisible: "Fenster putzen ist heute erledigt"
+
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- tapOn: "Hell oder dunkel"
+- tapOn: "Dunkel"
+- assertNotVisible: "Schließen"
+- tapOn: "Farbe der App"
+- tapOn: "Grün"
+- assertNotVisible: "Schließen"
+- tapOn: "Tage im Namen erkennen"
+- takeScreenshot: 1-einstellungen
+
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: ${ERWARTET}
+- assertNotVisible: "Noch keine Aufgaben.*"
+- takeScreenshot: 2-nach-neustart
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Blumen sonntags"
+- tapOn: "Mehr Möglichkeiten"
+- assertVisible: "Ohne Ende"
+- takeScreenshot: 3-mehr-moeglichkeiten
+- tapOn: "Zurück"
+- tapOn: "Hinzufügen"
+- assertVisible: "Blumen sonntags" # sonst hieße sie jetzt "Blumen"
+
+- tapOn: "Fenster putzen"
+- tapOn: "Verlauf"
+- assertVisible: "Tag nachtragen"
+- takeScreenshot: 4-verlauf
+- tapOn: "Zurück"
+- tapOn: "Schließen"
+- assertNotVisible: "Speichern"
+
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- assertVisible: "Dunkel"
+- assertVisible: "Grün"
+- tapOn: "Kategorien"
+- assertVisible: "1 Aufgabe"
+- tapOn: "Zurück"
+- scrollUntilVisible:
+    element: "Über Regu"
+- tapOn: "Über Regu"
+- assertVisible: "Version"
+- tapOn: "Schrift Google Sans Flex"
+- assertVisible: "Copyright 2015 The Google Sans Flex Authors.*"
+- takeScreenshot: 5-lizenz

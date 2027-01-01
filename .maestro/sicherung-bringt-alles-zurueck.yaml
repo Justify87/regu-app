@@ -1,10 +1,10 @@
-# Export, leere App, Import: Alle Aufgaben samt Verlauf sind wieder da. Danach die Rückfrage beim Import.
-# Mit echter Neuinstallation dazwischen: scripts/neuinstallation.sh
-# Gegenprobe (muss scheitern): maestro test -e ERWARTET="5 Aufgaben" <diese Datei>
+# Export, leere App, Import über die echte Dateiauswahl: Alle Aufgaben samt Verlauf sind wieder da.
+# Die Rückfrage beim Import prüft BackupTest am PC. Mit echter Neuinstallation dazwischen: scripts/neuinstallation.sh
+# Gegenprobe (muss scheitern): scripts/ablaeufe.sh -e ERWARTET="Gibt es nicht" .maestro/sicherung-bringt-alles-zurueck.yaml
 appId: io.github.justify87.regu.dev
 name: Sicherung bringt alles zurück
 env:
-  ERWARTET: ${ERWARTET || "In der App sind schon 2 Aufgaben"}
+  ERWARTET: ${ERWARTET || "Bad putzen ist heute erledigt"}
 ---
 - evalScript: ${output.datei = "regu-test-" + Date.now() + ".json"}
 - runFlow:
@@ -15,24 +15,4 @@ env:
     file: teile/einspielen.yaml
     env:
       DATEI: ${output.datei}
-
-# Hinzufügen verdoppelt, Ersetzen stellt genau den Stand der Datei her.
-- tapOn: "Mehr"
-- tapOn: "Einstellungen"
-- tapOn: "Sicherung einspielen"
-- tapOn: ${output.datei}
-- assertVisible: ".*${ERWARTET}.*"
-- takeScreenshot: 1-rueckfrage
-- tapOn: "Hinzufügen"
-- tapOn: "Sicherung einspielen"
-- tapOn: ${output.datei}
-- assertVisible: ".*In der App sind schon 4 Aufgaben.*"
-- tapOn: "Ersetzen"
-- assertVisible: "2 Aufgaben eingespielt"
-- tapOn: "Zurück"
-- assertVisible:
-    text: "Bad putzen"
-    index: 0
-- assertNotVisible:
-    text: "Bad putzen"
-    index: 1
+- assertVisible: ${ERWARTET}
