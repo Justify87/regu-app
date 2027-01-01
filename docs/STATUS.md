@@ -1,6 +1,6 @@
-**Meilenstein:** M01 bis M10 sind in `main` (M05 ohne Handy-Messung). M11 ist gebaut, Abnahme offen.
+**Meilenstein:** M01 bis M11 sind in `main` (M05 ohne Handy-Messung).
 
-**In Arbeit:** M11, neue Einstellungsseite (Zweig `m11-einstellungen`). Umfang in `docs/milestones/M11.md`.
+**In Arbeit:** nichts. Als Nächstes M12 (Farben der Aufgaben), Umfang in `docs/milestones/M12.md`.
 Entwurf mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
@@ -19,4 +19,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Nutzer nimmt M11 ab, dann zusammenführen. Danach M12 (Farben der Aufgaben).
+**Nächster Schritt:** M12 bauen, sobald der Nutzer es möchte.
