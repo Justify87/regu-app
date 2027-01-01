@@ -2,7 +2,7 @@
 und geprüft, **wartet auf Abnahme und Freigabe zum Zusammenführen**.
 
 **Als Nächstes:** nach der Abnahme M12 in `SPEC.md` auf VERIFIED setzen und zusammenführen. Dann auf Zustimmung M13
-(Pause, Tagesbeginn, automatische Sicherung, `docs/milestones/M13.md`).
+(Pause, Tagesbeginn, automatische Sicherung, `docs/milestones/M13.md`) oder M15 (Icons, `docs/milestones/M15.md`, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
 in `StoredSettings` speichern, in `SettingsScreen` zeigen.

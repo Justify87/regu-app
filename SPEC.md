@@ -71,6 +71,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M12](docs/milestones/M12.md) | Farben der Aufgaben selbst einstellen: Vorlagen, eigener Verlauf, Tempo, Wirkung, Vorschau | Jede Einstellung wirkt in der Liste und übersteht den Neustart, Schrift immer mindestens 4,5 zu 1, vom Nutzer abgenommen | IMPLEMENTED (02.01.2027: 199 Tests, drei Maestro-Abläufe, sieben Gegenproben, Abnahme steht aus) |
 | [M13](docs/milestones/M13.md) | Pause, Tagesbeginn, automatische Sicherung | wird bei Beginn festgelegt | TODO |
 | [M14](docs/milestones/M14.md) | Schneller testen: mehr am PC, drei Abläufe im Emulator | Prüfung am Meilensteinende höchstens 7 Minuten, keine Prüfung ersatzlos weg, vom Nutzer abgenommen | VERIFIED (02.01.2027: 122 Tests am PC, drei Maestro-Abläufe in 3:50 min, 19 eingebaute Fehler gefunden, CI grün, vom Nutzer abgenommen) |
+| [M15](docs/milestones/M15.md) | Icons für Aufgaben und Kategorien: ein Katalog, vier Stile, Suche | Icons suchen, wählen und behalten, auch nach Neustart, Rückgängig und Sicherung, 95 % der Testanfragen treffen, vom Nutzer abgenommen | TODO |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

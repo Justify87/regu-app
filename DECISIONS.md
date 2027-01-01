@@ -50,6 +50,8 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D043 | Farbschwellen sind einstellbar und liegen auf ganzen Tagen, gerechnet auf eine wöchentliche Aufgabe: Gelb am Termin, Orange nach 2, Rot nach 4 Tagen (M12). Ersetzt D007 | Wöchentlich wie bisher, in Tagen verständlicher als in Prozent. Alle 10 Tage wird es einen Tag später rot |
 | D044 | Mit "In festen Tagen" ordnet sich auch "Heute" nach Tagen zu spät statt nach Anteil am Rhythmus | Sonst stünde Gelb über Rot |
 | D045 | Eigene Farben in Oklch gespeichert (`Shade`), fertige Vorlagen im Designsystem (`SignalSets`), Schrift und Hell oder Dunkel rechnet `signal()` | Regler verlieren beim Schieben nichts, und unlesbare Farben sind unmöglich |
+| D046 | Vier Icon-Sets als vier Stile eines gemeinsamen Katalogs, gespeichert wird das Motiv (M15) (Nutzer, 02.01.2027) | Gesucht wird die Sache, nicht das Set. Frei gemischt stünde jedes Motiv bis zu viermal in der Suche und die Liste wirkte unruhig |
+| D047 | Icon auf der Aufgabe erlaubt, freiwillig und einfarbig (M15) (Nutzer, 02.01.2027) | Ändert "nur ihr Name". Farbe bleibt der Dringlichkeit vorbehalten |
 
 ## D009: Temporärer Dev-Schlüssel
 
