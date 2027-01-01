@@ -2,9 +2,11 @@ package io.github.justify87.regu
 
 import android.app.UiModeManager
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isOff
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -51,6 +53,53 @@ class SettingsTest {
     }
 
     @Test
+    fun `Vorlage waehlen, anpassen und ersetzte eigene Farben zurueckholen`() {
+        app.openSettings()
+        app.see("Warm")
+        app.tap("Farben der Aufgaben")
+        app.see("Vorlagen")
+        app.tap("Ampel")
+        app.recolor("Ab 1 Tag zu spät", "Violett")
+        app.waitUntilExactlyOneExists(hasText("Eigene") and isSelected(), 10_000)
+
+        app.tap("Abendrot")
+        app.recolor("Heute dran", "Blau")
+        app.see("Deine bisherigen eigenen Farben sind ersetzt")
+        app.tap("Rückgängig")
+        app.waitUntilExactlyOneExists(hasText("Abendrot") and isSelected(), 10_000)
+        app.tap("Eigene")
+        app.scrollTo("Ab 1 Tag zu spät")
+        app.tap("Ab 1 Tag zu spät")
+        app.waitUntilExactlyOneExists(hasContentDescription("Violett") and isSelected(), 10_000)
+        app.tap("Schließen")
+        app.dontSee("Schließen")
+        app.tap("Zurück")
+        app.see("Eigene")
+    }
+
+    @Test
+    fun `Farben einfuegen, entfernen und ganz abschalten`() {
+        app.openSettings()
+        app.tap("Farben der Aufgaben")
+        app.scrollTo("Farbe hinzufügen")
+        app.tap("Farbe hinzufügen")
+        app.see("Farbe entfernen")
+        app.tap("Schließen")
+        app.dontSee("Schließen")
+        app.scrollTo("Ab 1 Tag zu spät")
+        app.tap("Ab 1 Tag zu spät")
+        app.tap("Farbe entfernen")
+        app.dontSee("Farbe entfernen")
+        app.dontSee("Ab 1 Tag zu spät")
+        app.see("Ab 2 Tagen zu spät")
+        app.scrollTo("Aus")
+        app.tap("Aus")
+        app.tap("Zurück")
+        app.see("Aussehen")
+        app.see("Aus")
+    }
+
+    @Test
     fun `Ueber Regu zeigt Version und Lizenz im Wortlaut`() {
         app.openSettings()
         app.onNodeWithText("Über Regu").performScrollTo()
@@ -91,6 +140,20 @@ class SettingsTest {
         app.see("Rasen")
         app.tap("Rückgängig") // geht auch in der Liste noch
         app.see("Garten")
+    }
+
+    private fun App.scrollTo(text: String) {
+        see(text)
+        onNodeWithText(text).performScrollTo()
+    }
+
+    /** Öffnet die Farbe [line] und wählt einen der fertigen Töne. */
+    private fun App.recolor(line: String, tone: String) {
+        scrollTo(line)
+        tap(line)
+        tap(tone)
+        tap("Schließen")
+        dontSee("Schließen")
     }
 
     private fun nightMode() = shadowOf(app.activity.getSystemService(UiModeManager::class.java)).applicationNightMode

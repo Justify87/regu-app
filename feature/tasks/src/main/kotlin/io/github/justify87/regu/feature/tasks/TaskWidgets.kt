@@ -31,21 +31,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.core.designsystem.DoneMark
-import io.github.justify87.regu.core.designsystem.UrgencyColors
+import io.github.justify87.regu.core.designsystem.TaskLook
 import io.github.justify87.regu.core.domain.Mark
 import java.time.LocalDate
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
 /** Offen: ein Ring. Blass: gerade nichts zu tun. Heute erledigt: gefüllte Form mit Haken, noch einmal antippen nimmt ihn zurück. */
 @Composable
-internal fun DoneButton(title: String, mark: Mark, colors: UrgencyColors, onToggle: () -> Unit) {
+internal fun DoneButton(title: String, mark: Mark, look: TaskLook, onToggle: () -> Unit) {
     if (mark == Mark.PREVIEW || mark == Mark.ENDED) {
         val ended = mark == Mark.ENDED
         val description = stringResource(R.string.tasks_ended)
         Box(
             modifier = Modifier.size(48.dp).alpha(0.35f).semantics { if (ended) contentDescription = description },
             contentAlignment = Alignment.Center,
-        ) { DoneMark(done = ended, colors) }
+        ) { DoneMark(done = ended, look) }
         return
     }
     val done = mark == Mark.DONE
@@ -63,7 +63,7 @@ internal fun DoneButton(title: String, mark: Mark, colors: UrgencyColors, onTogg
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
-        DoneMark(done, colors)
+        DoneMark(done, look)
     }
 }
 

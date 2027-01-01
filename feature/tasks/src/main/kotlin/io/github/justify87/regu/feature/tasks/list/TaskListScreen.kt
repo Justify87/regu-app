@@ -62,6 +62,8 @@ import io.github.justify87.regu.feature.tasks.Choice
 import io.github.justify87.regu.feature.tasks.LastStep
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
+import io.github.justify87.regu.feature.tasks.colors.TaskPaint
+import io.github.justify87.regu.feature.tasks.colors.rememberTaskPaint
 import io.github.justify87.regu.feature.tasks.tabText
 import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
@@ -84,6 +86,7 @@ internal fun TaskListRoute(links: TaskListLinks, viewModel: TaskListViewModel = 
 @Composable
 internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAction) -> Unit, links: TaskListLinks) {
     val pager = rememberPagerState { state.days.size }
+    val paint = rememberTaskPaint(state.colors)
     // Nach dem Speichern steht die Aufgabe vielleicht an einem anderen Tag. Dann geht es dorthin.
     LaunchedEffect(state.lastStep) {
         val day = (state.lastStep as? LastStep.Saved)?.day ?: return@LaunchedEffect
@@ -130,7 +133,7 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
             if (tasks.isEmpty()) {
                 EmptyDay(stringResource(if (state.hasTasks) R.string.tasks_empty_day else R.string.tasks_empty))
             } else {
-                TaskList(tasks, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
+                TaskList(tasks, paint, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
             }
         }
     }
@@ -151,6 +154,7 @@ private fun EmptyDay(text: String) {
 @Composable
 private fun TaskList(
     tasks: List<PlannedTask>,
+    paint: TaskPaint,
     onAction: (TaskListAction) -> Unit,
     onEditTask: (Long) -> Unit,
     bottom: Dp,
@@ -180,6 +184,7 @@ private fun TaskList(
         items(tasks, key = { it.task.id }, contentType = { "task" }) { item ->
             TaskCard(
                 item = item,
+                paint = paint,
                 onToggle = {
                     val done = item.mark == Mark.DONE
                     onAction(if (done) TaskListAction.Uncomplete(item.task) else TaskListAction.Complete(item.task))

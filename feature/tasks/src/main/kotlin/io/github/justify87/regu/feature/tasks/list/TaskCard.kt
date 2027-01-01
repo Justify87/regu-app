@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -20,22 +21,27 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import io.github.justify87.regu.core.designsystem.urgencyColors
+import io.github.justify87.regu.core.designsystem.badgeColor
+import io.github.justify87.regu.core.designsystem.taskLook
 import io.github.justify87.regu.core.domain.Mark
 import io.github.justify87.regu.core.domain.PlannedTask
 import io.github.justify87.regu.feature.tasks.DoneButton
 import io.github.justify87.regu.feature.tasks.R
+import io.github.justify87.regu.feature.tasks.colors.TaskPaint
 
 /** Nur der Name. Wie dringend es ist, sagen Farbe und Zähler. */
 @Composable
-internal fun TaskCard(item: PlannedTask, onToggle: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = urgencyColors(item.urgency?.heat ?: 0f)
+internal fun TaskCard(item: PlannedTask, paint: TaskPaint, onToggle: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    val signal = remember(item, paint) { paint.of(item) }
+    val look = taskLook(signal, paint.inRing)
     val missed = item.missed
+    // Auf einer farbigen Karte gilt immer die dazu passende Schrift.
+    val pale = (item.mark == Mark.DONE || item.mark == Mark.ENDED) && (signal == null || paint.inRing)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = colors.container,
-        contentColor = colors.content,
+        color = look.container,
+        contentColor = look.content,
     ) {
         Row(
             modifier = Modifier
@@ -45,14 +51,14 @@ internal fun TaskCard(item: PlannedTask, onToggle: () -> Unit, onOpen: () -> Uni
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            DoneButton(item.task.title, item.mark, colors, onToggle)
+            DoneButton(item.task.title, item.mark, look, onToggle)
             Text(
                 text = item.task.title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (item.mark == Mark.DONE || item.mark == Mark.ENDED) MaterialTheme.colorScheme.onSurfaceVariant else colors.content,
+                color = if (pale) MaterialTheme.colorScheme.onSurfaceVariant else look.content,
                 modifier = Modifier.weight(1f).padding(vertical = 8.dp),
             )
-            if (missed > 0) MissedCount(missed, colors.content)
+            if (missed > 0) MissedCount(missed, badgeColor(look.container, look.content))
         }
     }
 }
@@ -64,7 +70,7 @@ private fun MissedCount(count: Int, color: Color) {
         text = stringResource(R.string.tasks_missed_short, count),
         style = MaterialTheme.typography.labelLarge,
         modifier = Modifier
-            .background(color.copy(alpha = 0.12f), CircleShape)
+            .background(color, CircleShape)
             .padding(horizontal = 10.dp, vertical = 4.dp)
             .semantics { contentDescription = description },
     )

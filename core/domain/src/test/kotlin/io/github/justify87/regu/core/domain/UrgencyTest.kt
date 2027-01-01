@@ -31,28 +31,6 @@ class UrgencyTest {
     }
 
     @Test
-    fun `alle 10 Tage ist Tag 9 neutral, Tag 10 gelb, Tag 13 orange und Tag 15 rot`() {
-        assertEquals(UrgencyLevel.NEUTRAL, everyTenDays(9).level)
-        assertEquals(UrgencyLevel.YELLOW, everyTenDays(10).level)
-        assertEquals(UrgencyLevel.YELLOW, everyTenDays(12).level)
-        assertEquals(UrgencyLevel.ORANGE, everyTenDays(13).level)
-        assertEquals(UrgencyLevel.RED, everyTenDays(15).level)
-        assertEquals(UrgencyLevel.RED, everyTenDays(500).level)
-    }
-
-    @Test
-    fun `die Farbe fliesst zwischen den Stufen und springt nicht zurueck`() {
-        assertEquals(0f, everyTenDays(9).heat)
-        assertEquals(1f, everyTenDays(10).heat)
-        assertEquals(1.4f, everyTenDays(11).heat, 0.001f)
-        assertEquals(2.2f, everyTenDays(13).heat, 0.001f)
-        assertEquals(3f, everyTenDays(15).heat)
-        assertEquals(3f, everyTenDays(500).heat)
-        val heats = (0L..30L).map { everyTenDays(it).heat }
-        assertEquals(heats.sorted(), heats)
-    }
-
-    @Test
     fun `die Zeitumstellung veraendert die Tageszahl nicht`() {
         val berlin = ZoneId.of("Europe/Berlin")
         // Kurz vor Mitternacht bis kurz nach Mitternacht: im Maerz fehlt dazwischen eine Stunde.
@@ -80,6 +58,14 @@ class UrgencyTest {
     }
 
     @Test
+    fun `mit festen Tagen steht oben, was am laengsten ueberfaellig ist`() {
+        val yearly = task(id = 1, intervalDays = 365, daysAgo = 372)
+        val weekly = task(id = 2, intervalDays = 7, daysAgo = 11)
+
+        assertEquals(listOf(yearly, weekly), listOf(weekly, yearly).rankedOn(today, fixedDays = true).map { it.task })
+    }
+
+    @Test
     fun `ueberfaellige Tage zaehlen ab dem Faelligkeitstag`() {
         assertEquals(-1, everyTenDays(9).overdueDays)
         assertEquals(0, everyTenDays(10).overdueDays)
@@ -88,7 +74,7 @@ class UrgencyTest {
 
     @Test
     fun `eine beendete Aufgabe ist nie dringend`() {
-        assertEquals(UrgencyLevel.NEUTRAL, task(1, 7, 100).copy(dueOn = null).urgencyOn(today).level)
+        assertEquals(-7, task(1, 7, 100).copy(dueOn = null).urgencyOn(today).overdueDays)
         assertEquals(0, task(1, 7, 100).copy(dueOn = null).missedOn(today))
     }
 }

@@ -29,6 +29,17 @@ env:
 - tapOn: "Farbe der App"
 - tapOn: "Grün"
 - assertNotVisible: "Schließen"
+- tapOn: "Farben der Aufgaben"
+- tapOn: "Ampel"
+- scrollUntilVisible:
+    element: "Heute dran"
+- tapOn: "Heute dran"
+- tapOn: "Blau"
+- takeScreenshot: 1-farben
+- tapOn: "Schließen"
+- assertNotVisible: "Schließen"
+- tapOn: "Zurück"
+- assertVisible: "Eigene"
 - tapOn: "Tage im Namen erkennen"
 - takeScreenshot: 1-einstellungen
 
@@ -61,6 +72,7 @@ env:
 - tapOn: "Einstellungen"
 - assertVisible: "Dunkel"
 - assertVisible: "Grün"
+- assertVisible: "Eigene"
 - tapOn: "Kategorien"
 - assertVisible: "1 Aufgabe"
 - tapOn: "Zurück"

@@ -19,6 +19,7 @@ data class UserSettings(
     val color: AppColor = AppColor.PHONE,
     /** Darf der Name einer neuen Aufgabe ihren Rhythmus vorschlagen? */
     val readNames: Boolean = true,
+    val taskColors: TaskColors = TaskColors(),
 ) {
     companion object {
         val DAYS_AHEAD = 1..14

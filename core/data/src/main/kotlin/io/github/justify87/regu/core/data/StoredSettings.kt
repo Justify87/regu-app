@@ -34,6 +34,7 @@ internal class StoredSettings(private val store: DataStore<Preferences>) : Setti
             it[BrightnessName] = new.brightness.name
             it[ColorName] = new.color.name
             it[ReadNames] = new.readNames
+            it.store(new.taskColors)
         }
     }
 }
@@ -45,4 +46,5 @@ private fun Preferences.toSettings() = UserSettings(
     brightness = Brightness.entries.find { it.name == this[BrightnessName] } ?: Default.brightness,
     color = AppColor.entries.find { it.name == this[ColorName] } ?: Default.color,
     readNames = this[ReadNames] ?: Default.readNames,
+    taskColors = toColors(),
 )

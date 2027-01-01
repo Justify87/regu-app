@@ -1,9 +1,16 @@
-**Meilenstein:** M01 bis M11 und M14 sind in `main`, sobald der Pull Request zu `m14-schneller-testen` übernommen ist (M05 ohne Handy-Messung).
+**Meilenstein:** M01 bis M12 und M14 sind abgenommen (M05 ohne Handy-Messung). M12 (Farben der Aufgaben) kommt mit dem
+Pull-Request von `m12-farben` nach `main`, Freigabe erteilt am 02.01.2027.
 
-**Als Nächstes:** M12 (Farben der Aufgaben, `docs/milestones/M12.md`). Entwurf zu M12 mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
+**Als Nächstes:** auf Zustimmung M13 (Pause, Tagesbeginn, automatische Sicherung, `docs/milestones/M13.md`) oder M15
+(Icons, `docs/milestones/M15.md`, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
 in `StoredSettings` speichern, in `SettingsScreen` zeigen.
+
+**Farben:** Regeln in `TaskColors` (domain), Zeichnen mit `signal()` und `SignalSets` (designsystem), dazwischen `TaskPaint`
+(`feature/tasks/colors`). Seite: `TaskColorsScreen`.
+
+**Bilder am PC:** neue Seite von `PicturesTest` ableiten, Vorbild `TaskColorsPicturesTest`.
 
 **M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
 `scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
@@ -17,5 +24,3 @@ es stammt aus der Zeit vor M08.
 **Erinnerungen:** noch nicht gebaut. Der Nutzer entscheidet später, getrennt von der Aufgabe.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
-
-**Nächster Schritt:** M12 beginnen, sobald M14 in `main` ist. Dort auch Bilder für Liste und Aufgabenseite ergänzen (Vorbild `SettingsPicturesTest`).

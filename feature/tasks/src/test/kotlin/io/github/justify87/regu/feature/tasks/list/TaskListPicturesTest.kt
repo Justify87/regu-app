@@ -1,0 +1,51 @@
+package io.github.justify87.regu.feature.tasks.list
+
+import io.github.justify87.regu.core.domain.ColorPlace
+import io.github.justify87.regu.core.domain.Palette
+import io.github.justify87.regu.core.domain.Recurrence
+import io.github.justify87.regu.core.domain.Shade
+import io.github.justify87.regu.core.domain.Task
+import io.github.justify87.regu.core.domain.TaskColors
+import io.github.justify87.regu.core.domain.planFrom
+import io.github.justify87.regu.feature.tasks.PicturesTest
+import java.time.LocalDate
+import org.junit.Test
+
+class TaskListPicturesTest(look: String) : PicturesTest(look) {
+    private val today = LocalDate.of(2027, 1, 1)
+
+    private val tasks = listOf(
+        task(1, "Bad putzen", 7, late = 9),
+        task(2, "Pflanzen gießen", 7, late = 3),
+        task(3, "Staubsaugen", 7, late = 2),
+        task(4, "Wäsche waschen", 7, late = 1),
+        task(5, "Müll rausbringen", 7, late = 0),
+        task(6, "Fenster putzen", 90, late = 12),
+        task(7, "Küche wischen", 7, late = -7).copy(lastDone = today),
+        task(8, "Blumen düngen", 14, late = -1),
+    )
+
+    private fun task(id: Long, title: String, every: Int, late: Long) =
+        today.minusDays(late).let { due -> Task(id, title, Recurrence.ofDays(every, due), lastDone = null, dueOn = due) }
+
+    private fun show(name: String, colors: TaskColors, open: LocalDate = today) = show(name) {
+        // Ein anderer Tag als heute steht so auf der ersten Karte, ohne zu blättern.
+        val days = tasks.planFrom(today, daysAhead = 5).dropWhile { it.day != open }
+        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}))
+    }
+
+    @Test
+    fun liste() = show("liste", TaskColors())
+
+    @Test
+    fun listeAmpel() = show("liste-ampel", TaskColors(Palette.TRAFFIC, done = Shade(0.8f, 0.1f, 200f)))
+
+    @Test
+    fun listeNurKreis() = show("liste-kreis", TaskColors(Palette.TRAFFIC, place = ColorPlace.RING, done = Shade(0.8f, 0.1f, 200f)))
+
+    @Test
+    fun listeMorgen() = show("liste-morgen", TaskColors(Palette.TRAFFIC), open = today.plusDays(1))
+
+    @Test
+    fun listeOhneFarbe() = show("liste-aus", TaskColors(place = ColorPlace.OFF))
+}

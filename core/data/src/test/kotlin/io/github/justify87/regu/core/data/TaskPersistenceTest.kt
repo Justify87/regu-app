@@ -6,7 +6,6 @@ import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskInput
-import io.github.justify87.regu.core.domain.UrgencyLevel
 import io.github.justify87.regu.core.domain.rankedOn
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
@@ -50,13 +49,13 @@ class TaskPersistenceTest {
         val before = repository.tasks.first()
         val id = before.first().id
         val historyBefore = repository.history(id).first()
-        assertEquals(UrgencyLevel.RED, before.rankedOn(today).first().urgency.level)
+        assertEquals(5, before.rankedOn(today).first().urgency.overdueDays)
 
         val completion = repository.complete(id, today)
 
         val done = repository.tasks.first().rankedOn(today)
         assertEquals("Bad putzen", done.last().task.title)
-        assertEquals(UrgencyLevel.NEUTRAL, done.last().urgency.level)
+        assertEquals(-5, done.last().urgency.overdueDays)
         assertEquals(listOf(today, today.minusDays(15)), repository.history(id).first())
 
         repository.undo(assertNotNullId(completion))

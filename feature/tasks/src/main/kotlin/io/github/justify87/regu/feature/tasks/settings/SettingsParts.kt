@@ -44,21 +44,31 @@ internal fun Group(title: String? = null, rows: @Composable ColumnScope.() -> Un
 
 /** Eine Einstellung mit ihrem Stand [now] unter dem Namen. */
 @Composable
-internal fun SettingLine(@DrawableRes icon: Int, name: String, now: String? = null, enabled: Boolean = true, onClick: () -> Unit) =
-    Line(icon, name, now, Modifier.clickable(enabled, role = Role.Button, onClick = onClick).alpha(if (enabled) 1f else 0.4f))
+internal fun SettingLine(
+    @DrawableRes icon: Int,
+    name: String,
+    now: String? = null,
+    enabled: Boolean = true,
+    end: @Composable () -> Unit = {},
+    onClick: () -> Unit,
+) = Line(icon, name, now, Modifier.clickable(enabled, role = Role.Button, onClick = onClick).alpha(if (enabled) 1f else 0.4f), end)
 
 @Composable
 internal fun SwitchLine(@DrawableRes icon: Int, name: String, on: Boolean, explain: String? = null, onChange: (Boolean) -> Unit) =
     Line(icon, name, explain, Modifier.toggleable(on, role = Role.Switch, onValueChange = onChange)) { Switch(on, onCheckedChange = null) }
 
 @Composable
-internal fun Line(@DrawableRes icon: Int, name: String, below: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
+internal fun Line(@DrawableRes icon: Int, name: String, below: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) =
+    Line({ IconCircle(icon) }, name, below, modifier, end)
+
+@Composable
+internal fun Line(start: @Composable () -> Unit, name: String, below: String?, modifier: Modifier = Modifier, end: @Composable () -> Unit = {}) {
     Row(
         modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconCircle(icon)
+        start()
         Column(Modifier.weight(1f)) {
             Text(name, style = MaterialTheme.typography.bodyLarge)
             if (below != null) {
