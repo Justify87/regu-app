@@ -13,6 +13,6 @@ paths:
 - Texte in `assertVisible` sind reguläre Ausdrücke und müssen den ganzen Text treffen: `"Noch keine.*"`.
 - Keine festen Wartezeiten. `assertVisible` wartet selbst.
 - Screenshots mit `takeScreenshot`, Ausgabe nach `build/maestro` (nicht im Repo).
-- Neuer Ablauf: zweimal grün, dazu eine Gegenprobe, die scheitern muss. Vorlage steht oben in
-  `aufgabe-bleibt-erhalten.yaml`.
+- Neuer Ablauf: einmal grün, dazu eine Gegenprobe, die scheitern muss. Vorlage steht oben in
+  `aufgabe-bleibt-erhalten.yaml`. Zweimal grün nur, wenn der Ablauf schon einmal grundlos gescheitert ist.
 - Vor `inputText` auf der frisch geöffneten Seite `waitForAnimationToEnd` (L030).

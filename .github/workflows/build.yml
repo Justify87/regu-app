@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write # für das Vorab-Release und den Entwurf mit dem Dev-Schlüssel
+  actions: read # welche Läufe grün waren (scripts/nur-texte.sh)
 
 # Nie zwei Läufe gleichzeitig: Sonst könnten zwei verschiedene Dev-Schlüssel entstehen.
 concurrency:
@@ -18,34 +19,53 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # für den Vergleich mit dem letzten grünen Stand
 
       - name: Architektur- und Harness-Regeln
         run: scripts/check-rules.sh && scripts/check-rules-test.sh
 
+      # Nur Texte geändert: Alles Weitere entfällt, auch das Vorab-Release bleibt. main und Starts von Hand bauen immer.
+      - name: Umfang bestimmen
+        id: umfang
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          texte=nein
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" != main ]]; then texte=$(scripts/nur-texte.sh); fi
+          echo "Nur Texte geändert: $texte"
+          echo "texte=$texte" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-java@v6
+        if: steps.umfang.outputs.texte != 'ja'
         with:
           distribution: temurin
           java-version: 21
           cache: gradle
 
       - name: Tests und Lint
+        if: steps.umfang.outputs.texte != 'ja'
         run: ./gradlew :core:domain:test testDebugUnitTest :app:lintDebug
 
       - name: Temporären Dev-Schlüssel holen oder erzeugen
+        if: steps.umfang.outputs.texte != 'ja'
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/dev-keystore.sh "$RUNNER_TEMP/regu-dev.p12"
 
       - name: APK bauen
+        if: steps.umfang.outputs.texte != 'ja'
         env:
           REGU_DEV_KEYSTORE: ${{ runner.temp }}/regu-dev.p12
           REGU_VERSION_CODE: ${{ github.run_number }}
         run: ./gradlew :app:assembleDev
 
       - name: APK prüfen
+        if: steps.umfang.outputs.texte != 'ja'
         run: scripts/check-apk.sh app/build/outputs/apk/dev/app-dev.apk
 
       - name: Vorab-Release "Regu Dev" aktualisieren
+        if: steps.umfang.outputs.texte != 'ja'
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/publish-dev.sh app/build/outputs/apk/dev/app-dev.apk
