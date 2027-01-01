@@ -1,7 +1,6 @@
-**Meilenstein:** M01 bis M11 sind in `main` (M05 ohne Handy-Messung).
+**Meilenstein:** M01 bis M11 und M14 sind in `main`, sobald der Pull Request zu `m14-schneller-testen` übernommen ist (M05 ohne Handy-Messung).
 
-**Abgenommen:** M14 (schneller testen), Zweig `m14-schneller-testen`, Merge nach `main` ist freigegeben.
-Danach M12 (Farben der Aufgaben, `docs/milestones/M12.md`). Entwurf zu M12 mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
+**Als Nächstes:** M12 (Farben der Aufgaben, `docs/milestones/M12.md`). Entwurf zu M12 mit Begründung: https://claude.ai/artifact/XrfWDt4geh7Fn58K18bG2q, lokal `build/einstellungen/index.html`.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
 in `StoredSettings` speichern, in `SettingsScreen` zeigen.
@@ -19,4 +18,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** M14 in frischer Haiku-Sitzung nach `main` mergen, dann M12 beginnen. Dort auch Bilder für Liste und Aufgabenseite ergänzen (Vorbild `SettingsPicturesTest`).
+**Nächster Schritt:** M12 beginnen, sobald M14 in `main` ist. Dort auch Bilder für Liste und Aufgabenseite ergänzen (Vorbild `SettingsPicturesTest`).
