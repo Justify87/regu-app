@@ -31,26 +31,30 @@ umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.
 ## F1 Anlegen: eine ruhige Seite
 
 **Befund des Nutzers (01.01.2027):** Zu viele Knöpfe auf einmal, man wird erschlagen. Die Seite muss trotzdem
-aussehen wie der Rest der App.
+aussehen wie der Rest der App. Ein Reiter ohne weitere Reiter ist sinnlos, kleine Beschriftung über jedem Wert wirkt
+wie eine Excel-Tabelle.
 
 - Plus MUSS eine ganze Seite öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
-- Jede Angabe MUSS als Karte mit Bezeichnung und aktuellem Wert erscheinen, sinnvoll vorbelegt. `[Q9]`
+- Der Name steht groß im blauen Kopf, dort wo in der Liste "Aufgaben" steht. Er ist selbst das Eingabefeld. `[Regu]`
+- Jede Angabe MUSS für sich verständlich sein: Symbol und Klartext ("Nächstes Mal am Montag"), ohne Kasten und ohne
+  Beschriftung darüber. Sinnvoll vorbelegt. Abweichung von `[Q9]`, das Bezeichnung und Wert untereinander stellt. `[Regu]`
+- Angaben stehen untereinander, NICHT als Lückentext in einem Satz. `[Q14]`
 - Auswahl DARF erst beim Antippen erscheinen, immer nur eine zugleich, als Blatt von unten. `[Q3]` `[Q10]`
 - Blätter DARF man NICHT stapeln. "Eigener Rhythmus" ist darum eine eigene Seite. `[Q3]`
 - Die Rhythmusliste zeigt acht übliche Werte von oft nach selten, dann höchstens zwei zuletzt benutzte eigene. `[Regu]`
 - Der Name DARF den Vorschlag bestimmen, solange nichts selbst gewählt ist. Die Reihenfolge bleibt gleich. `[Regu]`
-- Freiwilliges (Kategorie, Notiz) steht hinter einer beschrifteten Zeile, ausgefüllt ist es sichtbar. `[Q2]`
-- "Nächster Termin" bietet nur Tage an, die zur Regel passen. `[Regu]`
-- Regel als Satz und die nächsten Termine stehen nur auf der Seite "Eigener Rhythmus". `[Regu]`
-- Der Hauptknopf MUSS immer unten sichtbar sein, auch über der Tastatur. `[Q1]`
-- Höchstens ein Hauptknopf, drei Schriftgrößen und eine offene Auswahl zugleich. `[Q11]`
+- Freiwilliges (Kategorie, Notiz) ist sichtbar, aber grau, bis es ausgefüllt ist. `[Regu]`
+- "Nächstes Mal" bietet nur Tage an, die zur Regel passen. `[Regu]`
+- Bei "Eigener Rhythmus" ist die Überschrift die Regel als Satz und ändert sich beim Einstellen mit. `[Regu]`
+- Der Hauptknopf MUSS immer unten rechts sichtbar sein, am Platz des Plus, auch über der Tastatur. `[Q1]` `[Q13]`
+- Höchstens ein Hauptknopf, zwei Schriftgrößen (22 und 16 sp) und eine offene Auswahl zugleich. `[Q11]`
 - Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. `[Regu]`
 - Schließen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`
 - Nach dem Speichern springt die Liste zu dem Tag, an dem die Aufgabe steht. `[Regu]`
 
 **Verworfen:** Blatt für die ganze Aufgabe (D027). Schritte mit "Weiter" (D034), bei häufiger Nutzung lästig `[Q12]`.
-Knopfreihen zum Wischen und Ideen als Knöpfe. Gestrichelte Vorschläge. Schlichte Seite ohne blauen Kopf und Karten,
-sie wirkte wie eine fremde App.
+Knopfreihen zum Wischen und Ideen als Knöpfe. Gestrichelte Vorschläge. Schlichte Seite ohne blauen Kopf, sie wirkte
+wie eine fremde App. Registerkarte als Titel, Angaben in Kästen mit Beschriftung, Kacheln im Raster, Satz mit Lücken.
 
 ## F2 Liste: mehr Aufgaben auf einen Blick
 
@@ -71,7 +75,7 @@ sie wirkte wie eine fremde App.
 **Befund:** Die Detailseite ist ein Umweg. Stift und Papierkorb sind gleich auffällig und unbeschriftet.
 
 - Antippen einer Karte MUSS die ausgefüllte Seite öffnen, die Tastatur bleibt zu. `[Regu]`
-- "Verlauf" und "Löschen" stehen beschriftet unter den Angaben, Löschen abgesetzt. `[Q1]`
+- "Verlauf" steht als letzte Zeile unter den Angaben, "Löschen" im Menü mit den drei Punkten. `[Regu]`
 - Verlauf MUSS eine eigene Seite sein, weil er lang wird. `[Q3]`
 - Löschen ohne Sicherheitsfrage, dafür mit gut sichtbarem Rückgängig. `[Q7]`
 - Wischen oder langes Drücken DARF NICHT der einzige Weg zu einer Aktion sein. `[Q7]`
@@ -145,3 +149,5 @@ Gelesen am 31.12.2026, ab Q9 am 01.01.2027. Bei Q1 bis Q3, Q6, Q7 und ab Q9 lieg
 | Q10 | [NN/g, Simplicity vs. Choice](https://www.nngroup.com/articles/simplicity-vs-choice/) | Jede zusätzliche Option kostet Zeit und verdeckt die gesuchte | Unabhängig |
 | Q11 | [NN/g, Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | Höchstens drei Schriftgrößen und drei Kontraststufen | Unabhängig |
 | Q12 | [NN/g, Wizards](https://www.nngroup.com/articles/wizards/) | Schritt für Schritt passt zu Seltenem, bei häufiger Nutzung stört es | Unabhängig, von 2017 |
+| Q13 | [Google Design, Expressive](https://design.google/library/expressive-material-design-google-research) | Ein größerer Hauptknopf wird schneller gefunden, Vertrautes muss dabei erhalten bleiben | Eigene Studie von Google |
+| Q14 | [Adam Silver](https://www.adamsilver.io/blog/why-anthony-hobdays-sentence-style-form-is-bad-ux-and-what-to-do-instead/), [Adrian Roselli](https://adrianroselli.com/2021/08/sentence-forms-not-mad-libs.html) | Eingabe als Satz ist schwer bedienbar und vorzulesen | Fachautoren, Webseiten statt Apps |
