@@ -113,6 +113,9 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 - Beim Bearbeiten: vorhandene Kategorien als Liste im Blatt, zuletzt "Neue Kategorie". Erst dann erscheint ein Textfeld. `[Q2]`
 - Die Filterleiste bleibt sichtbar, der aktive Filter ist immer erkennbar. `[Q2]`
 
+- Umbenennen, Zusammenlegen und Entfernen geht für alle Aufgaben auf einmal unter Einstellungen, Kategorien. Entfernen löscht
+  nie Aufgaben. `[Regu]`
+
 **Abweichung:** Das Drei-Punkte-Menü bleibt, obwohl Google es in der Kopfzeile möglichst vermeidet
 `[Q4]`. Es führt zu den Einstellungen mit Sicherung und Zahl der Tage (Nutzer, 01.01.2027).
 

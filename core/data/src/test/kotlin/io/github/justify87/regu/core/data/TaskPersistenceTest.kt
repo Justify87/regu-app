@@ -206,6 +206,21 @@ class TaskPersistenceTest {
         assertEquals(allKindsOfRules(today), repository.tasks.first().map { it.rule })
     }
 
+    @Test
+    fun `eine andere Kategorie laesst Termin, Notiz und Verlauf in Ruhe`() = runTest {
+        listOf("Bad", "Auto").forEach { repository.add(TaskInput(it, Recurrence.ofDays(7, today), "Putzen", "Notiz")) }
+        val (bath, car) = repository.tasks.first()
+        repository.complete(bath.id, today)
+        val before = repository.tasks.first()
+
+        repository.setCategory(listOf(bath.id), "Haus")
+        assertEquals(listOf(before[0].copy(category = "Haus"), car), repository.tasks.first())
+        repository.setCategory(listOf(bath.id, car.id), null)
+        assertEquals(listOf(null, null), repository.tasks.first().map { it.category })
+        repository.setCategory(listOf(bath.id, car.id), "Putzen")
+        assertEquals(before, repository.tasks.first())
+    }
+
     private fun assertNotNullId(id: Long?): Long {
         assertNotNull(id)
         return id!!

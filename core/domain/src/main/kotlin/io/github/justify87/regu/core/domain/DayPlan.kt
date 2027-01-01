@@ -21,15 +21,15 @@ data class PlannedTask(val task: Task, val mark: Mark, val urgency: Urgency? = n
 
 /**
  * Verteilt die Aufgaben auf heute, die nächsten [daysAhead] Tage und "Später".
- * Überfälliges steht bei heute, heute Erledigtes dort am Ende. Kommt eine Aufgabe in den nächsten Tagen
+ * Überfälliges steht bei heute, heute Erledigtes dort am Ende oder ohne [showDone] gar nicht. Kommt eine Aufgabe in den nächsten Tagen
  * mehrmals dran, steht sie an jedem dieser Tage. Beendetes steht ganz am Ende von "Später", damit es auffindbar bleibt.
  */
-fun List<Task>.planFrom(today: LocalDate, daysAhead: Int): List<PlannedDay> {
+fun List<Task>.planFrom(today: LocalDate, daysAhead: Int, showDone: Boolean = true): List<PlannedDay> {
     val ranked = rankedOn(today)
     val (done, open) = ranked.partition { it.task.isDoneOn(today) }
     val now = open.filter { it.task.dueOn != null && it.task.dueOn <= today }
         .map { PlannedTask(it.task, Mark.OPEN, it.urgency, it.task.missedOn(today)) } +
-        done.map { PlannedTask(it.task, Mark.DONE) }
+        done.filter { showDone }.map { PlannedTask(it.task, Mark.DONE) }
     val next = (1L..daysAhead).map { offset ->
         val day = today.plusDays(offset)
         PlannedDay(day, ranked.filter { it.task.comesUpOn(day) }.map { it.task.plannedOn(day, today) })

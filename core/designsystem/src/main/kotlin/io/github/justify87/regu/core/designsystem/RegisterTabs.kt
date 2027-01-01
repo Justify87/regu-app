@@ -33,11 +33,16 @@ import androidx.compose.ui.unit.dp
 object RegisterColors {
     val page: Color @Composable get() = MaterialTheme.colorScheme.surface
     val backdrop: Color @Composable get() = MaterialTheme.colorScheme.primaryContainer
+    /** Fläche um zusammengehörige Zeilen, etwa in den Einstellungen. */
+    val group: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainer
     val onBackdrop: Color @Composable get() = MaterialTheme.colorScheme.onPrimaryContainer
 }
 
 /** Die Seite unter einem Kopf ohne Registerkarten: oben rund. */
 val PaperShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+
+/** Fläche um zusammengehörige Zeilen auf dieser Seite. */
+val GroupShape = RoundedCornerShape(24.dp)
 
 private val Flare = 12.dp
 

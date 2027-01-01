@@ -27,6 +27,8 @@ internal class RoomTaskRepository(private val dao: TaskDao) : TaskRepository {
 
     override suspend fun restore(task: DeletedTask) = dao.insertRecord(task.record, task.id)
 
+    override suspend fun setCategory(taskIds: Collection<Long>, category: String?) = dao.setCategory(taskIds, category)
+
     override suspend fun complete(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = true)
 
     override suspend fun backfill(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = false)

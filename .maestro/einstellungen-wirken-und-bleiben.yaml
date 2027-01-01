@@ -1,0 +1,60 @@
+# Erledigtes ausblenden, Dunkel, Farbe und "Tage im Namen erkennen" wirken sofort und gelten nach dem Neustart weiter.
+# Gegenprobe (muss scheitern): maestro test -e FARBE="Violett" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Einstellungen wirken und bleiben
+env:
+  FARBE: ${FARBE || "Grün"}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
+- tapOn: "Bad putzen erledigen"
+- assertVisible: "Bad putzen ist heute erledigt"
+
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- takeScreenshot: 1-einstellungen
+- tapOn: "Heute Erledigtes zeigen"
+- tapOn: "Hell oder dunkel"
+- takeScreenshot: 2-hell-oder-dunkel
+- tapOn: "Dunkel"
+- assertNotVisible: "Schließen"
+- assertVisible: "Dunkel"
+- tapOn: "Farbe der App"
+- takeScreenshot: 3-farbe
+- tapOn: "Grün"
+- assertNotVisible: "Schließen"
+- tapOn: "Tage im Namen erkennen"
+- takeScreenshot: 4-dunkel-gruen
+- tapOn: "Zurück"
+- assertVisible: "Nichts zu tun"
+- assertNotVisible: "Bad putzen ist heute erledigt"
+
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Nichts zu tun"
+- tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
+- inputText: "Blumen sonntags"
+- pressKey: Enter
+- tapOn: "Hinzufügen"
+- assertVisible: "Blumen sonntags" # sonst hieße sie jetzt "Blumen"
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- assertVisible: "Dunkel"
+- assertVisible: ${FARBE}
+
+- scrollUntilVisible:
+    element: "Über Regu"
+- tapOn: "Über Regu"
+- assertVisible: "Version"
+- takeScreenshot: 5-ueber-regu
+- tapOn: "Schrift Google Sans Flex"
+- assertVisible: "Copyright 2015 The Google Sans Flex Authors.*"
+- takeScreenshot: 6-lizenz

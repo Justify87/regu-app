@@ -1,168 +1,161 @@
 package io.github.justify87.regu.feature.tasks.settings
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import io.github.justify87.regu.core.designsystem.SegmentGap
-import io.github.justify87.regu.core.designsystem.segmentShape
-import io.github.justify87.regu.core.domain.Settings
-import io.github.justify87.regu.feature.tasks.BackButton
+import io.github.justify87.regu.core.designsystem.tintSample
+import io.github.justify87.regu.core.domain.AppColor
+import io.github.justify87.regu.core.domain.Brightness
+import io.github.justify87.regu.core.domain.UserSettings
+import io.github.justify87.regu.feature.tasks.BarIcon
+import io.github.justify87.regu.feature.tasks.ChoiceRow
+import io.github.justify87.regu.feature.tasks.ChoiceSheet
+import io.github.justify87.regu.feature.tasks.PageTitle
+import io.github.justify87.regu.feature.tasks.PaperPage
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.RoundButton
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
+internal class SettingsLinks(val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
+
+private enum class Open { BRIGHTNESS, COLOR }
+
 @Composable
-internal fun SettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = metroViewModel()) {
+internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = metroViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    SettingsScreen(state, viewModel::onAction, onBack)
+    SettingsScreen(state, viewModel::onAction, links)
 }
 
+/** Alles gilt sofort. Der Stand steht unter dem Namen, damit man zum Nachsehen nichts öffnen muss. */
 @Composable
-internal fun SettingsScreen(state: SettingsUiState, onAction: (SettingsAction) -> Unit, onBack: () -> Unit) {
-    val ready = state as? SettingsUiState.Ready
+internal fun SettingsScreen(state: SettingsUiState, onAction: (SettingsAction) -> Unit, links: SettingsLinks) {
     val host = remember { SnackbarHostState() }
-    Scaffold(
-        contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = { TopArea(onBack) },
-        snackbarHost = { SnackbarHost(host) },
-    ) { insets ->
-        if (ready == null) return@Scaffold
-        BackupNoticeEffect(ready.notice, host, onShown = { onAction(SettingsAction.NoticeShown) })
-        Column(
-            modifier = Modifier
-                .padding(insets)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(SegmentGap),
-        ) {
-            SectionTitle(stringResource(R.string.tasks_settings_days_title))
-            DaysAhead(ready.daysAhead, onChange = { onAction(SettingsAction.ShowDaysAhead(it)) })
-            SectionTitle(stringResource(R.string.tasks_settings_backup_title))
-            val backup = rememberBackupFiles(ready.today, onAction)
-            SettingsRow(
-                title = stringResource(R.string.tasks_backup_create),
-                shape = segmentShape(0, 2),
-                enabled = ready.taskCount > 0,
-                onClick = backup.create,
-            )
-            SettingsRow(stringResource(R.string.tasks_backup_restore), segmentShape(1, 2), onClick = backup.restore)
-        }
-        if (ready.pendingImport != null) ImportDialog(ready.pendingImport.size, ready.taskCount, onAction)
-    }
-}
-
-@Composable
-private fun TopArea(onBack: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    val title = stringResource(R.string.tasks_settings)
+    PaperPage(
+        name = title,
+        bar = { BarIcon(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), links.onBack) },
+        title = { PageTitle(title) },
+        scroll = rememberScrollState(),
+        snackbar = { SnackbarHost(host) },
     ) {
-        BackButton(onBack)
-        Text(stringResource(R.string.tasks_settings), style = MaterialTheme.typography.titleLarge)
-    }
-}
-
-@Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 20.dp, top = 20.dp, bottom = 6.dp).semantics { heading() },
-    )
-}
-
-@Composable
-private fun DaysAhead(days: Int, onChange: (Int) -> Unit) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = segmentShape(0, 1),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    ) {
-        Row(
-            modifier = Modifier.heightIn(min = 64.dp).padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                Text(stringResource(R.string.tasks_settings_days), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    text = stringResource(R.string.tasks_settings_days_explain),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            RoundButton(
-                icon = DesignR.drawable.ic_remove,
-                description = stringResource(R.string.tasks_settings_days_less),
-                onClick = { onChange(days - 1) },
-                enabled = days > Settings.DAYS_AHEAD.first,
-            )
-            Text(
-                text = days.toString(),
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.widthIn(min = 44.dp),
-            )
-            RoundButton(
-                icon = DesignR.drawable.ic_add,
-                description = stringResource(R.string.tasks_settings_days_more),
-                onClick = { onChange(days + 1) },
-                enabled = days < Settings.DAYS_AHEAD.last,
-            )
+        if (state is SettingsUiState.Ready) {
+            Groups(state, onAction, links)
+            BackupNoticeEffect(state.notice, host, onShown = { onAction(SettingsAction.NoticeShown) })
+            if (state.pendingImport != null) ImportDialog(state.pendingImport.size, state.taskCount, onAction)
         }
     }
 }
 
 @Composable
-private fun SettingsRow(title: String, shape: Shape, enabled: Boolean = true, onClick: () -> Unit) {
-    Surface(Modifier.fillMaxWidth(), shape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> Unit, links: SettingsLinks) {
+    var open by rememberSaveable { mutableStateOf<Open?>(null) }
+    val settings = state.settings
+    val change: ((UserSettings) -> UserSettings) -> Unit = { onAction(SettingsAction.Change(it)) }
+    Group(stringResource(R.string.tasks_settings_list)) {
+        DaysAhead(settings.daysAhead) { by -> change { it.copy(daysAhead = it.daysAhead + by) } }
+        SwitchLine(DesignR.drawable.ic_done, stringResource(R.string.tasks_settings_done), settings.showDone) { on ->
+            change { it.copy(showDone = on) }
+        }
+    }
+    Group(stringResource(R.string.tasks_settings_look)) {
+        SettingLine(DesignR.drawable.ic_brightness, stringResource(R.string.tasks_settings_brightness), stringResource(settings.brightness.label)) {
+            open = Open.BRIGHTNESS
+        }
+        SettingLine(DesignR.drawable.ic_palette, stringResource(R.string.tasks_settings_color), stringResource(settings.color.label)) {
+            open = Open.COLOR
+        }
+    }
+    Group(stringResource(R.string.tasks_title)) {
+        SwitchLine(
+            icon = DesignR.drawable.ic_text,
+            name = stringResource(R.string.tasks_settings_names),
+            on = settings.readNames,
+            explain = stringResource(R.string.tasks_settings_names_explain),
+        ) { on -> change { it.copy(readNames = on) } }
+        val none = stringResource(R.string.tasks_categories_none)
+        SettingLine(DesignR.drawable.ic_label, stringResource(R.string.tasks_categories), state.categories.joinToString().ifEmpty { none }) {
+            links.onCategories()
+        }
+    }
+    Group(stringResource(R.string.tasks_settings_backup_title)) {
+        val backup = rememberBackupFiles(state.today, onAction)
+        SettingLine(DesignR.drawable.ic_save, stringResource(R.string.tasks_backup_create), enabled = state.taskCount > 0, onClick = backup.create)
+        SettingLine(DesignR.drawable.ic_restore, stringResource(R.string.tasks_backup_restore), onClick = backup.restore)
+    }
+    Group { SettingLine(DesignR.drawable.ic_info, stringResource(R.string.tasks_about), onClick = links.onAbout) }
+    when (open) {
+        Open.BRIGHTNESS -> BrightnessSheet(settings.brightness, { new -> change { it.copy(brightness = new) } }, onClosed = { open = null })
+        Open.COLOR -> ColorSheet(settings.color, { new -> change { it.copy(color = new) } }, onClosed = { open = null })
+        null -> Unit
+    }
+}
+
+@Composable
+private fun DaysAhead(days: Int, onChange: (Int) -> Unit) = Line(DesignR.drawable.ic_calendar, stringResource(R.string.tasks_settings_days), null) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        RoundButton(
+            icon = DesignR.drawable.ic_remove,
+            description = stringResource(R.string.tasks_settings_days_less),
+            onClick = { onChange(-1) },
+            enabled = days > UserSettings.DAYS_AHEAD.first,
+        )
         Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier
-                .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-                .heightIn(min = 56.dp)
-                .padding(horizontal = 20.dp, vertical = 16.dp)
-                .alpha(if (enabled) 1f else 0.4f),
+            text = days.toString(),
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(min = 40.dp),
+        )
+        RoundButton(
+            icon = DesignR.drawable.ic_add,
+            description = stringResource(R.string.tasks_settings_days_more),
+            onClick = { onChange(1) },
+            enabled = days < UserSettings.DAYS_AHEAD.last,
         )
     }
 }
+
+@Composable
+private fun BrightnessSheet(now: Brightness, onPick: (Brightness) -> Unit, onClosed: () -> Unit) =
+    ChoiceSheet(stringResource(R.string.tasks_settings_brightness), onClosed) { close ->
+        Brightness.entries.forEach {
+            ChoiceRow(stringResource(it.label), selected = it == now, onClick = {
+                onPick(it)
+                close()
+            })
+        }
+    }
+
+@Composable
+private fun ColorSheet(now: AppColor, onPick: (AppColor) -> Unit, onClosed: () -> Unit) =
+    ChoiceSheet(stringResource(R.string.tasks_settings_color), onClosed) { close ->
+        Text(
+            text = stringResource(R.string.tasks_settings_color_explain),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        )
+        AppColor.entries.forEach {
+            ChoiceRow(stringResource(it.label), selected = it == now, dot = tintSample(it.tint), onClick = {
+                onPick(it)
+                close()
+            })
+        }
+    }

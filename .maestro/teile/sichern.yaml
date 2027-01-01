@@ -46,7 +46,7 @@ name: Teil Sichern
 
 - tapOn: "Mehr"
 - tapOn: "Einstellungen"
-- tapOn: "Sicherung erstellen"
+- tapOn: "Jetzt sichern"
 - tapOn:
     id: "android:id/title"
 - eraseText: 40

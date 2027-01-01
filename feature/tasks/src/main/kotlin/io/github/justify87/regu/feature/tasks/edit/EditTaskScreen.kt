@@ -40,10 +40,13 @@ import io.github.justify87.regu.core.designsystem.RegisterColors
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.firstDue
+import io.github.justify87.regu.feature.tasks.BarIcon
 import io.github.justify87.regu.feature.tasks.Calendar
+import io.github.justify87.regu.feature.tasks.MainButton
+import io.github.justify87.regu.feature.tasks.PaperPage
 import io.github.justify87.regu.feature.tasks.R
-import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
+import io.github.justify87.regu.core.designsystem.R as DesignR
 
 @Composable
 internal fun EditTaskRoute(
@@ -74,7 +77,7 @@ internal fun EditTaskScreen(
 ) {
     val isNew = rememberSaveable { state.task == null }
     val loaded = remember(state.task) { state.task?.let { TaskForm.of(it, state.today) } }
-    var saved by rememberSaveable { mutableStateOf(loaded ?: TaskForm(ScheduleForm(state.today, firstDue))) }
+    var saved by rememberSaveable { mutableStateOf(loaded ?: TaskForm.new(state.today, firstDue, state.readNames)) }
     var form by rememberSaveable { mutableStateOf(saved) }
     var nameMissing by rememberSaveable { mutableStateOf(false) }
     var askDiscard by rememberSaveable { mutableStateOf(false) }

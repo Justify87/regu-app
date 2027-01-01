@@ -43,6 +43,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D036 | Beendete Aufgaben stehen blass am Ende von "Später" | Sonst wären sie unauffindbar und ließen sich weder löschen noch neu starten |
 | D037 | Ruhige Seite: Name im blauen Kopf, Angaben als Zeilen mit Symbol, Auswahl erst beim Antippen (Nutzer, 01.01.2027) | Ersetzt die Schritte aus D034, die ganze Seite bleibt. Alle Knöpfe auf einmal haben erschlagen, Reiter und Kästen wirkten wie eine Tabelle. Rhythmus ändern kostet einen Tipp mehr |
 | D038 | Rhythmus in drei kleinen Fragen auf der Seite: Einheit, Tag, ab wann (Nutzer, 01.01.2027) | Ersetzt die Liste fertiger Rhythmen aus D037. Menschen denken "sonntags", nicht "alle 7 Tage ab heute". "Zuletzt benutzt" entfällt, weil die direkte Wahl kürzer ist |
+| D039 | Mehr Einstellungen in drei Schritten: Seite (M11), Farben der Aufgaben (M12), Pause, Tagesbeginn und automatische Sicherung (M13) (Nutzer, 01.01.2027) | Jeder Schritt ist für sich nützlich. Pause und Tagesbeginn greifen in die Terminrechnung ein und kommen deshalb zuletzt |
+| D040 | Vier feste Farben für die App, errechnet aus dem Violett von Material: nur der Farbton wird gedreht (`Tint.kt`) | Helligkeit und damit Lesbarkeit bleiben, ohne weitere Bibliothek. Gelb, Orange und Rot gehören den Aufgaben |
+| D041 | Hell und Dunkel stellt `UiModeManager.setApplicationNightMode`, die Seite bleibt dabei stehen (`configChanges="uiMode"`) | So passt auch der Startbildschirm von Android. Nachteil: Statusleiste muss selbst angestoßen werden |
 
 ## D009: Temporärer Dev-Schlüssel
 

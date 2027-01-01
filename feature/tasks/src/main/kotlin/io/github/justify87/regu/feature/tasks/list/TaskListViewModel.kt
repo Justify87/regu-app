@@ -13,8 +13,8 @@ import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.planFrom
-import io.github.justify87.regu.feature.tasks.TaskUndo
 import io.github.justify87.regu.feature.tasks.LastStep
+import io.github.justify87.regu.feature.tasks.TaskUndo
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -66,10 +66,10 @@ class TaskListViewModel(
         combine(
             repository.tasks,
             today.observe(),
-            settings.daysAhead,
+            settings.current,
             undo.lastStep,
             chosenCategory,
-        ) { tasks, day, daysAhead, lastStep, chosen ->
+        ) { tasks, day, settings, lastStep, chosen ->
             val categories = tasks.categories()
             // Verschwindet die gewählte Kategorie, sind wieder alle Aufgaben zu sehen.
             // Was gerade gespeichert wurde, darf der Filter nicht verstecken.
@@ -77,7 +77,7 @@ class TaskListViewModel(
             val category = chosen?.takeIf { it in categories && !hidden }
             TaskListUiState.Ready(
                 today = day,
-                days = tasks.filter { category == null || it.category == category }.planFrom(day, daysAhead),
+                days = tasks.filter { category == null || it.category == category }.planFrom(day, settings.daysAhead, settings.showDone),
                 hasTasks = tasks.isNotEmpty(),
                 categories = categories,
                 category = category,

@@ -21,6 +21,9 @@ interface TaskRepository {
 
     suspend fun restore(task: DeletedTask)
 
+    /** Umbenennen, Zusammenlegen und Entfernen von Kategorien. `null` heißt ohne Kategorie. */
+    suspend fun setCategory(taskIds: Collection<Long>, category: String?)
+
     /** Hakt den nächsten Termin ab, auch vorzeitig. Liefert die Kennung für [undo] oder `null`, wenn sie an [day] schon erledigt war. */
     suspend fun complete(taskId: Long, day: LocalDate): Long?
 

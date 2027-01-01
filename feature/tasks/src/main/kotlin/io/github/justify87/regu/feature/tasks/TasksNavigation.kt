@@ -7,6 +7,11 @@ import io.github.justify87.regu.feature.tasks.edit.EditTaskRoute
 import io.github.justify87.regu.feature.tasks.history.TaskHistoryRoute
 import io.github.justify87.regu.feature.tasks.list.TaskListLinks
 import io.github.justify87.regu.feature.tasks.list.TaskListRoute
+import io.github.justify87.regu.feature.tasks.settings.AboutRoute
+import io.github.justify87.regu.feature.tasks.settings.CategoriesRoute
+import io.github.justify87.regu.feature.tasks.settings.License
+import io.github.justify87.regu.feature.tasks.settings.LicenseScreen
+import io.github.justify87.regu.feature.tasks.settings.SettingsLinks
 import io.github.justify87.regu.feature.tasks.settings.SettingsRoute
 import java.time.LocalDate
 import kotlinx.serialization.Serializable
@@ -23,6 +28,15 @@ data class TaskHistoryKey(val taskId: Long) : NavKey
 
 @Serializable
 data object SettingsKey : NavKey
+
+@Serializable
+data object CategoriesKey : NavKey
+
+@Serializable
+data object AboutKey : NavKey
+
+@Serializable
+data class LicenseKey(val license: License) : NavKey
 
 /** Alle Bildschirme dieses Features. `:app` ruft das einmal auf. */
 fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: () -> Unit) {
@@ -44,5 +58,10 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
         )
     }
     entry<TaskHistoryKey> { key -> TaskHistoryRoute(taskId = key.taskId, onBack = onBack) }
-    entry<SettingsKey> { SettingsRoute(onBack) }
+    entry<SettingsKey> {
+        SettingsRoute(SettingsLinks(onCategories = { onOpen(CategoriesKey) }, onAbout = { onOpen(AboutKey) }, onBack = onBack))
+    }
+    entry<CategoriesKey> { CategoriesRoute(onBack) }
+    entry<AboutKey> { AboutRoute(onLicense = { onOpen(LicenseKey(it)) }, onBack = onBack) }
+    entry<LicenseKey> { key -> LicenseScreen(key.license, onBack) }
 }

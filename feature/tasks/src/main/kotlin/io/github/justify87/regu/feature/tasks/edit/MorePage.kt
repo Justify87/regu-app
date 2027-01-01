@@ -28,13 +28,17 @@ import io.github.justify87.regu.core.designsystem.Segments
 import io.github.justify87.regu.core.domain.LAST_ORDINAL
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
+import io.github.justify87.regu.feature.tasks.BarIcon
 import io.github.justify87.regu.feature.tasks.Calendar
+import io.github.justify87.regu.feature.tasks.ChoiceRow
+import io.github.justify87.regu.feature.tasks.MainButton
+import io.github.justify87.regu.feature.tasks.PaperPage
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.label
 import io.github.justify87.regu.feature.tasks.nextDateText
-import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
 import java.time.format.TextStyle
+import io.github.justify87.regu.core.designsystem.R as DesignR
 
 private const val SHOWN_DATES = 3
 

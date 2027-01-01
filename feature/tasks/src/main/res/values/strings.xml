@@ -12,11 +12,44 @@
     </plurals>
     <string name="tasks_history_empty">Never done yet</string>
     <string name="tasks_settings">Settings</string>
-    <string name="tasks_settings_days_title">Tabs</string>
     <string name="tasks_settings_days">Days ahead</string>
-    <string name="tasks_settings_days_explain">How many days after today are shown at the top</string>
     <string name="tasks_settings_days_less">Fewer days</string>
     <string name="tasks_settings_days_more">More days</string>
+    <string name="tasks_settings_list">Task list</string>
+    <string name="tasks_settings_done">Show tasks done today</string>
+    <string name="tasks_settings_look">Appearance</string>
+    <string name="tasks_settings_brightness">Light or dark</string>
+    <string name="tasks_brightness_light">Light</string>
+    <string name="tasks_brightness_dark">Dark</string>
+    <string name="tasks_like_phone">Same as phone</string>
+    <string name="tasks_settings_color">App color</string>
+    <string name="tasks_settings_color_explain">For header and buttons. Yellow, orange and red are left out so your tasks stand out.</string>
+    <string name="tasks_color_turquoise">Turquoise</string>
+    <string name="tasks_color_green">Green</string>
+    <string name="tasks_color_violet">Violet</string>
+    <string name="tasks_color_grey">Gray</string>
+    <string name="tasks_settings_names">Recognize days in names</string>
+    <string name="tasks_settings_names_explain">“every Sunday” sets the rhythm</string>
+    <string name="tasks_categories">Categories</string>
+    <string name="tasks_categories_none">None yet</string>
+    <string name="tasks_categories_empty">No categories yet. You create them in a task.</string>
+    <string name="tasks_category_change">Change category</string>
+    <string name="tasks_category_merge">%s already exists. The two become one.</string>
+    <string name="tasks_category_remove">Remove, keep the tasks</string>
+    <string name="tasks_category_renamed">%1$s is now %2$s</string>
+    <string name="tasks_category_removed">%s removed</string>
+    <string name="tasks_about">About Regu</string>
+    <string name="tasks_about_version">Version</string>
+    <string name="tasks_about_data">Your data</string>
+    <string name="tasks_about_data_explain">Stays on your phone. Regu has no internet access.</string>
+    <string name="tasks_about_licenses">Licenses</string>
+    <string name="tasks_license_apache">Components by Google, JetBrains and others</string>
+    <string name="tasks_license_protobuf">Storing your settings</string>
+    <string name="tasks_license_font">Google Sans Flex typeface</string>
+    <plurals name="tasks_categories_count">
+        <item quantity="one">%d task</item>
+        <item quantity="other">%d tasks</item>
+    </plurals>
     <string name="tasks_settings_backup_title">Backup</string>
     <string name="tasks_open">Edit task</string>
     <string name="tasks_back">Back</string>
@@ -170,7 +203,7 @@
     <string name="tasks_filter_all">All</string>
 
     <string name="tasks_more">More</string>
-    <string name="tasks_backup_create">Create backup</string>
+    <string name="tasks_backup_create">Back up now</string>
     <string name="tasks_backup_restore">Restore backup</string>
     <plurals name="tasks_backup_exported">
         <item quantity="one">%d task backed up</item>
