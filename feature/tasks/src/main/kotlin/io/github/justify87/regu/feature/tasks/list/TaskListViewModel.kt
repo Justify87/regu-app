@@ -9,6 +9,7 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import io.github.justify87.regu.core.domain.PlannedDay
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
+import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.categories
@@ -34,6 +35,7 @@ sealed interface TaskListUiState {
         val categories: List<String> = emptyList(),
         val category: String? = null,
         val lastStep: LastStep? = null,
+        val colors: TaskColors = TaskColors(),
     ) : TaskListUiState
 }
 
@@ -77,11 +79,13 @@ class TaskListViewModel(
             val category = chosen?.takeIf { it in categories && !hidden }
             TaskListUiState.Ready(
                 today = day,
-                days = tasks.filter { category == null || it.category == category }.planFrom(day, settings.daysAhead, settings.showDone),
+                days = tasks.filter { category == null || it.category == category }
+                    .planFrom(day, settings.daysAhead, settings.showDone, settings.taskColors.fixedDays),
                 hasTasks = tasks.isNotEmpty(),
                 categories = categories,
                 category = category,
                 lastStep = lastStep,
+                colors = settings.taskColors,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskListUiState.Loading)
 

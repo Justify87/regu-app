@@ -1,7 +1,5 @@
 package io.github.justify87.regu.core.designsystem
 
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,10 +22,5 @@ class TintTest {
                 assertTrue("$tint, dunkel=$dark, $name: nur $contrast zu 1", contrast >= 4.5f)
             }
         }
-    }
-
-    private fun contrast(a: Color, b: Color): Float {
-        val (low, high) = listOf(a.luminance(), b.luminance()).sorted()
-        return (high + 0.05f) / (low + 0.05f)
     }
 }

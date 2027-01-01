@@ -47,6 +47,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D040 | Vier feste Farben für die App, errechnet aus dem Violett von Material: nur der Farbton wird gedreht (`Tint.kt`) | Helligkeit und damit Lesbarkeit bleiben, ohne weitere Bibliothek. Gelb, Orange und Rot gehören den Aufgaben |
 | D041 | Hell und Dunkel stellt `UiModeManager.setApplicationNightMode`, die Seite bleibt dabei stehen (`configChanges="uiMode"`) | So passt auch der Startbildschirm von Android. Nachteil: Statusleiste muss selbst angestoßen werden |
 | D042 | Testen in Stufen: Verhalten und Aussehen am PC, im Emulator nur drei Abläufe (M14) (Nutzer, 01.01.2027) | 70 % der Maestro-Zeit ist Warten beim Antippen, vieles wird doppelt geprüft. Ergänzt D014 |
+| D043 | Farbschwellen sind einstellbar und liegen auf ganzen Tagen, gerechnet auf eine wöchentliche Aufgabe: Gelb am Termin, Orange nach 2, Rot nach 4 Tagen (M12). Ersetzt D007 | Wöchentlich wie bisher, in Tagen verständlicher als in Prozent. Alle 10 Tage wird es einen Tag später rot |
+| D044 | Mit "In festen Tagen" ordnet sich auch "Heute" nach Tagen zu spät statt nach Anteil am Rhythmus | Sonst stünde Gelb über Rot |
+| D045 | Eigene Farben in Oklch gespeichert (`Shade`), fertige Vorlagen im Designsystem (`SignalSets`), Schrift und Hell oder Dunkel rechnet `signal()` | Regler verlieren beim Schieben nichts, und unlesbare Farben sind unmöglich |
 
 ## D009: Temporärer Dev-Schlüssel
 

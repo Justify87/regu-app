@@ -1,6 +1,7 @@
 package io.github.justify87.regu.feature.tasks
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,9 +33,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -44,7 +50,11 @@ import io.github.justify87.regu.core.designsystem.R as DesignR
 /** So viel Platz bleibt am Ende frei, damit der Hauptknopf nichts verdeckt. */
 private val ButtonRoom = 112.dp
 
-/** Blauer Kopf mit großer Überschrift, darunter Papier, unten rechts höchstens ein Hauptknopf, auch über der Tastatur. [name] hört nur die Vorlesehilfe. */
+/**
+ * Blauer Kopf mit großer Überschrift, darunter Papier, unten rechts höchstens ein Hauptknopf, auch über der Tastatur. [name] hört nur die Vorlesehilfe.
+ * [dimmed] dunkelt nur das Papier ab, der Kopf bleibt klar.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PaperPage(
     name: String,
@@ -53,6 +63,7 @@ internal fun PaperPage(
     scroll: ScrollState,
     button: (@Composable () -> Unit)? = null,
     snackbar: (@Composable () -> Unit)? = null,
+    dimmed: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // Surface gibt auch die Textfarbe vor, sonst wäre Text im Dunkeln schwarz auf schwarz.
@@ -84,6 +95,9 @@ internal fun PaperPage(
                             .padding(top = 12.dp, bottom = if (button == null) 24.dp else ButtonRoom),
                         content = content,
                     )
+                    val dim by animateFloatAsState(if (dimmed) 1f else 0f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "Abdunkeln")
+                    val scrim = BottomSheetDefaults.ScrimColor
+                    Spacer(Modifier.fillMaxSize().drawBehind { if (dim > 0f) drawRect(scrim, alpha = dim.coerceAtMost(1f)) })
                 }
             }
             if (button != null) {

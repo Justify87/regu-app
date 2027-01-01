@@ -12,7 +12,7 @@ ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger a
 - **Auf der Aufgabe steht nur ihr Name**, in normaler Stärke und Lesegröße (16 sp). Rechts höchstens der
   Zähler. Keine Fälligkeit, kein Rhythmus, keine Kategorie (Nutzer, 01.01.2027).
 - **Unsere Note: Die Kartenfläche selbst trägt die Dringlichkeitsfarbe.** Was nicht dringend ist, hat keine
-  Fläche und steht direkt auf der Seite. Farbe gibt es nur unter "Heute".
+  Fläche und steht direkt auf der Seite. Voreingestellt gibt es Farbe nur unter "Heute".
 - Heute Erledigtes steht unten, mit Haken und blasserem Namen.
 - Blasser Ring: nur Ausblick, hier lässt sich noch nichts abhaken.
 
@@ -21,13 +21,14 @@ ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger a
 - **Angaben** sind Zeilen mit Symbol im runden Farbfeld, ohne Kasten und Trennlinie. Grau heißt: noch leer.
 - **Einstellungen:** Zusammengehöriges liegt auf einer ruhigen Fläche (`GroupShape`, `RegisterColors.group`) mit Überschrift in
   16 sp. Der Stand steht unter dem Namen, bei Ja oder Nein genügt der Schalter. Alles gilt sofort.
+- **Farbseite:** Vorschau im Kopf, sie bleibt auch über einem offenen Blatt sichtbar. Gestrichelt umrandet heißt: ohne Farbe.
 - **Gewählt:** Knöpfe wie "Alle" im Filter, Listenzeilen in der Farbe des Kopfes mit Haken.
 
 ## Farbe
 
 - Grundfarben aus Material You (Farben des Handys). Wer will, wählt dafür Türkis, Grün, Violett oder Grau (D040).
-- Gelb, Orange und Rot sind feste, darauf abgestimmte Signalfarben in Hell und Dunkel, Text darauf
-  gut lesbar (Kontrast mindestens 4,5 zu 1).
+- Aufgabenfarben stellt der Nutzer ein, voreingestellt Gelb, Orange, Rot (`SignalSets`). Gezeichnet werden sie nur über `signal()`:
+  im Dunkeln etwas satter, Schrift darauf immer mindestens 4,5 zu 1. Nie eine Aufgabenfarbe daran vorbei verwenden.
 - Farbe ist nie das einzige Signal: Überfälliges trägt den Zähler, heute Fälliges steht unter "Heute".
 
 ## Bewegung

@@ -5,6 +5,13 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.justify87.regu.core.domain.AppColor
 import io.github.justify87.regu.core.domain.Brightness
+import io.github.justify87.regu.core.domain.ColorPlace
+import io.github.justify87.regu.core.domain.Gradient
+import io.github.justify87.regu.core.domain.Palette
+import io.github.justify87.regu.core.domain.Shade
+import io.github.justify87.regu.core.domain.Stop
+import io.github.justify87.regu.core.domain.Strength
+import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.UserSettings
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +32,17 @@ import org.robolectric.RobolectricTestRunner
 class StoredSettingsTest {
     @get:Rule val folder = TemporaryFolder()
 
+    private val ownColors = TaskColors(
+        palette = Palette.OWN,
+        own = Gradient(Shade(0.9f, 0.05f, 150f), listOf(Stop(0f, null), Stop(0.25f, Shade(0.89f, 0.15f, 91f)), Stop(1f, Shade(0.4f, 0.13f, 27.5f)))),
+        lastAfter = 8,
+        fixedDays = true,
+        place = ColorPlace.RING,
+        strength = Strength.SOFT,
+        inSteps = true,
+        done = Shade(0.8f, 0.1f, 200f),
+    )
+
     @Test
     fun `fuenf Tage sind voreingestellt, Aenderungen bleiben in den Grenzen`() = runTest {
         val file = File(folder.root, "settings.preferences_pb")
@@ -40,7 +58,7 @@ class StoredSettingsTest {
     @Test
     fun `alle Einstellungen sind nach dem Neustart noch da`() = runTest {
         val file = File(folder.root, "settings.preferences_pb")
-        val chosen = UserSettings(7, showDone = false, Brightness.DARK, AppColor.GREEN, readNames = false)
+        val chosen = UserSettings(7, showDone = false, Brightness.DARK, AppColor.GREEN, readNames = false, taskColors = ownColors)
         val first = CoroutineScope(Job())
         StoredSettings(PreferenceDataStoreFactory.create(scope = first) { file }).change { chosen }
         first.coroutineContext.job.cancelAndJoin() // gibt die Datei frei, wie beim Beenden der App
@@ -54,5 +72,17 @@ class StoredSettingsTest {
         store.edit { it[stringPreferencesKey("color")] = "PINK" }
 
         assertEquals(UserSettings(), StoredSettings(store).current.first())
+    }
+
+    @Test
+    fun `unlesbare eigene Farben fallen weg, der Rest bleibt`() = runTest {
+        val store = PreferenceDataStoreFactory.create(scope = backgroundScope) { File(folder.root, "settings.preferences_pb") }
+        val settings = StoredSettings(store)
+        for (broken in listOf("", "-", "-|0.0:-", "-|a:-|1.0:-", "-|0.0:-|NaN:-")) {
+            settings.change { UserSettings(taskColors = ownColors) }
+            store.edit { it[stringPreferencesKey("ownColors")] = broken }
+
+            assertEquals(broken, ownColors.copy(palette = Palette.WARM, own = null), settings.current.first().taskColors)
+        }
     }
 }

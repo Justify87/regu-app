@@ -99,9 +99,9 @@ class DayPlanTest {
     fun `eine noch nie erledigte Aufgabe wird ab ihrem ersten Termin dringend`() {
         val task = new("neu", 10, dueIn = 0)
 
-        assertEquals(UrgencyLevel.YELLOW, task.urgencyOn(friday).level)
-        assertEquals(UrgencyLevel.RED, task.urgencyOn(friday.plusDays(5)).level)
-        assertEquals(UrgencyLevel.NEUTRAL, new("fern", 7, dueIn = 300).urgencyOn(friday).level)
+        assertEquals(0, task.urgencyOn(friday).overdueDays)
+        assertEquals(5, task.urgencyOn(friday.plusDays(5)).overdueDays)
+        assertTrue(new("fern", 7, dueIn = 300).urgencyOn(friday).overdueDays < 0)
     }
 
     @Test

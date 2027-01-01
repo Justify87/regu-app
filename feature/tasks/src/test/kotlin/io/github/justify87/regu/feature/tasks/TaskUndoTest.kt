@@ -62,7 +62,7 @@ class TaskUndoTest {
 }
 
 /** Kann nur, was diese Tests brauchen. Alles andere scheitert sofort. */
-private class CategoryRepository(tasks: List<Task>) : TaskRepository by unused() {
+internal class CategoryRepository(tasks: List<Task>) : TaskRepository by unused() {
     override val tasks = MutableStateFlow(tasks)
 
     override suspend fun setCategory(taskIds: Collection<Long>, category: String?) =

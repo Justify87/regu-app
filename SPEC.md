@@ -17,21 +17,24 @@ Zielgerät: OnePlus 12. `minSdk 33`, `targetSdk 37`, `compileSdk 37.1`.
 
 ## Dringlichkeit
 
-`Dringlichkeit = Tage seit dem vorigen Termin / üblicher Abstand in Tagen`
+`Dringlichkeit = Tage seit dem vorigen Termin / üblicher Abstand in Tagen`, danach ist "Heute" geordnet.
 
 Der übliche Abstand zählt einen Monat als 30 und ein Jahr als 365 Tage. Bei mehreren Tagen je Woche oder Monat wird
 entsprechend geteilt. Der Termin selbst folgt immer der genauen Regel (`Recurrence`, D035).
 
-| Dringlichkeit | Farbe | Beispiel: alle 10 Tage |
-|---|---|---|
-| unter 100 % | neutral (Farbe des Themes) | bis Tag 9 |
-| 100 % | Gelb | Tag 10 |
-| 125 % | Orange | ab Tag 13 |
-| 150 % und mehr | Rot | ab Tag 15 |
+Die Farbe richtet sich nach `Tage zu spät × 7 / üblicher Abstand`, also nach einer wöchentlichen Aufgabe. Voreingestellt (D043):
 
-- Zwischen den Stufen fließt die Farbe weich über. Die Schwellen stehen an **einer** Stelle im Code.
+| Umgerechnet zu spät | Farbe | wöchentlich | alle 10 Tage |
+|---|---|---|---|
+| noch nicht dran | neutral (Farbe des Themes) | davor | bis Tag 9 |
+| 0 Tage | Gelb | am Termin | Tag 10 |
+| 2 Tage | Orange | 2 Tage zu spät | ab Tag 13 |
+| 4 Tage und mehr | Rot | 4 Tage zu spät | ab Tag 16 |
+
+- Zwischen den Stufen fließt die Farbe weich über. Farben, Tempo und Wirkung sind einstellbar ([M12](docs/milestones/M12.md)),
+  gerechnet wird an **einer** Stelle im Code (`TaskColors`). Auf Wunsch zählt jeder Tag gleich, dann ordnet sich auch "Heute" danach (D044).
 - Gezeigt wird nach Tagen ([M08](docs/milestones/M08.md)): Überfälliges und heute Fälliges unter "Heute", höchste
-  Dringlichkeit oben. Farbe gibt es nur dort.
+  Dringlichkeit oben. Kommende Tage bekommen nur Farbe, wenn "Noch nicht dran" eine hat.
 - Zähler: wie oft die Aufgabe seit der letzten Erledigung fällig war, sichtbar sobald sie überfällig ist.
 - Der Takt ist fest (D033): Freitags fällig und erst am Sonntag erledigt heißt wieder Freitag. Vorziehen erledigt den
   nächsten Termin. Verschieben lässt er sich beim Bearbeiten über "Ab".
@@ -44,7 +47,7 @@ Pflicht-Testfälle:
 
 1. Wöchentlich, 4 Tage zu spät (11/7, rund 157 %) steht **über** jährlich, 1 Woche zu spät
    (372/365, rund 102 %).
-2. Alle 10 Tage: Tag 9 neutral, Tag 10 gelb, Tag 13 mindestens orange, Tag 15 rot.
+2. Alle 10 Tage: Tag 9 neutral, Tag 10 gelb, Tag 13 mindestens orange, Tag 16 rot (bis M12: Tag 15).
 3. Sommer-/Winterzeit und Zeitzonenwechsel verändern die Tageszahl nicht falsch.
 4. Abhaken und Rückgängig stellt exakt den alten Zustand her.
 
@@ -65,7 +68,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M09](docs/milestones/M09.md) | Ganze Seite "Neue Aufgabe" mit echten Wiederholungsregeln und Notiz | Terminregeln, Umstellung alter Daten, Umentscheiden und Bearbeiten belegt, vom Nutzer abgenommen | VERIFIED (01.01.2027: Tests, sieben Maestro-Abläufe, zwei Gegenproben, Update von Build 29 auf 30, vom Nutzer abgenommen) |
 | [M10](docs/milestones/M10.md) | Ruhige Aufgabenseite: Werte zeigen, Auswahl beim Antippen | Anlegen mit 2 Handgriffen, alle Regeln weiter erreichbar, Aussehen wie die Liste, vom Nutzer abgenommen | VERIFIED (01.01.2027: Tests, sieben Maestro-Abläufe, hell, dunkel und 200 % Schrift angesehen, vom Nutzer abgenommen) |
 | [M11](docs/milestones/M11.md) | Neue Einstellungsseite: Erledigtes, Hell und Dunkel, Farbe der App, Namen lesen, Kategorien, Über Regu | Jede Einstellung wirkt und übersteht den Neustart, vom Nutzer abgenommen | VERIFIED (01.01.2027: 95 Tests, neun Maestro-Abläufe, zwei Gegenproben, hell, dunkel und 200 % Schrift angesehen, vom Nutzer abgenommen) |
-| [M12](docs/milestones/M12.md) | Farben der Aufgaben selbst einstellen | wird bei Beginn festgelegt | TODO |
+| [M12](docs/milestones/M12.md) | Farben der Aufgaben selbst einstellen: Vorlagen, eigener Verlauf, Tempo, Wirkung, Vorschau | Jede Einstellung wirkt in der Liste und übersteht den Neustart, Schrift immer mindestens 4,5 zu 1, vom Nutzer abgenommen | IMPLEMENTED (02.01.2027: 199 Tests, drei Maestro-Abläufe, sieben Gegenproben, Abnahme steht aus) |
 | [M13](docs/milestones/M13.md) | Pause, Tagesbeginn, automatische Sicherung | wird bei Beginn festgelegt | TODO |
 | [M14](docs/milestones/M14.md) | Schneller testen: mehr am PC, drei Abläufe im Emulator | Prüfung am Meilensteinende höchstens 7 Minuten, keine Prüfung ersatzlos weg, vom Nutzer abgenommen | VERIFIED (02.01.2027: 122 Tests am PC, drei Maestro-Abläufe in 3:50 min, 19 eingebaute Fehler gefunden, CI grün, vom Nutzer abgenommen) |
 

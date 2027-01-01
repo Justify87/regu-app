@@ -30,6 +30,87 @@
     <string name="tasks_color_grey">Grau</string>
     <string name="tasks_settings_names">Tage im Namen erkennen</string>
     <string name="tasks_settings_names_explain">Aus „sonntags“ wird jeden Sonntag</string>
+    <string name="tasks_colors">Farben der Aufgaben</string>
+    <string name="tasks_colors_palettes">Vorlagen</string>
+    <string name="tasks_palette_warm">Warm</string>
+    <string name="tasks_palette_traffic">Ampel</string>
+    <string name="tasks_palette_sunset">Abendrot</string>
+    <string name="tasks_palette_blue_orange">Blau-Orange</string>
+    <string name="tasks_palette_one_tone">Ein Ton</string>
+    <string name="tasks_palette_own">Eigene</string>
+    <string name="tasks_colors_gradient">Farbverlauf</string>
+    <string name="tasks_colors_days_late">Tage zu spät</string>
+    <string name="tasks_colors_days_late_weekly">Tage zu spät, bei einer wöchentlichen Aufgabe</string>
+    <string name="tasks_colors_days_range">0 bis %1$d %2$s</string>
+    <string name="tasks_colors_upcoming">Noch nicht dran</string>
+    <string name="tasks_colors_today">Heute dran</string>
+    <plurals name="tasks_colors_late_from">
+        <item quantity="one">Ab %d Tag zu spät</item>
+        <item quantity="other">Ab %d Tagen zu spät</item>
+    </plurals>
+    <string name="tasks_colors_none">Ohne Farbe</string>
+    <string name="tasks_colors_add">Farbe hinzufügen</string>
+    <string name="tasks_colors_remove">Farbe entfernen</string>
+    <string name="tasks_colors_hue">Farbton</string>
+    <string name="tasks_colors_light">Dunkel bis hell</string>
+    <string name="tasks_colors_pace">Tempo</string>
+    <string name="tasks_colors_strict">Streng</string>
+    <string name="tasks_colors_normal">Normal</string>
+    <string name="tasks_colors_relaxed">Gelassen</string>
+    <plurals name="tasks_colors_last_from">
+        <item quantity="one">Letzte Farbe ab %d Tag</item>
+        <item quantity="other">Letzte Farbe ab %d Tagen</item>
+    </plurals>
+    <string name="tasks_colors_earlier">Früher</string>
+    <string name="tasks_colors_later">Später</string>
+    <string name="tasks_colors_measure">Gerechnet</string>
+    <string name="tasks_colors_measure_title">Wie wird gerechnet?</string>
+    <string name="tasks_colors_measure_rhythm">Nach dem Rhythmus der Aufgabe</string>
+    <string name="tasks_colors_measure_rhythm_explain">Letzte Farbe wöchentlich ab %1$s, monatlich ab %2$s, jährlich ab %3$s</string>
+    <string name="tasks_colors_measure_days">In festen Tagen</string>
+    <string name="tasks_colors_measure_days_explain">Letzte Farbe immer ab %s, egal wie oft die Aufgabe dran ist</string>
+    <plurals name="tasks_colors_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tagen</item>
+    </plurals>
+    <string name="tasks_colors_effect">Wirkung</string>
+    <string name="tasks_colors_card">Ganze Karte</string>
+    <string name="tasks_colors_ring">Nur Kreis</string>
+    <string name="tasks_colors_off">Aus</string>
+    <string name="tasks_colors_soft">Zart</string>
+    <string name="tasks_colors_medium">Mittel</string>
+    <string name="tasks_colors_strong">Kräftig</string>
+    <string name="tasks_colors_flowing">Fließend</string>
+    <string name="tasks_colors_steps">In Stufen</string>
+    <string name="tasks_colors_done">Heute Erledigtes</string>
+    <string name="tasks_colors_replaced">Deine bisherigen eigenen Farben sind ersetzt</string>
+    <string name="tasks_colors_sample_upcoming">in 3 Tagen</string>
+    <string name="tasks_colors_sample_done">erledigt</string>
+    <plurals name="tasks_colors_late">
+        <item quantity="one">%d Tag zu spät</item>
+        <item quantity="other">%d Tage zu spät</item>
+    </plurals>
+    <string-array name="tasks_colors_samples">
+        <item>Küche wischen</item>
+        <item>Müll rausbringen</item>
+        <item>Pflanzen gießen</item>
+        <item>Fenster putzen</item>
+        <item>Bad putzen</item>
+    </string-array>
+    <string-array name="tasks_colors_swatches">
+        <item>Gelb</item>
+        <item>Orange</item>
+        <item>Hellrot</item>
+        <item>Rot</item>
+        <item>Dunkelrot</item>
+        <item>Rosa</item>
+        <item>Hellgrün</item>
+        <item>Grün</item>
+        <item>Türkis</item>
+        <item>Blau</item>
+        <item>Violett</item>
+        <item>Grau</item>
+    </string-array>
     <string name="tasks_categories">Kategorien</string>
     <string name="tasks_categories_none">Noch keine</string>
     <string name="tasks_categories_empty">Noch keine Kategorien. Du legst sie bei einer Aufgabe an.</string>

@@ -30,7 +30,7 @@ private val RingToCookie by lazy { Morph(MaterialShapes.Circle, MaterialShapes.C
 /** Ein offener Ring, der sich beim Erledigen federnd in eine gefüllte Form mit Haken verwandelt. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun DoneMark(done: Boolean, colors: UrgencyColors, modifier: Modifier = Modifier) {
+fun DoneMark(done: Boolean, look: TaskLook, modifier: Modifier = Modifier) {
     // Schwingt über 1 hinaus: Das gibt der Größe den Schwung, die Form selbst bleibt zwischen 0 und 1.
     val progress by animateFloatAsState(
         targetValue = if (done) 1f else 0f,
@@ -48,13 +48,13 @@ fun DoneMark(done: Boolean, colors: UrgencyColors, modifier: Modifier = Modifier
         Canvas(Modifier.fillMaxSize()) {
             RingToCookie.toPath(progress.coerceIn(0f, 1f), path)
             path.transform(Matrix().apply { scale(size.width, size.height) })
-            drawPath(path, colors.content, alpha = progress.coerceIn(0f, 1f))
-            drawPath(path, colors.content, style = Stroke(2.dp.toPx()))
+            if (look.ring != null) drawPath(path, look.ring.color) else drawPath(path, look.content, alpha = progress.coerceIn(0f, 1f))
+            drawPath(path, look.content, style = Stroke(2.dp.toPx()))
         }
         Icon(
             painter = painterResource(R.drawable.ic_check),
             contentDescription = null,
-            tint = colors.container,
+            tint = look.ring?.ink ?: look.container,
             modifier = Modifier.size(15.dp).graphicsLayer {
                 scaleX = progress.coerceAtLeast(0f)
                 scaleY = scaleX

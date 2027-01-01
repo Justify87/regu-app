@@ -2,6 +2,7 @@ package io.github.justify87.regu.feature.tasks.settings
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +25,8 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import io.github.justify87.regu.core.designsystem.tintSample
 import io.github.justify87.regu.core.domain.AppColor
 import io.github.justify87.regu.core.domain.Brightness
+import io.github.justify87.regu.core.domain.ColorPlace
+import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.feature.tasks.BarIcon
 import io.github.justify87.regu.feature.tasks.ChoiceRow
@@ -32,9 +35,12 @@ import io.github.justify87.regu.feature.tasks.PageTitle
 import io.github.justify87.regu.feature.tasks.PaperPage
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.RoundButton
+import io.github.justify87.regu.feature.tasks.colors.Strip
+import io.github.justify87.regu.feature.tasks.colors.label
+import io.github.justify87.regu.feature.tasks.colors.rememberTaskPaint
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
-internal class SettingsLinks(val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
+internal class SettingsLinks(val onColors: () -> Unit, val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
 
 private enum class Open { BRIGHTNESS, COLOR }
 
@@ -71,6 +77,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
     val change: ((UserSettings) -> UserSettings) -> Unit = { onAction(SettingsAction.Change(it)) }
     Group(stringResource(R.string.tasks_settings_list)) {
         DaysAhead(settings.daysAhead) { by -> change { it.copy(daysAhead = it.daysAhead + by) } }
+        TaskColorsLine(settings.taskColors, links.onColors)
         SwitchLine(DesignR.drawable.ic_done, stringResource(R.string.tasks_settings_done), settings.showDone) { on ->
             change { it.copy(showDone = on) }
         }
@@ -106,6 +113,18 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         Open.COLOR -> ColorSheet(settings.color, { new -> change { it.copy(color = new) } }, onClosed = { open = null })
         null -> Unit
     }
+}
+
+@Composable
+private fun TaskColorsLine(colors: TaskColors, onClick: () -> Unit) {
+    val off = colors.place == ColorPlace.OFF
+    SettingLine(
+        icon = DesignR.drawable.ic_drop,
+        name = stringResource(R.string.tasks_colors),
+        now = stringResource(if (off) R.string.tasks_colors_off else colors.palette.label),
+        end = { if (!off) Strip(rememberTaskPaint(colors), Modifier.width(88.dp)) },
+        onClick = onClick,
+    )
 }
 
 @Composable
