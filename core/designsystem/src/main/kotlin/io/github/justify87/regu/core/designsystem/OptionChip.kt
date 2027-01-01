@@ -1,14 +1,12 @@
 package io.github.justify87.regu.core.designsystem
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,112 +15,79 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-enum class OptionState {
-    PLAIN,
+enum class OptionLook {
+    /** Gewählt: kräftig gefüllt, wie "Alle" im Filter. */
+    FILLED,
 
-    /** Gestrichelt: gilt, solange niemand etwas anderes wählt. */
-    SUGGESTED,
+    /** Gewählt: in der Farbe des Kopfes. Für die gröbere Auswahl über einer feineren. */
+    TONAL,
 
-    /** Getönt mit Rand. Voll gefüllt ist auf einer Seite nur der Hauptknopf. */
-    SELECTED,
+    /** Wie [FILLED], ohne Fläche, solange es nicht gewählt ist. Für Raster. */
+    BARE,
 }
 
-enum class OptionLook { FILLED, OUTLINED, BARE }
-
-/** Eine von mehreren Auswahlen. [inCard]: steht auf einer getönten Fläche und hebt sich hell davon ab. */
+/** Eine von mehreren Auswahlen. Gewählt wird sie eckiger. [description] ist für die Vorlesehilfe, etwa "Sonntag" statt "So". */
 @Composable
 fun OptionChip(
     text: String,
-    state: OptionState,
+    selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     look: OptionLook = OptionLook.FILLED,
-    inCard: Boolean = false,
-    segment: Boolean = false,
-    padding: Dp = 14.dp,
     description: String? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val plain = when {
-        look != OptionLook.FILLED -> Color.Transparent
-        inCard -> scheme.surface
-        else -> scheme.surfaceContainerHigh
-    }
+    val motion = MaterialTheme.motionScheme
     val container by animateColorAsState(
-        targetValue = when (state) {
-            OptionState.PLAIN -> plain
-            OptionState.SUGGESTED -> Color.Transparent
-            OptionState.SELECTED -> scheme.primaryContainer
+        targetValue = when {
+            !selected -> if (look == OptionLook.BARE) Color.Transparent else scheme.surfaceContainerHigh
+            look == OptionLook.TONAL -> scheme.primaryContainer
+            else -> scheme.primary
         },
-        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        animationSpec = motion.fastEffectsSpec(),
         label = "Auswahl",
     )
-    val shape = if (segment && state == OptionState.PLAIN) SegmentShape else CircleShape
-    val edge = when {
-        state == OptionState.SELECTED -> Modifier.border(2.dp, scheme.primary, shape)
-        state == OptionState.SUGGESTED -> Modifier.dashedBorder(scheme.primary)
-        look == OptionLook.OUTLINED -> Modifier.border(1.dp, scheme.outlineVariant, shape)
-        else -> Modifier
-    }
+    val corner by animateDpAsState(if (selected) 12.dp else 24.dp, motion.fastSpatialSpec(), label = "Form")
     Box(
         modifier = modifier
             .heightIn(min = 48.dp)
-            .clip(shape)
+            .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
             .background(container)
-            .then(edge)
-            .selectable(state == OptionState.SELECTED, role = Role.Button, onClick = onClick)
-            .semantics { if (description != null) stateDescription = description },
+            .selectable(selected, role = Role.Button, onClick = onClick)
+            .semantics { if (description != null) contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(PaddingValues(horizontal = padding, vertical = 4.dp)),
-            style = if (state == OptionState.PLAIN) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelLarge,
-            color = when (state) {
-                OptionState.PLAIN -> scheme.onSurface
-                OptionState.SUGGESTED -> scheme.primary
-                OptionState.SELECTED -> scheme.onPrimaryContainer
+            modifier = Modifier.padding(horizontal = 2.dp, vertical = 4.dp),
+            style = if (selected) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,
+            color = when {
+                !selected -> scheme.onSurface
+                look == OptionLook.TONAL -> scheme.onPrimaryContainer
+                else -> scheme.onPrimary
             },
             textAlign = TextAlign.Center,
+            maxLines = 1,
         )
     }
 }
 
-private val SegmentShape = RoundedCornerShape(12.dp)
-
-private fun Modifier.dashedBorder(color: Color) = drawBehind {
-    val stroke = 2.dp.toPx()
-    drawRoundRect(
-        color = color,
-        topLeft = Offset(stroke / 2, stroke / 2),
-        size = Size(size.width - stroke, size.height - stroke),
-        cornerRadius = CornerRadius((size.minDimension - stroke) / 2),
-        style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
-    )
-}
-
 /**
- * Füllt jede Zeile ganz aus. Jedes Stück bekommt, was sein Text braucht, und gleich viel vom Rest.
+ * Füllt jede Zeile ganz aus, möglichst alle Stücke gleich breit. Braucht eines mehr, bekommt es mehr.
  * Was bei großer Schrift nicht mehr passt, rutscht in die nächste Zeile.
  */
 @Composable
-fun Segments(modifier: Modifier = Modifier, gap: Dp = 3.dp, content: @Composable () -> Unit) {
+fun Segments(modifier: Modifier = Modifier, gap: Dp = 4.dp, content: @Composable () -> Unit) {
     Layout(content, modifier) { items, constraints ->
         val space = gap.roundToPx()
         val width = constraints.maxWidth
@@ -134,8 +99,12 @@ fun Segments(modifier: Modifier = Modifier, gap: Dp = 3.dp, content: @Composable
             rows.last() += index
         }
         val placed = rows.map { row ->
-            val spare = width - row.sumOf { wishes[it] } - space * (row.size - 1)
-            val widths = row.mapIndexed { place, index -> wishes[index] + spare / row.size + if (place < spare % row.size) 1 else 0 }
+            val free = width - space * (row.size - 1)
+            val even = row.all { wishes[it] <= free / row.size }
+            val spare = if (even) free else free - row.sumOf { wishes[it] }
+            val widths = row.mapIndexed { place, index ->
+                (if (even) 0 else wishes[index]) + spare / row.size + if (place < spare % row.size) 1 else 0
+            }
             val height = row.indices.maxOf { items[row[it]].minIntrinsicHeight(widths[it]) }
             row.indices.map { items[row[it]].measure(Constraints(widths[it], widths[it], height)) }
         }

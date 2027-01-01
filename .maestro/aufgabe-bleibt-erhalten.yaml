@@ -11,12 +11,12 @@ env:
 - assertVisible: "Noch keine Aufgaben.*"
 - takeScreenshot: 1-leer
 
-# Mit "Weiter" gelten alle Vorschläge.
+# Nur der Name, alles andere ist vorgeschlagen.
 - runFlow:
     file: teile/neu.yaml
     env:
       NAME: ${AUFGABE}
-- tapOn: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
 - assertVisible: "Hinzugefügt: heute"
 - assertVisible: ${AUFGABE}
 - takeScreenshot: 2-angelegt

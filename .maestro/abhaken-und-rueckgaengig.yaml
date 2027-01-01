@@ -14,22 +14,21 @@ env:
     file: teile/neu.yaml
     env:
       NAME: "Fenster putzen"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 - assertVisible: "Fenster putzen"
 
 - runFlow:
     file: teile/neu.yaml
     env:
       NAME: "Bad putzen"
-- tapOn: "Ab Datum …"
 - runFlow:
-    file: teile/tag-waehlen.yaml
+    file: teile/start-waehlen.yaml
     env:
       TAGE: "5"
 - takeScreenshot: 0-anlegen
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 
 - assertVisible: ${VERPASST}
 - assertVisible:

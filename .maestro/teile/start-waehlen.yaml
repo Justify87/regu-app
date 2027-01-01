@@ -1,0 +1,10 @@
+# Setzt den ersten Tag über den Kalender auf den Tag vor ${TAGE} Tagen.
+appId: io.github.justify87.regu.dev
+name: Teil Start wählen
+---
+- tapOn: "Ab .*"
+- tapOn: "Anderer Tag"
+- runFlow:
+    file: tag-waehlen.yaml
+    env:
+      TAGE: ${TAGE}

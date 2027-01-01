@@ -1,0 +1,10 @@
+# Legt für die offene Aufgabe die Kategorie ${KATEGORIE} an.
+appId: io.github.justify87.regu.dev
+name: Teil Neue Kategorie
+---
+- tapOn: "Kategorie"
+- tapOn: "Neue Kategorie"
+- waitForAnimationToEnd
+- inputText: ${KATEGORIE}
+- tapOn: "Übernehmen"
+- assertNotVisible: "Übernehmen"

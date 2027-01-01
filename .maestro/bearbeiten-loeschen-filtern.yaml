@@ -12,25 +12,31 @@ env:
     file: teile/neu.yaml
     env:
       NAME: "Fenster putzen"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen" # Seite ist weg, sonst trifft der nächste Tipp noch deren Text
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen" # Seite ist weg, sonst trifft der nächste Tipp noch deren Text
 - runFlow:
     file: teile/neu.yaml
     env:
       NAME: "B"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 
 - tapOn: "B"
-- assertVisible: "Aufgabe bearbeiten"
+- assertVisible: "Verlauf"
 - tapOn: "B"
 - inputText: "lumen gießen"
+- tapOn: "Jeden .*" # der Satz öffnet die Auswahl
 - tapOn: "Tag"
-- tapOn: "andere"
-- inputText: "10" # ersetzt die markierte Zahl
+- runFlow:
+    file: teile/abstand-tippen.yaml
+    env:
+      JETZT: "Jeden Tag"
+      ZAHL: "10"
 - assertVisible: ${RHYTHMUS}
-- tapOn: "\\+ Neu"
-- inputText: "Balkon" # ohne Eingabetaste, gilt trotzdem
+- runFlow:
+    file: teile/neue-kategorie.yaml
+    env:
+      KATEGORIE: "Balkon"
 - takeScreenshot: 1-bearbeiten
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"
@@ -58,6 +64,7 @@ env:
 - assertNotVisible: "Speichern"
 
 - tapOn: "Blumen gießen"
+- tapOn: "Mehr"
 - tapOn: "Löschen"
 - assertVisible: "Blumen gießen gelöscht"
 - assertNotVisible: "Blumen gießen"

@@ -1,0 +1,9 @@
+# Tippt den Abstand ${ZAHL} ein. ${JETZT} ist der Text, der gerade zwischen Minus und Plus steht.
+appId: io.github.justify87.regu.dev
+name: Teil Abstand tippen
+---
+- tapOn: ${JETZT}
+- waitForAnimationToEnd
+- inputText: ${ZAHL} # ersetzt die markierte Zahl
+- tapOn: "Übernehmen"
+- assertNotVisible: "Übernehmen"

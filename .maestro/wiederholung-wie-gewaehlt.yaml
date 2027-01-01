@@ -13,36 +13,45 @@ env:
       NAME: "Müll"
 - tapOn: "Notiz"
 - inputText: "Gelbe Tonne"
+- hideKeyboard
 - tapOn: "Mo"
 - tapOn: "Do"
+- tapOn: "Mehr Möglichkeiten"
 - assertVisible: ${REGEL}
+- tapOn: "Zurück"
 - tapOn: "Monat"
-- tapOn: "15"
+- tapOn: "Mitte"
+- tapOn: "Tag …|15." # öffnet die genaue Wahl
 - assertVisible: "Jeden Monat am 15."
 - tapOn: "Am (1|2|3|4|letzten)\\.? [A-Z].*" # am soundsovielten Wochentag
 - tapOn: "3."
 - tapOn: "Di"
 - assertVisible: "Jeden Monat am 3. Dienstag"
+- takeScreenshot: 1-genauer-tag
+- tapOn: "Übernehmen"
+- assertVisible: "3. Di"
 - tapOn: "Jahr"
-- takeScreenshot: 1-jahr
+- takeScreenshot: 2-jahr
 - tapOn: "Monat"
-- assertVisible: "Jeden Monat am 3. Dienstag"
-- takeScreenshot: 2-monat
+- assertVisible: "3. Di"
 
 - tapOn: "Woche"
-- tapOn: "\\+ Ende"
+- tapOn: "Mehr Möglichkeiten"
+- tapOn: "Ohne Ende"
 - tapOn: "Nach Anzahl"
 - inputText: "4"
 - assertVisible: "Jede Woche am Mo und Do, 4-mal"
 - hideKeyboard
 - takeScreenshot: 3-ende
-- tapOn: "\\+ Nur in bestimmten Monaten"
+- tapOn: "In allen Monaten"
 - tapOn: "Mai"
 - tapOn: "Jun"
 - tapOn: "Jul"
 - assertVisible: "Jede Woche am Mo und Do, nur Mai bis Jul, 4-mal"
 - takeScreenshot: 4-monate
-- tapOn: "Aufgabe hinzufügen"
+- tapOn: "Übernehmen"
+- assertVisible: "Nur Mai bis Jul, Endet nach 4 Terminen|Nur Mai bis Jul.*"
+- tapOn: "Hinzufügen"
 - assertVisible: "Müll" # springt auf die Karte "Später"
 
 - stopApp

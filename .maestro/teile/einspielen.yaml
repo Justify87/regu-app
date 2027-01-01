@@ -14,7 +14,7 @@ name: Teil Einspielen
 - assertVisible: "Reifen wechseln"
 - tapOn: "Reifen wechseln"
 - assertVisible: "Alle 7 Monate am .*"
-- assertVisible: "Nächste: heute.*" # noch nie erledigt
+- assertVisible: "Nächstes Mal heute" # noch nie erledigt
 - tapOn: "Schließen"
 - assertNotVisible: "Speichern"
 - tapOn: "Bad putzen"

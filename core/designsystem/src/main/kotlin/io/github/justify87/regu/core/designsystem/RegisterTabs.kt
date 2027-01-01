@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +35,9 @@ object RegisterColors {
     val backdrop: Color @Composable get() = MaterialTheme.colorScheme.primaryContainer
     val onBackdrop: Color @Composable get() = MaterialTheme.colorScheme.onPrimaryContainer
 }
+
+/** Die Seite unter einem Kopf ohne Registerkarten: oben rund. */
+val PaperShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 
 private val Flare = 12.dp
 
