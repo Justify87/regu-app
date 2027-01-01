@@ -1,5 +1,5 @@
-**Meilenstein:** M10 (ruhige Aufgabenseite) ist auf Zweig `m10-ruhige-seite` fertig gebaut und wartet auf die Abnahme
-durch den Nutzer. M08 und M09 sind in `main`.
+**Meilenstein:** M10 (ruhige Aufgabenseite) ist abgenommen und zum Zusammenführen freigegeben (Zweig `m10-ruhige-seite`).
+M08 und M09 sind in `main`.
 
 **M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
 `scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
@@ -14,4 +14,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Nach Abnahme von M10 Pull-Request öffnen und in einer frischen Haiku-Sitzung zusammenführen.
+**Nächster Schritt:** Der Nutzer entscheidet, was als Nächstes kommt.
