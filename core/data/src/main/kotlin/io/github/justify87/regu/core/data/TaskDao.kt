@@ -6,17 +6,17 @@ import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
 import io.github.justify87.regu.core.domain.DeletedTask
+import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRecord
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 internal interface TaskDao {
-    // Jede Aufgabe hat mindestens eine Erledigung. Dafür sorgen insertRecord, setLastDay und MIGRATION_1_2.
     @Query(
         """
-        SELECT t.id, t.title, t.intervalDays, t.category, MAX(c.day) AS lastDay
-        FROM tasks t JOIN completions c ON c.taskId = t.id
+        SELECT t.id, t.title, t.intervalDays, t.category, t.firstDue, MAX(c.day) AS lastDay
+        FROM tasks t LEFT JOIN completions c ON c.taskId = t.id
         GROUP BY t.id ORDER BY t.id
         """,
     )
@@ -41,8 +41,11 @@ internal interface TaskDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(completion: CompletionEntity): Long
 
-    @Query("UPDATE tasks SET title = :title, intervalDays = :intervalDays, category = :category WHERE id = :id")
-    suspend fun updateTask(id: Long, title: String, intervalDays: Int, category: String?)
+    @Query(
+        "UPDATE tasks SET title = :title, intervalDays = :intervalDays, category = :category, firstDue = :firstDue " +
+            "WHERE id = :id",
+    )
+    suspend fun updateTask(id: Long, title: String, intervalDays: Int, category: String?, firstDue: Long)
 
     @Query("DELETE FROM tasks WHERE id = :id")
     suspend fun deleteTask(id: Long)
@@ -56,30 +59,23 @@ internal interface TaskDao {
     @Query("DELETE FROM completions WHERE taskId = :taskId AND day = :day")
     suspend fun deleteDay(taskId: Long, day: Long)
 
-    /** Der einzige Eintrag bleibt stehen, sonst verschwände die Aufgabe aus [observeAll]. */
-    @Transaction
-    suspend fun uncomplete(taskId: Long, day: Long): Boolean {
-        if (days(taskId).none { it != day }) return false
-        deleteDay(taskId, day)
-        return true
-    }
-
     @Query("DELETE FROM completions WHERE taskId = :taskId AND day >= :day")
     suspend fun deleteDaysFrom(taskId: Long, day: Long)
 
     /** Mit [id] 0 vergibt die Datenbank eine neue Kennung. */
     @Transaction
     suspend fun insertRecord(record: TaskRecord, id: Long = 0) {
-        val taskId = insert(TaskEntity(id, record.title, record.intervalDays, record.category))
+        val taskId = insert(TaskEntity(id, record.title, record.intervalDays, record.category, record.firstDue.toEpochDay()))
         record.history.forEach { insert(CompletionEntity(taskId = taskId, day = it.toEpochDay())) }
     }
 
     @Transaction
-    suspend fun update(id: Long, title: String, intervalDays: Int, category: String?, lastDay: Long) {
-        updateTask(id, title, intervalDays, category)
-        val current = days(id).firstOrNull() ?: return
+    suspend fun update(id: Long, input: TaskInput) {
+        updateTask(id, input.title, input.intervalDays, input.category, input.firstDue.toEpochDay())
+        val lastDay = input.lastDone?.toEpochDay() ?: return
+        val current = days(id).firstOrNull()
         if (current == lastDay) return
-        deleteDaysFrom(id, minOf(current, lastDay))
+        if (current != null) deleteDaysFrom(id, minOf(current, lastDay))
         insert(CompletionEntity(taskId = id, day = lastDay))
     }
 
@@ -100,5 +96,5 @@ internal interface TaskDao {
     }
 
     private suspend fun TaskEntity.toRecord() =
-        TaskRecord(title, intervalDays, category, days(id).map(LocalDate::ofEpochDay))
+        TaskRecord(title, intervalDays, category, LocalDate.ofEpochDay(firstDue), days(id).map(LocalDate::ofEpochDay))
 }

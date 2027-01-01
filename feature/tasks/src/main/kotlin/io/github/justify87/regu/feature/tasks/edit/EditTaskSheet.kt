@@ -50,6 +50,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun EditTaskRoute(
     taskId: Long?,
+    firstDue: LocalDate?,
     onOpenHistory: () -> Unit,
     onClosed: () -> Unit,
     viewModel: EditTaskViewModel =
@@ -57,15 +58,19 @@ internal fun EditTaskRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     (state as? EditTaskUiState.Ready)?.let {
-        EditTaskSheet(isNew = taskId == null, it, viewModel::onAction, onOpenHistory, onClosed)
+        EditTaskSheet(isNew = taskId == null, firstDue ?: it.today, it, viewModel::onAction, onOpenHistory, onClosed)
     }
 }
 
-/** Ein Blatt zum Anlegen und Bearbeiten. Mit ungespeicherten Änderungen fragt es vor dem Schließen nach. */
+/**
+ * Ein Blatt zum Anlegen und Bearbeiten. Mit ungespeicherten Änderungen fragt es vor dem Schließen nach.
+ * [firstDue] ist der vorgeschlagene Tag für eine neue Aufgabe.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun EditTaskSheet(
     isNew: Boolean,
+    firstDue: LocalDate,
     state: EditTaskUiState.Ready,
     onAction: (EditTaskAction) -> Unit,
     onOpenHistory: () -> Unit,
@@ -78,17 +83,27 @@ internal fun EditTaskSheet(
     var title by rememberSaveable { mutableStateOf(titleBefore) }
     var count by rememberSaveable { mutableStateOf(before.count.toString()) }
     var unit by rememberSaveable { mutableStateOf(before.unit) }
+    // Noch nie erledigt: Der Tag ist der erste Termin. Sonst ist er die letzte Erledigung.
+    val lastDone = task?.lastDone
+    val dayBefore = lastDone ?: task?.firstDue ?: firstDue
     // Bleibt leer, solange niemand einen Tag wählt: Der Verlauf kann inzwischen einen neueren kennen.
-    var pickedDay by rememberSaveable { mutableStateOf<LocalDate?>(null) }
+    var pickedDay by rememberSaveable(lastDone == null) { mutableStateOf<LocalDate?>(null) }
     var category by rememberSaveable { mutableStateOf(categoryBefore) }
 
     val interval = count.toIntOrNull()?.takeIf { it > 0 }?.let { Interval(it, unit) }
-    val lastDone = pickedDay ?: task?.lastDone ?: state.today
+    val day = pickedDay ?: dayBefore
     val changed = title != titleBefore || interval?.days != before.days ||
-        lastDone != (task?.lastDone ?: state.today) || category != categoryBefore
+        day != dayBefore || category != categoryBefore
     val save = {
         if (title.isNotBlank() && interval != null) {
-            onAction(EditTaskAction.Save(TaskInput(title, interval.days, lastDone, category)))
+            val input = TaskInput(
+                title = title,
+                intervalDays = interval.days,
+                lastDone = day.takeIf { lastDone != null },
+                firstDue = if (lastDone == null) day else task.firstDue,
+                category = category,
+            )
+            onAction(EditTaskAction.Save(input))
         }
     }
 
@@ -121,8 +136,9 @@ internal fun EditTaskSheet(
                 unit = unit,
                 onUnit = { unit = it },
                 today = state.today,
-                lastDone = lastDone,
-                onLastDone = { pickedDay = it },
+                day = day,
+                isLastDone = lastDone != null,
+                onDay = { pickedDay = it },
                 categories = state.categories,
                 category = category,
                 onCategory = { category = it },
@@ -179,7 +195,7 @@ private fun ColumnScope.Actions(
         enabled = canSave,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).heightIn(min = 56.dp),
     ) {
-        Text(stringResource(R.string.tasks_save), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.tasks_save), style = MaterialTheme.typography.titleMedium)
     }
     // Beim Tippen zählt nur Speichern, darum macht der Rest der Tastatur Platz.
     if (onOpenHistory != null && !WindowInsets.isImeVisible) {
@@ -188,7 +204,7 @@ private fun ColumnScope.Actions(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             TextButton(onClick = onOpenHistory, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.tasks_history_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.tasks_history_title), style = MaterialTheme.typography.titleSmall)
             }
             TextButton(
                 onClick = onDelete,
@@ -198,7 +214,7 @@ private fun ColumnScope.Actions(
                 Icon(painterResource(DesignR.drawable.ic_delete), contentDescription = null)
                 Text(
                     text = stringResource(R.string.tasks_delete),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }

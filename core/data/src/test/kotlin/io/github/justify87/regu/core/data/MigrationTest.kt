@@ -4,7 +4,6 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import io.github.justify87.regu.core.domain.Task
-import io.github.justify87.regu.core.domain.TaskInput
 import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
@@ -55,10 +54,10 @@ class MigrationTest {
         val today = LocalDate.now()
 
         assertEquals(
-            listOf(Task(1, "Pflanzen gießen", 7, today), Task(5, "Fenster putzen", 7, today)),
+            listOf(Task(1, "Pflanzen gießen", 7, today, today), Task(5, "Fenster putzen", 7, today, today)),
             repository.tasks.first(),
         )
-        repository.add(TaskInput("Neu", 10, today))
+        repository.add(input("Neu", 10, today))
         assertEquals(listOf(1L, 5L, 6L), repository.tasks.first().map { it.id })
         database.close()
     }
@@ -74,10 +73,29 @@ class MigrationTest {
         val repository = RoomTaskRepository(database.taskDao())
 
         assertEquals(
-            listOf(Task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), category = null)),
+            listOf(Task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), LocalDate.ofEpochDay(20000), category = null)),
             repository.tasks.first(),
         )
         assertEquals(listOf(20012L, 20000L).map(LocalDate::ofEpochDay), repository.history(3).first())
+        database.close()
+    }
+
+    @Test
+    fun `Aufgaben aus Version 3 behalten alles und bekommen den aeltesten Tag als ersten Termin`() = runTest {
+        createDatabase(version = 3) {
+            execSQL("INSERT INTO tasks (id, title, intervalDays, category) VALUES (3, 'Bad', 10, 'Haushalt'), (4, 'Auto', 7, NULL)")
+            execSQL("INSERT INTO completions (taskId, day) VALUES (3, 20000), (3, 20012), (4, 20005)")
+        }
+
+        val database = ReguDatabase.open(context)
+        val repository = RoomTaskRepository(database.taskDao())
+        val day = LocalDate::ofEpochDay
+
+        assertEquals(
+            listOf(Task(3, "Bad", 10, day(20012), day(20000), "Haushalt"), Task(4, "Auto", 7, day(20005), day(20005))),
+            repository.tasks.first(),
+        )
+        assertEquals(listOf(day(20012), day(20000)), repository.history(3).first())
         database.close()
     }
 }

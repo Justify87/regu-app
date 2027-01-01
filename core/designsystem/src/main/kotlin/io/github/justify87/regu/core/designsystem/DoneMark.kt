@@ -39,7 +39,7 @@ fun DoneMark(done: Boolean, colors: UrgencyColors, modifier: Modifier = Modifier
     )
     val path = remember { Path() }
     Box(
-        modifier = modifier.size(28.dp).graphicsLayer {
+        modifier = modifier.size(22.dp).graphicsLayer {
             scaleX = 1f + 0.2f * progress
             scaleY = scaleX
         },
@@ -49,13 +49,13 @@ fun DoneMark(done: Boolean, colors: UrgencyColors, modifier: Modifier = Modifier
             RingToCookie.toPath(progress.coerceIn(0f, 1f), path)
             path.transform(Matrix().apply { scale(size.width, size.height) })
             drawPath(path, colors.content, alpha = progress.coerceIn(0f, 1f))
-            drawPath(path, colors.content, style = Stroke(3.5.dp.toPx()))
+            drawPath(path, colors.content, style = Stroke(2.dp.toPx()))
         }
         Icon(
             painter = painterResource(R.drawable.ic_check),
             contentDescription = null,
             tint = colors.container,
-            modifier = Modifier.size(18.dp).graphicsLayer {
+            modifier = Modifier.size(15.dp).graphicsLayer {
                 scaleX = progress.coerceAtLeast(0f)
                 scaleY = scaleX
                 alpha = progress.coerceIn(0f, 1f)

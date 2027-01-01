@@ -1,6 +1,7 @@
 package io.github.justify87.regu
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -24,6 +25,8 @@ class SaveAndShowTaskTest {
 
     private fun waitFor(text: String) = app.waitUntilExactlyOneExists(hasText(text), 10_000)
 
+    private fun waitForButton(name: String) = app.waitUntilExactlyOneExists(hasContentDescription(name), 10_000)
+
     @Test
     fun `eine gespeicherte Aufgabe wird abgehakt und wieder zurueckgenommen`() {
         app.waitUntilExactlyOneExists(hasText("Noch keine Aufgaben", substring = true), 10_000)
@@ -34,32 +37,28 @@ class SaveAndShowTaskTest {
         app.onNodeWithText("jede Woche").performClick()
         waitFor("Tage")
         app.onNode(hasSetTextAction() and hasText("Alle")).performTextReplacement("1")
-        app.onNodeWithText("Zuletzt: heute").performClick()
-        waitFor("Gestern")
-        app.onNodeWithText("Gestern").performClick()
-        waitFor("Zuletzt: gestern")
+        app.onNodeWithText("Fällig: heute").performClick()
+        waitFor("Anderer Tag")
         app.onNodeWithText("Speichern").performClick()
 
-        waitFor("1 heute fällig")
         waitFor("Staub wischen")
 
         app.onNodeWithContentDescription("Staub wischen erledigen").performClick()
-        waitFor("morgen fällig · jeden Tag")
-        waitFor("Nichts überfällig")
+        waitForButton("Staub wischen ist heute erledigt")
 
         app.onNodeWithText("Rückgängig").performClick()
-        waitFor("heute fällig · jeden Tag")
+        waitForButton("Staub wischen erledigen")
 
         // Derselbe Weg ohne den Hinweis: Haken noch einmal antippen.
         app.onNodeWithContentDescription("Staub wischen erledigen").performClick()
-        waitFor("morgen fällig · jeden Tag")
+        waitForButton("Staub wischen ist heute erledigt")
         app.onNodeWithContentDescription("Staub wischen ist heute erledigt").performClick()
-        waitFor("heute fällig · jeden Tag")
+        waitForButton("Staub wischen erledigen")
 
         app.onNodeWithText("Staub wischen").performClick()
         waitFor("Aufgabe bearbeiten")
         app.onNodeWithText("Verlauf").performClick()
-        waitFor("Tag nachtragen")
+        waitForButton("Tag nachtragen")
         app.onNodeWithContentDescription("Zurück").performClick()
 
         waitFor("Aufgabe bearbeiten")

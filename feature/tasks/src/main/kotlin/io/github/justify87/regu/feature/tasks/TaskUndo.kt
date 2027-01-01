@@ -48,12 +48,10 @@ class TaskUndo(private val repository: TaskRepository, private val today: Today)
         _undoable.value = Undoable.Backfill(id, day, title)
     }
 
-    /** Nimmt den heutigen Haken zurück. `false`, wenn er der einzige Eintrag der Aufgabe ist. */
-    suspend fun uncomplete(task: Task): Boolean {
-        val done = repository.uncomplete(task.id, today.observe().first())
+    suspend fun uncomplete(task: Task) {
+        repository.uncomplete(task.id, today.observe().first())
         // Sonst böte der Hinweis noch an, was schon geschehen ist.
-        if (done) _undoable.update { if (it is Undoable.Completion && it.taskId == task.id) null else it }
-        return done
+        _undoable.update { if (it is Undoable.Completion && it.taskId == task.id) null else it }
     }
 
     /** Das Blatt schließt sich beim Löschen. Das darf das Merken für Rückgängig nicht abbrechen. */

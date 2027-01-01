@@ -2,15 +2,23 @@
 <resources>
     <string name="tasks_title">Aufgaben</string>
     <string name="tasks_empty">Noch keine Aufgaben. Leg mit dem Plus die erste an.</string>
-    <plurals name="tasks_status_overdue">
-        <item quantity="one">%d überfällig</item>
-        <item quantity="other">%d überfällig</item>
+    <string name="tasks_empty_day">Nichts zu tun</string>
+    <string name="tasks_tab_today">Heute (%s)</string>
+    <string name="tasks_tab_later">Später</string>
+    <string name="tasks_missed_short">%d×</string>
+    <plurals name="tasks_missed">
+        <item quantity="one">%d-mal verpasst</item>
+        <item quantity="other">%d-mal verpasst</item>
     </plurals>
-    <plurals name="tasks_status_today">
-        <item quantity="one">%d heute fällig</item>
-        <item quantity="other">%d heute fällig</item>
-    </plurals>
-    <string name="tasks_status_fine">Nichts überfällig</string>
+    <string name="tasks_due">Fällig: %s</string>
+    <string name="tasks_history_empty">Noch nie erledigt</string>
+    <string name="tasks_settings">Einstellungen</string>
+    <string name="tasks_settings_days_title">Registerkarten</string>
+    <string name="tasks_settings_days">Tage im Voraus</string>
+    <string name="tasks_settings_days_explain">So viele Tage nach heute sind oben zu sehen</string>
+    <string name="tasks_settings_days_less">Weniger Tage</string>
+    <string name="tasks_settings_days_more">Mehr Tage</string>
+    <string name="tasks_settings_backup_title">Sicherung</string>
     <string name="tasks_open">Aufgabe bearbeiten</string>
     <string name="tasks_back">Zurück</string>
 
@@ -42,16 +50,6 @@
         <item quantity="other">alle %d Monate</item>
     </plurals>
 
-    <plurals name="tasks_due_in">
-        <item quantity="one">morgen fällig</item>
-        <item quantity="other">in %d Tagen fällig</item>
-    </plurals>
-    <string name="tasks_due_today">heute fällig</string>
-    <plurals name="tasks_overdue">
-        <item quantity="one">%d Tag überfällig</item>
-        <item quantity="other">%d Tage überfällig</item>
-    </plurals>
-
     <string name="tasks_do">%s erledigen</string>
     <string name="tasks_is_done">%s ist heute erledigt</string>
     <string name="tasks_take_back">Haken zurücknehmen</string>
@@ -65,8 +63,8 @@
 
     <string name="tasks_close">Schließen</string>
     <string name="tasks_last_done">Zuletzt: %s</string>
-    <string name="tasks_last_done_today">heute</string>
-    <string name="tasks_last_done_yesterday">gestern</string>
+    <string name="tasks_day_today">heute</string>
+    <string name="tasks_day_yesterday">gestern</string>
     <string name="tasks_category_new">Neu</string>
     <string name="tasks_category_name">Neue Kategorie</string>
     <string name="tasks_discard_title">Änderungen verwerfen?</string>

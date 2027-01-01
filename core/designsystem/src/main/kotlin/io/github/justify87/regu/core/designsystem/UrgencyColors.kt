@@ -22,7 +22,7 @@ fun urgencyColors(heat: Float): UrgencyColors {
     val calm = heat < 1f
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     val container by animateColorAsState(
-        targetValue = if (calm) scheme.surfaceContainerHigh else signalColor(heat, dark = scheme.surface.luminance() < 0.5f),
+        targetValue = if (calm) scheme.surface else signalColor(heat, dark = scheme.surface.luminance() < 0.5f),
         animationSpec = spec,
         label = "Fläche",
     )

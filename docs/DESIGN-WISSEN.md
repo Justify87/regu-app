@@ -1,10 +1,10 @@
 ---
 titel: Design-Wissen für Regu
 zweck: Belegte Regeln zur Bedienung, dazu was der Nutzer daraus entschieden hat
-stand: 2026-12-31
+stand: 2027-01-01
 gilt_fuer: Oberfläche in :feature:tasks und :core:designsystem
 aussehen: docs/DESIGN.md
-umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md]
+umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md]
 ---
 
 # Design-Wissen
@@ -35,7 +35,7 @@ wichtig, obwohl nur der Name Pflicht ist.
 
 - Plus MUSS ein Blatt von unten öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
 - Speichern MUSS direkt über der Tastatur sichtbar bleiben. `[Q1]`
-- Rhythmus, "Zuletzt" und Kategorie sind vorbelegte Knöpfe, die ihren Wert zeigen. `[Q2]`
+- Rhythmus, Tag ("Fällig", nach der ersten Erledigung "Zuletzt") und Kategorie sind vorbelegte Knöpfe, die ihren Wert zeigen. `[Q2]`
 - Eine Auswahl klappt **im** Blatt auf, immer nur eine. Blätter DÜRFEN NICHT übereinanderliegen. `[Q3]`
 - Das Blatt MUSS kurz bleiben und einen sichtbaren Schließen-Knopf haben, Zurück schließt es. `[Q3]`
 - Wegwischen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`
@@ -47,12 +47,12 @@ wichtig, obwohl nur der Name Pflicht ist.
 **Befund:** Die erste Aufgabe beginnt nach rund 25 % der Höhe, 7 bis 8 Karten sind sichtbar
 (OnePlus-12-Größe, normale Schrift).
 
-- Kleine Kopfzeile: Titel und Status in einer Zeile. `[Q4]`
-- Karte mit zwei Zeilen: Name, darunter Fälligkeit und Rhythmus. Kategorie steht nicht darauf. `[Regu]`
+- Kleine Kopfzeile: nur Titel und Menü. `[Q4]`
+- Karte nur mit dem Namen, rechts der Zähler (M08, D030). Das Übrige steht im Blatt. `[Regu]`
 - Symbole und Texte stehen in jeder Karte an derselben Stelle. `[Q5]`
 - Antippbares MUSS mindestens 48 dp groß sein. `[Q6]`
 - Bei großer Schrift DARF nichts abgeschnitten werden, die Karte wächst mit. `[Regu]`
-- Ziel: mindestens 11 Karten sichtbar. Gemessen nach M06: 11 ganze Karten, eine davon mit zweizeiligem Namen.
+- Ziel: mindestens 11 Karten sichtbar.
 
 **Verworfen:** große Überschrift, auch die beim Scrollen schrumpfende.
 
@@ -78,8 +78,7 @@ lässt sich nur eintragen, indem man den vorigen überschreibt.
 
 - Der Ring bedeutet immer "heute erledigt": ein Tipp, Vibration, Karte gleitet an ihren Platz. `[Regu]`
 - Noch einmal antippen MUSS den heutigen Haken zurücknehmen, den ganzen Tag. `[Q8]`
-- **Grenzfall:** Jede Aufgabe braucht mindestens einen Eintrag. Ist der heutige der einzige, wird er
-  nicht gelöscht, sondern das Blatt öffnet sich, um "Zuletzt" zu ändern. `[Regu]`
+- Auch der allererste Haken lässt sich so zurücknehmen, die Aufgabe ist dann wieder fällig (D030). `[Regu]`
 - Der Verlauf bekommt "Tag nachtragen". Das ergänzt einen Tag und DARF NICHTS überschreiben. `[Regu]`
 
 **Abweichung:** Der Hinweis mit "Rückgängig" verschwindet weiter von selbst, obwohl Google davon
@@ -93,9 +92,19 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 - Die Filterleiste bleibt sichtbar, der aktive Filter ist immer erkennbar. `[Q2]`
 
 **Abweichung:** Das Drei-Punkte-Menü bleibt, obwohl Google es in der Kopfzeile möglichst vermeidet
-`[Q4]`. Sichern ist selten, eine Einstellungsseite für zwei Punkte lohnt nicht.
+`[Q4]`. Es führt zu den Einstellungen mit Sicherung und Zahl der Tage (Nutzer, 01.01.2027).
 
 **Verworfen:** Filter als Symbol in der Kopfzeile. Zwei Tipps, aktiver Filter leicht übersehen.
+
+## F6 Tage als Registerkarten
+
+**Befund des Nutzers (01.01.2027):** Die Gesamtliste wirkt beliebig, Untertitel lenken ab.
+
+- Man sieht immer nur einen Tag. Überfälliges MUSS unter "Heute" stehen. `[Regu]`
+- Heute heißt "Heute (Freitag)", alle anderen nach dem Wochentag, nie "morgen". `[Regu]`
+- Jede Aufgabe MUSS über eine Karte erreichbar sein, darum steht am Ende "Später". `[Regu]`
+- Neu Angelegtes landet auf der offenen Karte, sonst verschwände es beim Speichern. `[Regu]`
+- Der Zähler sagt, wie oft die Aufgabe seit der letzten Erledigung fällig war. `[Regu]`
 
 ## Prüfliste für jede neue Oberfläche
 

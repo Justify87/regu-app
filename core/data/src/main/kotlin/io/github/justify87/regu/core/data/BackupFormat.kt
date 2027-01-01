@@ -14,7 +14,7 @@ import org.json.JSONObject
  */
 internal object BackupFormat {
     private const val FORMAT = "regu-backup"
-    private const val VERSION = 1
+    private const val VERSION = 2
 
     fun encode(tasks: List<TaskRecord>): String = JSONObject()
         .put("format", FORMAT)
@@ -27,6 +27,7 @@ internal object BackupFormat {
                         .put("title", task.title)
                         .put("intervalDays", task.intervalDays)
                         .putOpt("category", task.category)
+                        .put("firstDue", task.firstDue.toString())
                         .put("completedOn", JSONArray(task.history.map(LocalDate::toString)))
                 },
             ),
@@ -51,11 +52,14 @@ internal object BackupFormat {
 
     private fun task(json: JSONObject): TaskRecord {
         val days = json.getJSONArray("completedOn")
+        val history = List(days.length()) { LocalDate.parse(days.getString(it)) }
         return TaskRecord(
             title = json.getString("title").trim().also { require(it.isNotEmpty()) },
             intervalDays = json.getInt("intervalDays").also { require(it > 0) },
             category = if (json.isNull("category")) null else json.getString("category").trim().ifEmpty { null },
-            history = List(days.length()) { LocalDate.parse(days.getString(it)) }.also { require(it.isNotEmpty()) },
+            // Version 1 kannte keinen ersten Termin, hatte dafür immer einen Verlauf.
+            firstDue = if (json.has("firstDue")) LocalDate.parse(json.getString("firstDue")) else requireNotNull(history.minOrNull()),
+            history = history,
         )
     }
 

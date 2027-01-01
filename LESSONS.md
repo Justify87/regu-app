@@ -33,3 +33,6 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L025 | pc | Emulator ist nach dem Start wieder englisch, Abläufe scheitern | Er lädt einen alten Schnappschuss; das Speichern eines neuen ließ ihn abstürzen | Mit `-no-snapshot` starten, dann bleibt die Sprache erhalten |
 | L026 | pc | Emulator taucht nicht in `adb devices` auf | Er wartet auf ein Fenster, das nach einem Absturzbericht fragt | `-crash-report-mode never` |
 | L027 | tempo | Scrollen im Emulator mal 4, mal 8 ms je Bild, bei gleicher App | Der Emulator schwankt je nach Auslastung des PCs | Fassungen abwechselnd messen, gültig nur am Handy (D014) |
+| L028 | test | Alle Robolectric-Tests (Datenbank, Sicherung, App) waren von Anfang an grün, liefen aber nie, auch nicht in der CI | `robolectric.enabledSdks=36` filtert nur. `targetSdk` 37 passte nicht, also blieb kein Test übrig, ohne Meldung | `sdk=36` in `build-logic/robolectric`, kein Filter. Im Zweifel die Zahl der Tests in `build/test-results` ansehen |
+| L029 | test | DataStore-Test: "Unable to rename ... .tmp" unter Windows | Ohne Robolectric nimmt DataStore ein Umbenennen, das nichts ersetzt | Test mit `RobolectricTestRunner` |
+| L030 | test | Maestro verliert den ersten Buchstaben ("Ad putzen") | Es tippt, bevor das Blatt den Cursor gesetzt hat | `waitForAnimationToEnd` vor `inputText` |

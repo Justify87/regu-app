@@ -93,6 +93,9 @@ internal fun TaskHistoryScreen(
             contentPadding = PaddingValues(bottom = 88.dp), // Platz für den Knopf
             verticalArrangement = Arrangement.spacedBy(SegmentGap),
         ) {
+            if (ready.history.isEmpty()) {
+                item { Text(stringResource(R.string.tasks_history_empty), style = MaterialTheme.typography.bodyLarge) }
+            }
             itemsIndexed(ready.history, key = { _, day -> day.toEpochDay() }) { index, day ->
                 HistoryRow(
                     day = day,
@@ -129,10 +132,10 @@ private fun TopArea(title: String, onBack: () -> Unit) {
     ) {
         BackButton(onBack)
         Column {
-            Text(stringResource(R.string.tasks_history_title), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.tasks_history_title), style = MaterialTheme.typography.titleLarge)
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -147,7 +150,7 @@ private fun HistoryRow(day: LocalDate, previous: LocalDate?, shape: Shape, modif
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text(day.asText(), style = MaterialTheme.typography.titleMedium)
+            Text(day.asText(), style = MaterialTheme.typography.bodyLarge)
             if (previous != null) {
                 val gap = ChronoUnit.DAYS.between(previous, day).toInt()
                 Text(

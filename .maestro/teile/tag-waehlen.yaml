@@ -1,0 +1,12 @@
+# Wählt im offenen Kalender den Tag vor ${TAGE} Tagen und übernimmt ihn.
+appId: io.github.justify87.regu.dev
+name: Teil Tag wählen
+---
+- evalScript: ${var d = new Date(); var heute = d.getMonth(); d.setDate(d.getDate() - Number(TAGE)); output.vormonat = d.getMonth() != heute; output.tag = ".*" + d.getDate() + ". " + ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()] + " " + d.getFullYear()}
+- runFlow:
+    when:
+      true: ${output.vormonat}
+    commands:
+      - tapOn: "Zum vorherigen Monat wechseln"
+- tapOn: ${output.tag}
+- tapOn: "Übernehmen"

@@ -1,61 +1,37 @@
-package io.github.justify87.regu.feature.tasks.list
+package io.github.justify87.regu.feature.tasks.settings
 
 import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
-import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.justify87.regu.feature.tasks.R
-import io.github.justify87.regu.feature.tasks.RoundButton
 import java.time.LocalDate
-import io.github.justify87.regu.core.designsystem.R as DesignR
 
-/** Sicherung erstellen und einspielen. Wohin und woher, bestimmt die Dateiauswahl von Android. */
+internal class BackupFiles(val create: () -> Unit, val restore: () -> Unit)
+
+/** Wohin gesichert und woher gelesen wird, bestimmt die Dateiauswahl von Android. */
 @Composable
-internal fun BackupMenu(today: LocalDate, canExport: Boolean, onAction: (TaskListAction) -> Unit) {
-    var open by remember { mutableStateOf(false) }
+internal fun rememberBackupFiles(today: LocalDate, onAction: (SettingsAction) -> Unit): BackupFiles {
     val create = rememberLauncherForActivityResult(CreateDocument("application/json")) { file ->
-        if (file != null) onAction(TaskListAction.Export(file.toString()))
+        if (file != null) onAction(SettingsAction.Export(file.toString()))
     }
     // Alle Dateiarten: Manche Speicherorte kennen JSON nicht. Der Inhalt wird beim Lesen geprüft.
     val pick = rememberLauncherForActivityResult(OpenDocument()) { file ->
-        if (file != null) onAction(TaskListAction.ReadBackup(file.toString()))
+        if (file != null) onAction(SettingsAction.ReadBackup(file.toString()))
     }
-    Box {
-        RoundButton(DesignR.drawable.ic_more, stringResource(R.string.tasks_more), onClick = { open = true })
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.tasks_backup_create)) },
-                enabled = canExport,
-                onClick = {
-                    open = false
-                    create.launchIfPossible("regu-$today.json")
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.tasks_backup_restore)) },
-                onClick = {
-                    open = false
-                    pick.launchIfPossible(arrayOf("*/*"))
-                },
-            )
-        }
-    }
+    return BackupFiles(
+        create = { create.launchIfPossible("regu-$today.json") },
+        restore = { pick.launchIfPossible(arrayOf("*/*")) },
+    )
 }
 
 /** Auf seltenen Geräten fehlt die Dateiauswahl. Dann passiert nichts, statt dass die App abstürzt. */
@@ -66,9 +42,9 @@ private fun <T> ActivityResultLauncher<T>.launchIfPossible(input: T) = try {
 }
 
 @Composable
-internal fun ImportDialog(inFile: Int, inApp: Int, onAction: (TaskListAction) -> Unit) {
+internal fun ImportDialog(inFile: Int, inApp: Int, onAction: (SettingsAction) -> Unit) {
     AlertDialog(
-        onDismissRequest = { onAction(TaskListAction.CancelImport) },
+        onDismissRequest = { onAction(SettingsAction.CancelImport) },
         title = { Text(stringResource(R.string.tasks_backup_restore)) },
         text = {
             Text(
@@ -78,15 +54,15 @@ internal fun ImportDialog(inFile: Int, inApp: Int, onAction: (TaskListAction) ->
             )
         },
         confirmButton = {
-            TextButton(onClick = { onAction(TaskListAction.Import(replace = false)) }) {
+            TextButton(onClick = { onAction(SettingsAction.Import(replace = false)) }) {
                 Text(stringResource(R.string.tasks_import_add))
             }
-            TextButton(onClick = { onAction(TaskListAction.Import(replace = true)) }) {
+            TextButton(onClick = { onAction(SettingsAction.Import(replace = true)) }) {
                 Text(stringResource(R.string.tasks_import_replace))
             }
         },
         dismissButton = {
-            TextButton(onClick = { onAction(TaskListAction.CancelImport) }) {
+            TextButton(onClick = { onAction(SettingsAction.CancelImport) }) {
                 Text(stringResource(R.string.tasks_cancel))
             }
         },

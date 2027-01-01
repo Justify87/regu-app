@@ -1,24 +1,17 @@
 package io.github.justify87.regu.feature.tasks
 
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.justify87.regu.core.domain.Interval
 import io.github.justify87.regu.core.domain.IntervalUnit
-import io.github.justify87.regu.core.domain.Urgency
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-
-@Composable
-internal fun dueText(urgency: Urgency): String {
-    val overdue = urgency.overdueDays.toInt()
-    return when {
-        overdue < 0 -> pluralStringResource(R.plurals.tasks_due_in, -overdue, -overdue)
-        overdue == 0 -> stringResource(R.string.tasks_due_today)
-        else -> pluralStringResource(R.plurals.tasks_overdue, overdue, overdue)
-    }
-}
+import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
 
 @Composable
 internal fun intervalText(intervalDays: Int): String {
@@ -31,12 +24,29 @@ internal fun intervalText(intervalDays: Int): String {
     return pluralStringResource(text, interval.count, interval.count)
 }
 
-/** Heute und gestern in Worten, sonst das Datum. Für die Mitte eines Satzes, also klein. */
+/** Heute und gestern in Worten, die nächsten Tage mit Wochentag, sonst das Datum. Für die Mitte eines Satzes. */
 @Composable
-internal fun dayText(day: LocalDate, today: LocalDate): String = when (day) {
-    today -> stringResource(R.string.tasks_last_done_today)
-    today.minusDays(1) -> stringResource(R.string.tasks_last_done_yesterday)
+internal fun dayText(day: LocalDate, today: LocalDate): String = when (ChronoUnit.DAYS.between(today, day)) {
+    0L -> stringResource(R.string.tasks_day_today)
+    -1L -> stringResource(R.string.tasks_day_yesterday)
+    in 1L..6L -> day.weekday()
     else -> day.asText()
 }
+
+/** Beschriftung einer Registerkarte. Ohne [day] ist es "Später". Ab einer Woche steht das Datum dabei. */
+@Composable
+internal fun tabText(day: LocalDate?, today: LocalDate): String = when {
+    day == null -> stringResource(R.string.tasks_tab_later)
+    day == today -> stringResource(R.string.tasks_tab_today, day.weekday())
+    day < today.plusDays(7) -> day.weekday()
+    else -> {
+        val locale = LocalLocale.current.platformLocale
+        day.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdM"), locale))
+    }
+}
+
+@Composable
+internal fun LocalDate.weekday(): String =
+    dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, LocalLocale.current.platformLocale)
 
 internal fun LocalDate.asText(): String = format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))

@@ -13,6 +13,7 @@ env:
 
 # Anlegen braucht nur zwei Handgriffe: Plus und Speichern. Der Cursor steht schon im Namen.
 - tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
 - inputText: ${AUFGABE}
 - tapOn: "Speichern"
 - assertVisible: ${AUFGABE}

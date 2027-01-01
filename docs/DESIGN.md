@@ -2,35 +2,34 @@
 
 Wie sich Regu bedient und warum: `docs/DESIGN-WISSEN.md`.
 
-Richtung: Grit, eigenständig umgesetzt. Nur Screenshots ansehen (GPL, siehe D006):
-https://github.com/shub39/Grit/tree/master/fastlane/metadata/android/en-US/images/phoneScreenshots
+Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eigene Linie: **Karteikasten**.
 
 ## Aussehen
 
-- Kleine Kopfzeile: Titel und kurzer Status, z. B. "3 überfällig", in einer Zeile (D028).
-- Aufgaben als farbige, vollflächige Karten mit sehr kleinem Abstand. Außen stark gerundet, innen
-  kaum, sodass die Liste wie ein zusammenhängender Block wirkt.
-- **Unsere Note: Die Kartenfläche selbst trägt die Dringlichkeitsfarbe.**
-- Filter als Chips, die beim Auswählen ihre Form ändern. Großer, runder Plus-Knopf unten rechts.
-- Dunkler, ruhiger Hintergrund, damit die Farben leuchten. Helles Theme gibt es auch.
-- Verlauf später als Heatmap mit kleinen Kacheln.
+- **Registerkarten:** Kopf in der Farbe des Handys (`RegisterColors`). Die gewählte Karte und die Seite
+  darunter sind ein Stück Papier, mit geschwungenem Übergang.
+- **Auf der Aufgabe steht nur ihr Name**, in normaler Stärke und Lesegröße (16 sp). Rechts höchstens der
+  Zähler. Keine Fälligkeit, kein Rhythmus, keine Kategorie (Nutzer, 01.01.2027).
+- **Unsere Note: Die Kartenfläche selbst trägt die Dringlichkeitsfarbe.** Was nicht dringend ist, hat keine
+  Fläche und steht direkt auf der Seite. Farbe gibt es nur unter "Heute".
+- Heute Erledigtes steht unten, mit Haken und blasserem Namen.
+- Blasser Ring: nur Ausblick, hier lässt sich noch nichts abhaken.
 
 ## Farbe
 
 - Grundfarben aus Material You (Farben des Handys).
 - Gelb, Orange und Rot sind feste, darauf abgestimmte Signalfarben in Hell und Dunkel, Text darauf
   gut lesbar (Kontrast mindestens 4,5 zu 1).
-- Farbe ist nie das einzige Signal, auf jeder Karte steht auch Text.
+- Farbe ist nie das einzige Signal: Überfälliges trägt den Zähler, heute Fälliges steht unter "Heute".
 
 ## Bewegung
 
 - `MaterialExpressiveTheme` mit `MotionScheme.expressive()`, Federn statt fester Zeiten.
-- Abhaken: Symbol verformt sich, kurzes haptisches Feedback, Karte wird neutral und gleitet an
-  ihren neuen Platz.
-- Antippen: Blatt gleitet von unten über die Liste (D027).
+- Abhaken: Symbol verformt sich, kurzes haptisches Feedback, Karte wird neutral und gleitet nach unten.
+- Antippen: Blatt gleitet von unten über die Liste (D027). Tage wechseln per Tipp oder Wischen.
 - Systemeinstellung "Animationen reduzieren" beachten.
 
 ## Schrift
 
-Eine variable Schrift mit offener Lizenz. Kandidaten: Google Sans Flex, Roboto Flex. Lizenz vor dem
-Einbinden prüfen und in `LICENSES/` ablegen.
+Google Sans Flex, überall dieselbe Breite, nur zwei Stärken: normal zum Lesen, mittel für Titel und Knöpfe
+(D019, D031). Keine breiten oder fetten Sonderschnitte.

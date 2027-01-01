@@ -30,3 +30,17 @@ internal val MIGRATION_2_3 = object : Migration(2, 3) {
         connection.execSQL("ALTER TABLE `tasks` ADD COLUMN `category` TEXT")
     }
 }
+
+/**
+ * Erster Termin (M08). Bisher hatte jede Aufgabe mindestens eine Erledigung. Nimmt man die letzte davon
+ * zurück, gilt die Aufgabe wieder als fällig, und zwar seit dem ältesten bekannten Tag.
+ */
+internal val MIGRATION_3_4 = object : Migration(3, 4) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `tasks` ADD COLUMN `firstDue` INTEGER NOT NULL DEFAULT 0")
+        connection.execSQL(
+            "UPDATE `tasks` SET `firstDue` = COALESCE(" +
+                "(SELECT MIN(`day`) FROM `completions` WHERE `taskId` = `tasks`.`id`), ${LocalDate.now().toEpochDay()})",
+        )
+    }
+}

@@ -34,6 +34,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D027 | Ein Blatt über der Liste zum Anlegen und Bearbeiten statt Formular- und Detailseite (Nutzer, 31.12.2026) | Weniger Handgriffe, siehe F1 und F3 in `docs/DESIGN-WISSEN.md`. |
 | D028 | Kleine Kopfzeile und zweizeilige Karten ohne Kategorie statt großer Überschrift (Nutzer, 31.12.2026) | Mehr Aufgaben auf einen Blick, siehe F2 |
 | D029 | Haken erneut antippen nimmt ihn zurück, "Tag nachtragen" im Verlauf (Nutzer, 31.12.2026) | Rückgängig war nach 10 Sekunden weg, Nachtragen überschrieb Einträge, siehe F4 |
+| D030 | Liste nach Tagen mit Registerkarten und "Später", neue Aufgaben haben einen ersten Termin statt einer erfundenen Erledigung (Nutzer, 01.01.2027) | Nur der heutige Tag zählt. Ohne echten Termin stünde im Verlauf etwas, das nie geschehen ist. Ersetzt den zweizeiligen Teil von D028 |
+| D031 | Eine Breite und zwei Stärken in der ganzen App (Nutzer, 01.01.2027) | Der breite, fette Titel wirkte wie eine andere Schrift |
+| D032 | Einstellungen in DataStore 1.3.0, nicht Teil der Sicherung | Sie gehören zum Handy, nicht zu den Aufgaben |
 
 ## D009: Temporärer Dev-Schlüssel
 

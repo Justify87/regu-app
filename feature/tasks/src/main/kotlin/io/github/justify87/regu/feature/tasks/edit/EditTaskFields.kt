@@ -45,6 +45,7 @@ import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.asText
 import io.github.justify87.regu.feature.tasks.dayText
 import io.github.justify87.regu.feature.tasks.intervalText
+import io.github.justify87.regu.feature.tasks.weekday
 import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
 
@@ -64,7 +65,7 @@ internal fun TitleField(title: String, onChange: (String) -> Unit, focusFirst: B
         onValueChange = onChange,
         modifier = Modifier.fillMaxWidth().focusRequester(focus),
         label = { Text(stringResource(R.string.tasks_name_label)) },
-        textStyle = MaterialTheme.typography.titleLarge,
+        textStyle = MaterialTheme.typography.bodyLarge,
         shape = MaterialTheme.shapes.large,
         singleLine = true,
         keyboardOptions = KeyboardOptions(
@@ -75,9 +76,12 @@ internal fun TitleField(title: String, onChange: (String) -> Unit, focusFirst: B
     )
 }
 
-private enum class Panel { INTERVAL, LAST_DONE, CATEGORY }
+private enum class Panel { INTERVAL, DAY, CATEGORY }
 
-/** Drei Knöpfe zeigen die Werte. Antippen klappt darunter die Auswahl auf, immer nur eine. */
+/**
+ * Drei Knöpfe zeigen die Werte. Antippen klappt darunter die Auswahl auf, immer nur eine.
+ * [day] ist die letzte Erledigung ([isLastDone]) oder der erste Termin.
+ */
 @Composable
 internal fun Details(
     interval: Interval?,
@@ -86,8 +90,9 @@ internal fun Details(
     unit: IntervalUnit,
     onUnit: (IntervalUnit) -> Unit,
     today: LocalDate,
-    lastDone: LocalDate,
-    onLastDone: (LocalDate) -> Unit,
+    day: LocalDate,
+    isLastDone: Boolean,
+    onDay: (LocalDate) -> Unit,
     categories: List<String>,
     category: String,
     onCategory: (String) -> Unit,
@@ -100,9 +105,9 @@ internal fun Details(
             open = open == Panel.INTERVAL,
         ) { toggle(Panel.INTERVAL) }
         ValueChip(
-            text = stringResource(R.string.tasks_last_done, dayText(lastDone, today)),
-            open = open == Panel.LAST_DONE,
-        ) { toggle(Panel.LAST_DONE) }
+            text = stringResource(if (isLastDone) R.string.tasks_last_done else R.string.tasks_due, dayText(day, today)),
+            open = open == Panel.DAY,
+        ) { toggle(Panel.DAY) }
         ValueChip(
             text = category.ifBlank { stringResource(R.string.tasks_category_title) },
             open = open == Panel.CATEGORY,
@@ -118,7 +123,7 @@ internal fun Details(
             Column(Modifier.padding(12.dp)) {
                 when (panel) {
                     Panel.INTERVAL -> IntervalOptions(count, onCount, unit, onUnit)
-                    Panel.LAST_DONE -> LastDoneOptions(today, lastDone, onLastDone)
+                    Panel.DAY -> if (isLastDone) LastDoneOptions(today, day, onDay) else FirstDueOptions(today, day, onDay)
                     Panel.CATEGORY -> CategoryOptions(categories, category, onCategory)
                 }
             }
@@ -159,7 +164,7 @@ private fun IntervalOptions(
         onValueChange = { input -> onCount(input.filter { it in '0'..'9' }.take(MAX_DIGITS)) },
         modifier = Modifier.widthIn(min = 80.dp, max = 96.dp),
         label = { Text(stringResource(R.string.tasks_interval_label)) },
-        textStyle = MaterialTheme.typography.titleLarge,
+        textStyle = MaterialTheme.typography.bodyLarge,
         shape = MaterialTheme.shapes.large,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
@@ -193,6 +198,31 @@ private fun LastDoneOptions(today: LocalDate, lastDone: LocalDate, onPick: (Loca
     }
 }
 
+/** Der Tag nach heute heißt wie in den Registerkarten nach dem Wochentag. */
+@Composable
+private fun FirstDueOptions(today: LocalDate, day: LocalDate, onPick: (LocalDate) -> Unit) = Options {
+    var showCalendar by rememberSaveable { mutableStateOf(false) }
+    val next = today.plusDays(1)
+    val isOther = day != today && day != next
+    Choice(stringResource(R.string.tasks_today), selected = day == today) { onPick(today) }
+    Choice(next.weekday(), selected = day == next) { onPick(next) }
+    Choice(
+        text = if (isOther) dayText(day, today) else stringResource(R.string.tasks_other_day),
+        selected = isOther,
+    ) { showCalendar = true }
+    if (showCalendar) {
+        Calendar(
+            selected = day,
+            latest = null,
+            onPick = {
+                onPick(it)
+                showCalendar = false
+            },
+            onClose = { showCalendar = false },
+        )
+    }
+}
+
 /** Bekannte Kategorien lassen sich antippen. Erst "Neu" zeigt ein Textfeld. */
 @Composable
 private fun CategoryOptions(known: List<String>, category: String, onChange: (String) -> Unit) = Options {
@@ -217,7 +247,7 @@ private fun CategoryOptions(known: List<String>, category: String, onChange: (St
             onValueChange = onChange,
             modifier = Modifier.fillMaxWidth().focusRequester(focus),
             label = { Text(stringResource(R.string.tasks_category_name)) },
-            textStyle = MaterialTheme.typography.titleLarge,
+            textStyle = MaterialTheme.typography.bodyLarge,
             shape = MaterialTheme.shapes.large,
             singleLine = true,
             keyboardOptions = KeyboardOptions(

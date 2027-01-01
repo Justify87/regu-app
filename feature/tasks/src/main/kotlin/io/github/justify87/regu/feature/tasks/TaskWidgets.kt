@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -31,17 +32,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.core.designsystem.DoneMark
 import io.github.justify87.regu.core.designsystem.UrgencyColors
+import io.github.justify87.regu.core.domain.Mark
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
 /** Offen: ein Ring. Heute erledigt: gefüllte Form mit Haken, noch einmal antippen nimmt ihn zurück. */
 @Composable
-internal fun DoneButton(title: String, done: Boolean, colors: UrgencyColors, onToggle: () -> Unit) {
+internal fun DoneButton(title: String, mark: Mark, colors: UrgencyColors, onToggle: () -> Unit) {
+    if (mark == Mark.PREVIEW) {
+        Box(Modifier.size(48.dp).alpha(0.35f), contentAlignment = Alignment.Center) { DoneMark(done = false, colors) }
+        return
+    }
+    val done = mark == Mark.DONE
     val description = stringResource(if (done) R.string.tasks_is_done else R.string.tasks_do, title)
     val takeBack = stringResource(R.string.tasks_take_back)
     val haptics = LocalHapticFeedback.current
     Box(
         modifier = Modifier
-            .size(56.dp)
+            .size(48.dp)
             .clip(CircleShape)
             .clickable(role = Role.Button, onClickLabel = takeBack.takeIf { done }, onClick = {
                 haptics.performHapticFeedback(if (done) HapticFeedbackType.ToggleOff else HapticFeedbackType.Confirm)
@@ -64,8 +71,9 @@ internal fun RoundButton(
     description: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
-    FilledTonalIconButton(onClick = onClick, modifier = modifier.size(48.dp)) {
+    FilledTonalIconButton(onClick = onClick, enabled = enabled, modifier = modifier.size(48.dp)) {
         Icon(painterResource(icon), description)
     }
 }

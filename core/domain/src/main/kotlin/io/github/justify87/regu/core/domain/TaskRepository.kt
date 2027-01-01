@@ -14,7 +14,7 @@ interface TaskRepository {
 
     /**
      * Ändert eine Aufgabe. Ein anderer Tag bei "zuletzt erledigt" berichtigt den jüngsten Eintrag.
-     * Einträge danach fallen weg, sonst wäre der neue Tag nicht der letzte.
+     * Einträge danach fallen weg, sonst wäre der neue Tag nicht der letzte. Ohne Tag bleibt der Verlauf, wie er ist.
      */
     suspend fun update(taskId: Long, input: TaskInput)
 
@@ -26,11 +26,8 @@ interface TaskRepository {
     /** Liefert die Kennung für [undo] oder `null`, wenn die Aufgabe an [day] schon erledigt war. */
     suspend fun complete(taskId: Long, day: LocalDate): Long?
 
-    /**
-     * Nimmt die Erledigung an [day] zurück. Liefert `false`, wenn sie der einzige Eintrag ist:
-     * Ohne Eintrag gäbe es keinen Tag, ab dem gerechnet wird.
-     */
-    suspend fun uncomplete(taskId: Long, day: LocalDate): Boolean
+    /** Nimmt die Erledigung an [day] zurück. */
+    suspend fun uncomplete(taskId: Long, day: LocalDate)
 
     /** Nimmt genau diese eine Erledigung zurück. */
     suspend fun undo(completionId: Long)

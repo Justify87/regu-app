@@ -1,54 +1,71 @@
 package io.github.justify87.regu.feature.tasks.list
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.core.designsystem.urgencyColors
-import io.github.justify87.regu.core.domain.RankedTask
+import io.github.justify87.regu.core.domain.Mark
+import io.github.justify87.regu.core.domain.PlannedTask
 import io.github.justify87.regu.feature.tasks.DoneButton
 import io.github.justify87.regu.feature.tasks.R
-import io.github.justify87.regu.feature.tasks.dueText
-import io.github.justify87.regu.feature.tasks.intervalText
 
+/** Nur der Name. Wie dringend es ist, sagen Farbe und Zähler. */
 @Composable
-internal fun TaskCard(
-    item: RankedTask,
-    shape: Shape,
-    onToggle: () -> Unit,
-    onOpen: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = urgencyColors(item.urgency.heat)
-    Surface(modifier.fillMaxWidth(), shape, color = colors.container, contentColor = colors.content) {
+internal fun TaskCard(item: PlannedTask, onToggle: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = urgencyColors(item.urgency?.heat ?: 0f)
+    val missed = item.urgency?.missedCount ?: 0
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = colors.container,
+        contentColor = colors.content,
+    ) {
         Row(
             modifier = Modifier
                 .clickable(onClickLabel = stringResource(R.string.tasks_open), onClick = onOpen)
-                .heightIn(min = 68.dp)
-                .padding(start = 8.dp, end = 20.dp, top = 8.dp, bottom = 8.dp),
+                .heightIn(min = 52.dp)
+                .padding(start = 4.dp, end = 12.dp, top = 2.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            DoneButton(item.task.title, done = item.urgency.elapsedDays == 0L, colors, onToggle)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(item.task.title, style = MaterialTheme.typography.titleLarge)
-                Text(
-                    text = dueText(item.urgency) + " · " + intervalText(item.task.intervalDays),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+            DoneButton(item.task.title, item.mark, colors, onToggle)
+            Text(
+                text = item.task.title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (item.mark == Mark.DONE) MaterialTheme.colorScheme.onSurfaceVariant else colors.content,
+                modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+            )
+            if (missed > 0) MissedCount(missed, colors.content)
         }
     }
+}
+
+@Composable
+private fun MissedCount(count: Int, color: Color) {
+    val description = pluralStringResource(R.plurals.tasks_missed, count, count)
+    Text(
+        text = stringResource(R.string.tasks_missed_short, count),
+        style = MaterialTheme.typography.labelLarge,
+        modifier = Modifier
+            .background(color.copy(alpha = 0.12f), CircleShape)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .semantics { contentDescription = description },
+    )
 }

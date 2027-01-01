@@ -2,15 +2,23 @@
 <resources>
     <string name="tasks_title">Tasks</string>
     <string name="tasks_empty">No tasks yet. Add your first one with the plus button.</string>
-    <plurals name="tasks_status_overdue">
-        <item quantity="one">%d overdue</item>
-        <item quantity="other">%d overdue</item>
+    <string name="tasks_empty_day">Nothing to do</string>
+    <string name="tasks_tab_today">Today (%s)</string>
+    <string name="tasks_tab_later">Later</string>
+    <string name="tasks_missed_short">%d×</string>
+    <plurals name="tasks_missed">
+        <item quantity="one">missed %d time</item>
+        <item quantity="other">missed %d times</item>
     </plurals>
-    <plurals name="tasks_status_today">
-        <item quantity="one">%d due today</item>
-        <item quantity="other">%d due today</item>
-    </plurals>
-    <string name="tasks_status_fine">Nothing overdue</string>
+    <string name="tasks_due">Due: %s</string>
+    <string name="tasks_history_empty">Never done yet</string>
+    <string name="tasks_settings">Settings</string>
+    <string name="tasks_settings_days_title">Tabs</string>
+    <string name="tasks_settings_days">Days ahead</string>
+    <string name="tasks_settings_days_explain">How many days after today are shown at the top</string>
+    <string name="tasks_settings_days_less">Fewer days</string>
+    <string name="tasks_settings_days_more">More days</string>
+    <string name="tasks_settings_backup_title">Backup</string>
     <string name="tasks_open">Edit task</string>
     <string name="tasks_back">Back</string>
 
@@ -42,16 +50,6 @@
         <item quantity="other">every %d months</item>
     </plurals>
 
-    <plurals name="tasks_due_in">
-        <item quantity="one">due tomorrow</item>
-        <item quantity="other">due in %d days</item>
-    </plurals>
-    <string name="tasks_due_today">due today</string>
-    <plurals name="tasks_overdue">
-        <item quantity="one">%d day overdue</item>
-        <item quantity="other">%d days overdue</item>
-    </plurals>
-
     <string name="tasks_do">Mark %s as done</string>
     <string name="tasks_is_done">%s is done for today</string>
     <string name="tasks_take_back">Undo for today</string>
@@ -65,8 +63,8 @@
 
     <string name="tasks_close">Close</string>
     <string name="tasks_last_done">Last done: %s</string>
-    <string name="tasks_last_done_today">today</string>
-    <string name="tasks_last_done_yesterday">yesterday</string>
+    <string name="tasks_day_today">today</string>
+    <string name="tasks_day_yesterday">yesterday</string>
     <string name="tasks_category_new">New</string>
     <string name="tasks_category_name">New category</string>
     <string name="tasks_discard_title">Discard changes?</string>

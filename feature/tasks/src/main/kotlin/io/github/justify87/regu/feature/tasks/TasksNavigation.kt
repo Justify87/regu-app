@@ -5,28 +5,44 @@ import androidx.navigation3.runtime.NavKey
 import io.github.justify87.regu.core.designsystem.sheetMetadata
 import io.github.justify87.regu.feature.tasks.edit.EditTaskRoute
 import io.github.justify87.regu.feature.tasks.history.TaskHistoryRoute
+import io.github.justify87.regu.feature.tasks.list.TaskListLinks
 import io.github.justify87.regu.feature.tasks.list.TaskListRoute
+import io.github.justify87.regu.feature.tasks.settings.SettingsRoute
+import java.time.LocalDate
 import kotlinx.serialization.Serializable
 
 @Serializable
 data object TaskListKey : NavKey
 
-/** Ohne [taskId] wird eine neue Aufgabe angelegt. */
+/** Ohne [taskId] wird eine neue Aufgabe angelegt, fällig am Tag [epochDay] (Tage seit 1970). */
 @Serializable
-data class EditTaskKey(val taskId: Long? = null) : NavKey
+data class EditTaskKey(val taskId: Long? = null, val epochDay: Long? = null) : NavKey
 
 @Serializable
 data class TaskHistoryKey(val taskId: Long) : NavKey
 
+@Serializable
+data object SettingsKey : NavKey
+
 /** Alle Bildschirme dieses Features. `:app` ruft das einmal auf. */
 fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: () -> Unit) {
-    entry<TaskListKey> { TaskListRoute(onEditTask = { onOpen(EditTaskKey(it)) }) }
+    entry<TaskListKey> {
+        TaskListRoute(
+            TaskListLinks(
+                onNewTask = { onOpen(EditTaskKey(epochDay = it.toEpochDay())) },
+                onEditTask = { onOpen(EditTaskKey(it)) },
+                onSettings = { onOpen(SettingsKey) },
+            ),
+        )
+    }
     entry<EditTaskKey>(metadata = sheetMetadata()) { key ->
         EditTaskRoute(
             taskId = key.taskId,
+            firstDue = key.epochDay?.let(LocalDate::ofEpochDay),
             onOpenHistory = { key.taskId?.let { onOpen(TaskHistoryKey(it)) } },
             onClosed = onBack,
         )
     }
     entry<TaskHistoryKey> { key -> TaskHistoryRoute(taskId = key.taskId, onBack = onBack) }
+    entry<SettingsKey> { SettingsRoute(onBack) }
 }

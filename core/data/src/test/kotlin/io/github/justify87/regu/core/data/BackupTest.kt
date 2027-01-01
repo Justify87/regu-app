@@ -32,8 +32,9 @@ class BackupTest {
     private suspend fun everything() = database.taskDao().allRecords()
 
     private suspend fun fill() {
-        repository.add(TaskInput("Bad \"putzen\" 🛁", 10, today.minusDays(15), "Haushalt"))
-        repository.add(TaskInput("Ölstand prüfen", 90, today))
+        repository.add(input("Bad \"putzen\" 🛁", 10, today.minusDays(15), "Haushalt"))
+        repository.add(input("Ölstand prüfen", 90, today))
+        repository.add(TaskInput("Noch nie gemacht", 7, lastDone = null, firstDue = today.plusDays(3)))
         val id = repository.tasks.first().first().id
         repository.complete(id, today.minusDays(4))
         repository.complete(id, today)
@@ -46,7 +47,7 @@ class BackupTest {
         fill()
         val before = everything()
 
-        assertEquals(2, backup.export(uri))
+        assertEquals(3, backup.export(uri))
         repository.tasks.first().forEach { repository.delete(it.id) }
         assertEquals(0, everything().size)
 
@@ -60,7 +61,7 @@ class BackupTest {
         fill()
         backup.export(uri)
         val saved = everything()
-        repository.add(TaskInput("Neu", 3, today))
+        repository.add(input("Neu", 3, today))
 
         backup.import(readTasks(), replace = true)
         assertEquals(saved, everything())
@@ -85,12 +86,17 @@ class BackupTest {
             """{"format":"regu-backup","version":$version,"tasks":[$tasks]}"""
 
         assertEquals(1, (BackupFormat.decode(file(task)) as BackupContent.Tasks).tasks.size)
-        assertEquals(BackupContent.TooNew, BackupFormat.decode(file(task, version = 2)))
+        assertEquals(BackupContent.TooNew, BackupFormat.decode(file(task, version = 3)))
+        // Alte Dateien ohne ersten Termin bleiben lesbar, neue dürfen einen leeren Verlauf haben.
+        val old = (BackupFormat.decode(file(task)) as BackupContent.Tasks).tasks.single()
+        assertEquals(today, old.firstDue)
+        val never = """{"title":"a","intervalDays":7,"firstDue":"2027-01-04","completedOn":[]}"""
+        assertEquals(1, (BackupFormat.decode(file(never, version = 2)) as BackupContent.Tasks).tasks.size)
         listOf(
             "", "Hallo", "[]", "{}", """{"format":"anders","version":1,"tasks":[]}""", file(task).dropLast(5),
             file(task.replace("7", "0")), file(task.replace("\"a\"", "\" \"")),
             file(task.replace("2026-12-31", "2026-13-45")), file(task.replace("\"2026-12-31\"", "")),
-            file("$task,{}"),
+            file("$task,{}"), file(never.replace("2027-01-04", "morgen"), version = 2),
         ).forEach { assertEquals(it, BackupContent.Unreadable, BackupFormat.decode(it)) }
     }
 

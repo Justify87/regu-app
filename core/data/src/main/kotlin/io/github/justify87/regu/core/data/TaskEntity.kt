@@ -13,6 +13,8 @@ internal data class TaskEntity(
     val title: String,
     val intervalDays: Int,
     val category: String? = null,
+    /** Tage seit 1970. Zählt nur, solange es keine Erledigung gibt. */
+    val firstDue: Long,
 )
 
 /** Eine Erledigung. [day] ist ein Kalendertag (Tage seit 1970), bewusst kein Zeitstempel. */
@@ -39,13 +41,15 @@ internal data class TaskWithLastDay(
     val title: String,
     val intervalDays: Int,
     val category: String?,
-    val lastDay: Long,
+    val firstDue: Long,
+    val lastDay: Long?,
 )
 
 internal fun TaskWithLastDay.toDomain() = Task(
     id = id,
     title = title,
     intervalDays = intervalDays,
-    lastDone = LocalDate.ofEpochDay(lastDay),
+    lastDone = lastDay?.let(LocalDate::ofEpochDay),
+    firstDue = LocalDate.ofEpochDay(firstDue),
     category = category,
 )

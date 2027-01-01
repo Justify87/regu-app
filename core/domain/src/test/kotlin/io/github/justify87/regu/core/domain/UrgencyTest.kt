@@ -10,8 +10,10 @@ import org.junit.Test
 class UrgencyTest {
     private val today = LocalDate.of(2026, 12, 31)
 
+    private fun done(id: Long, intervalDays: Int, day: LocalDate) = Task(id, "Aufgabe $id", intervalDays, day, firstDue = day)
+
     private fun task(id: Long, intervalDays: Int, daysAgo: Long) =
-        Task(id, "Aufgabe $id", intervalDays, today.minusDays(daysAgo))
+        done(id, intervalDays, today.minusDays(daysAgo))
 
     private fun everyTenDays(daysAgo: Long) = task(1, 10, daysAgo).urgencyOn(today)
 
@@ -58,15 +60,15 @@ class UrgencyTest {
         val beforeAutumn = ZonedDateTime.of(2026, 10, 24, 0, 10, 0, 0, berlin).toLocalDate()
         val afterAutumn = ZonedDateTime.of(2026, 10, 25, 23, 50, 0, 0, berlin).toLocalDate()
 
-        assertEquals(2, Task(1, "a", 7, beforeSpring).urgencyOn(afterSpring).elapsedDays)
-        assertEquals(1, Task(1, "a", 7, beforeAutumn).urgencyOn(afterAutumn).elapsedDays)
+        assertEquals(2, done(1, 7, beforeSpring).urgencyOn(afterSpring).elapsedDays)
+        assertEquals(1, done(1, 7, beforeAutumn).urgencyOn(afterAutumn).elapsedDays)
     }
 
     @Test
     fun `nach einer Reise ueber die Datumsgrenze gibt es keine negativen Tage`() {
         val doneInTokyo = today.plusDays(1)
 
-        assertEquals(0, Task(1, "a", 7, doneInTokyo).urgencyOn(today).elapsedDays)
+        assertEquals(0, done(1, 7, doneInTokyo).urgencyOn(today).elapsedDays)
     }
 
     @Test

@@ -1,0 +1,82 @@
+# Aufgaben stehen an ihrem Tag, Überfälliges rückt auf heute und zählt mit, die Zahl der Tage ist einstellbar.
+# Gegenprobe (muss scheitern): maestro test -e ZAEHLER="2-mal verpasst" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Tage und Zähler
+env:
+  ZAEHLER: ${ZAEHLER || "3-mal verpasst"}
+---
+- launchApp:
+    clearState: true
+- evalScript: ${var n = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"]; var t = new Date().getDay(); output.heute = "Heute \\(" + n[t] + "\\)"; output.morgen = n[(t + 1) % 7]; output.danach = n[(t + 2) % 7]}
+- assertVisible: ${output.heute}
+
+# Auf der Karte von morgen angelegt, also morgen fällig und heute nicht zu sehen.
+- tapOn: ${output.morgen}
+- assertVisible: "Nichts zu tun|Noch keine Aufgaben.*"
+- tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
+- inputText: "Fenster putzen"
+- assertVisible: "Fällig: ${output.morgen}"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern"
+- assertVisible: "Fenster putzen"
+- assertNotVisible: ".*verpasst"
+- tapOn: ${output.heute}
+- assertVisible: "Nichts zu tun"
+
+# Jeden zweiten Tag, der erste Termin war vor 5 Tagen: Termine vor 5, 3 und 1 Tagen, also dreimal.
+- tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
+- inputText: "Bad putzen"
+- tapOn: "jede Woche"
+- tapOn: "Alle"
+- eraseText: 4
+- inputText: "2"
+- tapOn: "Tage"
+- tapOn: "Fällig: heute"
+- tapOn: "Anderer Tag"
+- runFlow:
+    file: teile/tag-waehlen.yaml
+    env:
+      TAGE: "5"
+- tapOn: "Speichern"
+- assertNotVisible: "Speichern"
+- assertVisible: "Bad putzen"
+- assertVisible: ${ZAEHLER}
+- takeScreenshot: 1-heute
+
+# Nach dem Abhaken: heute unten mit Haken, in zwei Tagen wieder dran, morgen nicht.
+- tapOn: "Bad putzen erledigen"
+- assertVisible: "Bad putzen ist heute erledigt"
+- assertNotVisible: ".*verpasst"
+- tapOn: ${output.morgen}
+- assertNotVisible: "Bad putzen"
+- tapOn: ${output.danach}
+- assertVisible: "Bad putzen"
+- takeScreenshot: 2-uebermorgen
+
+# Vorziehen: Fenster putzen schon heute erledigen.
+- tapOn: ${output.morgen}
+- tapOn: "Fenster putzen erledigen"
+- assertNotVisible: "Fenster putzen"
+- tapOn: ${output.heute}
+- assertVisible: "Fenster putzen ist heute erledigt"
+
+# Nur noch ein Tag im Voraus. Das bleibt nach dem Neustart so, und "Später" fängt den Rest auf.
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- repeat:
+    times: 4
+    commands:
+      - tapOn: "Weniger Tage"
+- assertVisible: "1"
+- takeScreenshot: 3-einstellungen
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: ${output.morgen}
+- assertNotVisible: ${output.danach}
+- tapOn: "Später"
+- assertVisible: "Bad putzen"
+- assertVisible: "Fenster putzen"
+- takeScreenshot: 4-spaeter

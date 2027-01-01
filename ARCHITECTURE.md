@@ -6,9 +6,9 @@
 |---|---|---|
 | `:app` | Start, Navigation, Zusammenbau (Metro-Graph) | alle |
 | `:core:domain` | Reines Kotlin: Modelle, Regeln, Schnittstellen | nichts |
-| `:core:data` | Room-Datenbank, Sicherungsdatei und Kalendertag des Handys, setzt die Schnittstellen um | `:core:domain` |
+| `:core:data` | Room-Datenbank, Sicherungsdatei, Einstellungen (DataStore) und Kalendertag des Handys, setzt die Schnittstellen um | `:core:domain` |
 | `:core:designsystem` | Theme und eigene Bausteine | nichts |
-| `:feature:tasks` | Bildschirme rund um Aufgaben | `:core:domain`, `:core:designsystem` |
+| `:feature:tasks` | Bildschirme rund um Aufgaben, samt Einstellungen und Sicherung | `:core:domain`, `:core:designsystem` |
 | `:benchmark` | Misst Start und Scrollen, erzeugt das Startprofil. Nicht Teil der App | `:app` (nur von außen) |
 
 `build-logic` enthält die gemeinsamen Build-Regeln (`regu.*`-Plugins). `scripts/check-rules.sh`

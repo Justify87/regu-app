@@ -1,18 +1,20 @@
 # Bearbeiten ändert die Aufgabe, nichts Getipptes geht verloren, Löschen lässt sich zurücknehmen,
 # Kategorien filtern die Liste.
-# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS=".*alle 9 Tage" <diese Datei>
+# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS="alle 9 Tage" <diese Datei>
 appId: io.github.justify87.regu.dev
 name: Bearbeiten, Löschen, Filtern
 env:
-  RHYTHMUS: ${RHYTHMUS || ".*alle 3 Tage"}
+  RHYTHMUS: ${RHYTHMUS || "alle 3 Tage"}
 ---
 - launchApp:
     clearState: true
 - tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
 - inputText: "Fenster putzen"
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern" # Blatt ist weg, sonst trifft der nächste Tipp noch dessen Text
 - tapOn: "Neue Aufgabe"
+- waitForAnimationToEnd
 - inputText: "B"
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"
@@ -32,10 +34,10 @@ env:
 - takeScreenshot: 1-bearbeiten
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"
-- assertVisible: ${RHYTHMUS}
 
 # Wegwischen mit ungespeicherter Änderung fragt nach und behält den Text.
 - tapOn: "Blumen gießen"
+- assertVisible: ${RHYTHMUS}
 - tapOn: "Was ist zu tun.*"
 - inputText: "neu" # landet dort, wo der Finger den Cursor hinsetzt, oft mitten im Wort
 - swipe:
