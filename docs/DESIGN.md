@@ -19,11 +19,13 @@ ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger a
 - **Jede Seite:** blauer Kopf mit Überschrift, darunter Papier mit runden oberen Ecken. **Registerkarten nur, wo man
   zwischen mehreren wechselt** (Nutzer, 01.01.2027). Blätter von unten sind Papier ohne blauen Kopf.
 - **Angaben** sind Zeilen mit Symbol im runden Farbfeld, ohne Kasten und Trennlinie. Grau heißt: noch leer.
+- **Einstellungen:** Zusammengehöriges liegt auf einer ruhigen Fläche (`GroupShape`, `RegisterColors.group`) mit Überschrift in
+  16 sp. Der Stand steht unter dem Namen, bei Ja oder Nein genügt der Schalter. Alles gilt sofort.
 - **Gewählt:** Knöpfe wie "Alle" im Filter, Listenzeilen in der Farbe des Kopfes mit Haken.
 
 ## Farbe
 
-- Grundfarben aus Material You (Farben des Handys).
+- Grundfarben aus Material You (Farben des Handys). Wer will, wählt dafür Türkis, Grün, Violett oder Grau (D040).
 - Gelb, Orange und Rot sind feste, darauf abgestimmte Signalfarben in Hell und Dunkel, Text darauf
   gut lesbar (Kontrast mindestens 4,5 zu 1).
 - Farbe ist nie das einzige Signal: Überfälliges trägt den Zähler, heute Fälliges steht unter "Heute".

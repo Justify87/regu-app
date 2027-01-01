@@ -9,6 +9,7 @@ import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
+import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRepository
@@ -34,6 +35,8 @@ sealed interface EditTaskUiState {
         val today: LocalDate,
         val task: Task?,
         val categories: List<String>,
+        /** Darf der Name den Rhythmus vorschlagen? */
+        val readNames: Boolean = true,
         val finished: Boolean = false,
     ) : EditTaskUiState
 }
@@ -49,16 +52,17 @@ class EditTaskViewModel(
     @Assisted private val taskId: Long?,
     private val repository: TaskRepository,
     today: Today,
+    settings: Settings,
     private val undo: TaskUndo,
 ) : ViewModel() {
     private val saved = MutableStateFlow(false)
     private var saving = false
 
     val uiState: StateFlow<EditTaskUiState> =
-        combine(today.observe(), repository.tasks, saved) { day, tasks, saved ->
+        combine(today.observe(), repository.tasks, settings.current, saved) { day, tasks, settings, saved ->
             val task = tasks.find { it.id == taskId }
             val missing = taskId != null && task == null
-            EditTaskUiState.Ready(day, task, tasks.categories(), finished = saved || missing)
+            EditTaskUiState.Ready(day, task, tasks.categories(), settings.readNames, finished = saved || missing)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EditTaskUiState.Loading)
 
     fun onAction(action: EditTaskAction) {

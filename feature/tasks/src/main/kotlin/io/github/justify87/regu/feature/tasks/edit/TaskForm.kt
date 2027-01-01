@@ -37,6 +37,10 @@ internal data class TaskForm(
     fun refreshed(before: TaskForm, now: TaskForm) = if (schedule == before.schedule) copy(schedule = now.schedule) else this
 
     companion object {
+        /** Ohne [readNames] gilt der Rhythmus von Anfang an als selbst gewählt. Dann ändert der Name nichts daran. */
+        fun new(today: LocalDate, first: LocalDate, readNames: Boolean) =
+            TaskForm(ScheduleForm(today, first, chosen = !readNames))
+
         fun of(task: Task, today: LocalDate) = TaskForm(
             schedule = ScheduleForm.of(task, today),
             title = task.title,

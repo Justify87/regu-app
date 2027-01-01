@@ -12,6 +12,8 @@ import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.TaskRecord
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
+import io.github.justify87.regu.core.domain.UserSettings
+import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.feature.tasks.TaskUndo
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,8 +30,9 @@ sealed interface SettingsUiState {
 
     data class Ready(
         val today: LocalDate,
-        val daysAhead: Int,
+        val settings: UserSettings,
         val taskCount: Int,
+        val categories: List<String>,
         val pendingImport: List<TaskRecord>? = null,
         val notice: BackupNotice? = null,
     ) : SettingsUiState
@@ -51,7 +54,7 @@ sealed interface BackupNotice {
 }
 
 sealed interface SettingsAction {
-    data class ShowDaysAhead(val days: Int) : SettingsAction
+    data class Change(val change: (UserSettings) -> UserSettings) : SettingsAction
 
     data class Export(val file: String) : SettingsAction
 
@@ -79,13 +82,13 @@ class SettingsViewModel(
     private val local = MutableStateFlow(Local())
 
     val uiState: StateFlow<SettingsUiState> =
-        combine(repository.tasks, today.observe(), settings.daysAhead, local) { tasks, day, daysAhead, local ->
-            SettingsUiState.Ready(day, daysAhead, tasks.size, local.pendingImport, local.notice)
+        combine(repository.tasks, today.observe(), settings.current, local) { tasks, day, settings, local ->
+            SettingsUiState.Ready(day, settings, tasks.size, tasks.categories(), local.pendingImport, local.notice)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState.Loading)
 
     fun onAction(action: SettingsAction) {
         when (action) {
-            is SettingsAction.ShowDaysAhead -> viewModelScope.launch { settings.setDaysAhead(action.days) }
+            is SettingsAction.Change -> viewModelScope.launch { settings.change(action.change) }
             is SettingsAction.Export -> viewModelScope.launch { export(action.file) }
             is SettingsAction.ReadBackup -> viewModelScope.launch { readBackup(action.file) }
             is SettingsAction.Import -> confirmImport(action.replace)

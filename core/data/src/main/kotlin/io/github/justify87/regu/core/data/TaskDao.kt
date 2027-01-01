@@ -57,6 +57,12 @@ internal interface TaskDao {
     @Query("UPDATE tasks SET dueOn = :dueOn WHERE id = :id")
     suspend fun setDue(id: Long, dueOn: Long?)
 
+    @Query("UPDATE tasks SET category = :category WHERE id = :id")
+    suspend fun setCategory(id: Long, category: String?)
+
+    @Transaction
+    suspend fun setCategory(ids: Collection<Long>, category: String?) = ids.forEach { setCategory(it, category) }
+
     @Query("UPDATE completions SET dueBefore = :due WHERE taskId = :taskId AND day = :day")
     suspend fun setDueBefore(taskId: Long, day: Long, due: Long?)
 

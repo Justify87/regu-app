@@ -38,4 +38,5 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L030 | test | Maestro verliert den ersten Buchstaben ("Ad putzen") | Es tippt, bevor das Blatt den Cursor gesetzt hat | `waitForAnimationToEnd` vor `inputText` |
 | L031 | ui | Titel und Kreuz im Dunkeln unsichtbar, alle Tests grün | `Column` mit `background` setzt keine Textfarbe, der Standard ist Schwarz | Ganze Seiten in `Surface` oder `Scaffold` legen und jede neue Seite dunkel ansehen |
 | L032 | test | Maestro-Lauf galt als grün, war aber nur abgeschnitten | `timeout` beendet die Ausgabe ohne Fehler, es fehlt nur die Erfolgsmeldung | Im Hintergrund laufen lassen und auf `Passed` und den Rückgabewert achten |
+| L034 | test | Maestro findet getippten Text im Namensfeld nicht, obwohl er zu sehen ist | Das Feld meldet sich anders als normaler Text | Erst nach dem Speichern in der Liste prüfen |
 | L033 | test | Lokale App lässt sich im Emulator nicht installieren: "VERSION_DOWNGRADE", dann "signatures do not match" | Vorher lief dort die Fassung von GitHub: höhere Nummer, anderer Schlüssel | Im Emulator zuerst `adb uninstall`. Dort liegen nur Testdaten, auf dem Handy niemals |

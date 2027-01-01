@@ -47,7 +47,7 @@ class DayPlanTest {
     fun `keine Aufgabe geht verloren, egal wie viele Tage zu sehen sind`() {
         val tasks = (-40L..40L).map { new("n$it", 7, dueIn = it) } + (0L..40L).map { done("d$it", 10, daysAgo = it) }
 
-        for (days in Settings.DAYS_AHEAD) {
+        for (days in UserSettings.DAYS_AHEAD) {
             val shown = tasks.planFrom(friday, days).flatMap { it.tasks }.map { it.task }.toSet()
             assertEquals(tasks.toSet(), shown)
         }
@@ -76,6 +76,14 @@ class DayPlanTest {
         assertEquals(listOf("offen", "erledigt"), plan[0].tasks.map { it.task.title })
         assertEquals(listOf(Mark.OPEN, Mark.DONE), plan[0].tasks.map { it.mark })
         assertEquals(Mark.PREVIEW, plan[3].tasks.single().mark)
+    }
+
+    @Test
+    fun `heute Erledigtes laesst sich ausblenden, an kommenden Tagen bleibt die Aufgabe zu sehen`() {
+        val plan = listOf(done("erledigt", 3, daysAgo = 0), new("offen", 7, dueIn = 0)).planFrom(friday, 5, showDone = false)
+
+        assertEquals(listOf("offen"), plan[0].tasks.map { it.task.title })
+        assertEquals("erledigt", plan[3].tasks.single().task.title)
     }
 
     @Test

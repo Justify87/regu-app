@@ -14,6 +14,7 @@
         <!-- Metro erzeugt die Activity über eine AppComponentFactory, deshalb ohne leeren Konstruktor. -->
         <activity
             android:name=".MainActivity"
+            android:configChanges="uiMode"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
             tools:ignore="Instantiatable">

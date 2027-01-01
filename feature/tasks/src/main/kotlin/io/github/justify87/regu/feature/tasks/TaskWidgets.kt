@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.core.designsystem.DoneMark
 import io.github.justify87.regu.core.designsystem.UrgencyColors
 import io.github.justify87.regu.core.domain.Mark
-import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
+import io.github.justify87.regu.core.designsystem.R as DesignR
 
 /** Offen: ein Ring. Blass: gerade nichts zu tun. Heute erledigt: gefüllte Form mit Haken, noch einmal antippen nimmt ihn zurück. */
 @Composable
@@ -110,6 +110,8 @@ internal fun UndoSnackbarHost(
             is LastStep.Completion -> stringResource(R.string.tasks_done_message, lastStep.title)
             is LastStep.Backfill -> stringResource(R.string.tasks_backfilled_message, lastStep.day.asText())
             is LastStep.Deletion -> stringResource(R.string.tasks_deleted_message, lastStep.title)
+            is LastStep.Category -> lastStep.to?.let { stringResource(R.string.tasks_category_renamed, lastStep.title, it) }
+                ?: stringResource(R.string.tasks_category_removed, lastStep.title)
             is LastStep.Saved -> savedText(lastStep, today)
         }
         val undo = stringResource(R.string.tasks_undo)

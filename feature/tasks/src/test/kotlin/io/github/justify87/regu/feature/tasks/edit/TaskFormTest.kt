@@ -92,6 +92,18 @@ class TaskFormTest {
     }
 
     @Test
+    fun `abgeschaltet aendert der Name nichts am Rhythmus und bleibt, wie er ist`() {
+        val blank = TaskForm.new(friday, friday, readNames = false)
+
+        for (name in listOf("Pflanzen gießen sonntags", "Reifen wechseln", "Bad alle 2 Wochen")) {
+            val typed = blank.named(name)
+            assertEquals(blank.schedule, typed.schedule)
+            assertEquals(name, typed.settled().title)
+        }
+        assertEquals(setOf(SUNDAY), TaskForm.new(friday, friday, readNames = true).named("Bad sonntags").schedule.weekdays)
+    }
+
+    @Test
     fun `das Ende nach Anzahl und am Datum`() {
         val twice = week.copy(end = End.COUNT, count = 2).rule()!!
         assertEquals(friday.plusDays(7), twice.until)
