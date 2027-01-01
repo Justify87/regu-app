@@ -46,6 +46,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D039 | Mehr Einstellungen in drei Schritten: Seite (M11), Farben der Aufgaben (M12), Pause, Tagesbeginn und automatische Sicherung (M13) (Nutzer, 01.01.2027) | Jeder Schritt ist für sich nützlich. Pause und Tagesbeginn greifen in die Terminrechnung ein und kommen deshalb zuletzt |
 | D040 | Vier feste Farben für die App, errechnet aus dem Violett von Material: nur der Farbton wird gedreht (`Tint.kt`) | Helligkeit und damit Lesbarkeit bleiben, ohne weitere Bibliothek. Gelb, Orange und Rot gehören den Aufgaben |
 | D041 | Hell und Dunkel stellt `UiModeManager.setApplicationNightMode`, die Seite bleibt dabei stehen (`configChanges="uiMode"`) | So passt auch der Startbildschirm von Android. Nachteil: Statusleiste muss selbst angestoßen werden |
+| D042 | Testen in Stufen: Verhalten und Aussehen am PC, im Emulator nur drei Abläufe (M14) (Nutzer, 01.01.2027) | 70 % der Maestro-Zeit ist Warten beim Antippen, vieles wird doppelt geprüft. Ergänzt D014 |
 
 ## D009: Temporärer Dev-Schlüssel
 
