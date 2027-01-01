@@ -43,17 +43,19 @@ Am Ende eines Arbeitspakets den Skill `abschluss` ausführen.
 
 ```
 scripts/check-rules.sh                                       # Architektur- und Harness-Regeln
-./gradlew :core:domain:test testDebugUnitTest :app:lintDebug # Tests und Lint
+./gradlew :feature:tasks:testDebugUnitTest                   # beim Bauen: nur das betroffene Modul
+./gradlew :core:domain:test testDebugUnitTest :app:lintDebug # am Ende: alle Tests und Lint
 ./gradlew :app:assembleDev                                   # APK "Regu Dev"
 
 emulator -avd regu -no-snapshot -no-metrics -crash-report-mode never  # Emulator starten (im Hintergrund)
 adb -s emulator-5554 install -r app/build/outputs/apk/dev/app-dev.apk
-maestro --device emulator-5554 test --test-output-dir build/maestro .maestro  # alle Abläufe
+scripts/ablaeufe.sh                                          # am Ende: drei Maestro-Abläufe, einzelne als Dateiname dahinter
 scripts/neuinstallation.sh                                   # sichern, neu installieren, einspielen
 scripts/startprofil.sh                                      # Startprofil neu aufzeichnen (Emulator)
 scripts/tempo.sh <Gerät> <APK> <Name>                        # Start und Scrollen messen (echtes Handy)
 adb -s emulator-5554 emu kill                                # Emulator beenden
 ```
 
+Bilder der Seiten (hell, dunkel, große Schrift) liegen nach den Tests in `feature/tasks/build/bilder`.
 Immer `emulator-5554` angeben, damit nie das echte Handy getroffen wird.
 Der Emulator steht auf Deutsch, die Maestro-Abläufe erwarten deutsche Texte.
