@@ -17,9 +17,9 @@ env:
     file: teile/neu.yaml
     env:
       NAME: "Fenster putzen"
-- assertVisible: "Jeden ${output.morgen}"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- assertVisible: "Ab morgen, immer am .*"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 - assertVisible: "Fenster putzen"
 - assertNotVisible: ".*verpasst"
 - tapOn: ${output.heute}
@@ -31,14 +31,14 @@ env:
     env:
       NAME: "Bad putzen"
 - tapOn: "Tag"
-- tapOn: "alle 2"
-- tapOn: "Ab Datum …"
+- tapOn: "Längerer Abstand"
+- assertVisible: "Alle 2 Tage"
 - runFlow:
-    file: teile/tag-waehlen.yaml
+    file: teile/start-waehlen.yaml
     env:
       TAGE: "5"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 - assertVisible: "Bad putzen"
 - assertVisible: ${ZAEHLER}
 - takeScreenshot: 1-heute

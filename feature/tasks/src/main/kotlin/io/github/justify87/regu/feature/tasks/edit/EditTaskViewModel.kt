@@ -29,12 +29,11 @@ import kotlinx.coroutines.launch
 sealed interface EditTaskUiState {
     data object Loading : EditTaskUiState
 
-    /** [task] ist `null` beim Anlegen. [titles] sind alle vergebenen Namen. Bei [finished] schließt sich die Seite. */
+    /** [task] ist `null` beim Anlegen. Bei [finished] schließt sich die Seite. */
     data class Ready(
         val today: LocalDate,
         val task: Task?,
         val categories: List<String>,
-        val titles: Set<String>,
         val finished: Boolean = false,
     ) : EditTaskUiState
 }
@@ -59,7 +58,7 @@ class EditTaskViewModel(
         combine(today.observe(), repository.tasks, saved) { day, tasks, saved ->
             val task = tasks.find { it.id == taskId }
             val missing = taskId != null && task == null
-            EditTaskUiState.Ready(day, task, tasks.categories(), tasks.map { it.title }.toSet(), finished = saved || missing)
+            EditTaskUiState.Ready(day, task, tasks.categories(), finished = saved || missing)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EditTaskUiState.Loading)
 
     fun onAction(action: EditTaskAction) {

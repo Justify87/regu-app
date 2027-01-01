@@ -11,8 +11,8 @@ env:
     file: teile/neu.yaml
     env:
       NAME: "Bad putzen"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"
@@ -41,7 +41,7 @@ env:
 - tapOn: "Übernehmen"
 - assertVisible: ${ABSTAND}
 - tapOn: "Zurück"
-- assertVisible: "Jeden .*"
+- tapOn: "Jeden .*"
 - tapOn: "Monat"
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"

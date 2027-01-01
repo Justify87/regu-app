@@ -8,12 +8,14 @@ name: Teil Sichern
     file: neu.yaml
     env:
       NAME: "Bad putzen"
-- tapOn: "\\+ Neu"
-- inputText: "Putzen"
+- runFlow:
+    file: neue-kategorie.yaml
+    env:
+      KATEGORIE: "Putzen"
 - tapOn: "Notiz"
 - inputText: "Mit Essig"
-- tapOn: "Aufgabe hinzufügen"
-- assertNotVisible: "Aufgabe hinzufügen"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"
 - tapOn: "Tag nachtragen"
@@ -34,10 +36,12 @@ name: Teil Sichern
     file: neu.yaml
     env:
       NAME: "Reifen wechseln"
-- tapOn: "Monat"
-- tapOn: "andere"
-- inputText: "7"
-- tapOn: "Aufgabe hinzufügen"
+- runFlow:
+    file: abstand-tippen.yaml
+    env:
+      JETZT: "Alle 6 Monate" # aus dem Namen vorgeschlagen
+      ZAHL: "7"
+- tapOn: "Hinzufügen"
 - assertVisible: "Reifen wechseln"
 
 - tapOn: "Mehr"

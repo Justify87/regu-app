@@ -27,26 +27,36 @@
 
     <string name="tasks_note_label">Note</string>
     <string name="tasks_name_missing">Please enter a name</string>
-    <string name="tasks_next">Next</string>
-    <string name="tasks_add">Add task</string>
-    <string name="tasks_suggestion">Suggestion</string>
+    <string name="tasks_add">Add</string>
 
-    <string name="tasks_idea_bathroom">Clean the bathroom</string>
-    <string name="tasks_idea_rubbish">Take out the rubbish</string>
-    <string name="tasks_idea_flowers">Water the plants</string>
-    <string name="tasks_idea_bedding">Change the bedding</string>
-    <string name="tasks_idea_lawn">Mow the lawn</string>
-    <string name="tasks_idea_tyres">Check tyre pressure</string>
-    <string name="tasks_idea_dentist">Dentist</string>
-    <string name="tasks_idea_taxes">Tax return</string>
-
+    <string name="tasks_category">Category</string>
+    <string name="tasks_category_none">None</string>
+    <string name="tasks_category_hint">Name</string>
     <string name="tasks_category_home">Home</string>
     <string name="tasks_category_car">Car</string>
     <string name="tasks_category_garden">Garden</string>
     <string name="tasks_category_health">Health</string>
 
     <string name="tasks_from">From %s</string>
-    <string name="tasks_from_date">From date …</string>
+    <string name="tasks_from_always">%1$s, %2$s</string>
+    <string name="tasks_always_on">always on %s</string>
+    <string-array name="tasks_always_weekday">
+        <item>always on Mondays</item>
+        <item>always on Tuesdays</item>
+        <item>always on Wednesdays</item>
+        <item>always on Thursdays</item>
+        <item>always on Fridays</item>
+        <item>always on Saturdays</item>
+        <item>always on Sundays</item>
+    </string-array>
+    <string name="tasks_afterwards">then %s</string>
+    <string name="tasks_next_time">Next time %s</string>
+    <string name="tasks_next_time_on">Next time on %s</string>
+    <string name="tasks_due_since">Due since %s</string>
+    <string name="tasks_start_title">Starting when?</string>
+    <string name="tasks_next_title">Next time</string>
+    <string name="tasks_start_other">Another day</string>
+    <string name="tasks_extras">More options</string>
     <string name="tasks_unit_day">Day</string>
     <string name="tasks_unit_week">Week</string>
     <string name="tasks_unit_month">Month</string>
@@ -55,25 +65,26 @@
     <string name="tasks_unit_weeks">weeks</string>
     <string name="tasks_unit_months">months</string>
     <string name="tasks_unit_years">years</string>
-    <string name="tasks_each_day">every day</string>
-    <string name="tasks_each_week">every week</string>
-    <string name="tasks_each_month">every month</string>
-    <string name="tasks_each_year">every year</string>
-    <string name="tasks_every_short">every %d</string>
     <string name="tasks_every_prefix">every</string>
-    <string name="tasks_every_other">other</string>
-    <string name="tasks_workdays">Mon to Fri</string>
+    <string name="tasks_every_title">How often?</string>
+    <string name="tasks_every_type">Type a number</string>
+    <string name="tasks_every_less">Shorter interval</string>
+    <string name="tasks_every_more">Longer interval</string>
+    <string name="tasks_month_start">Start</string>
+    <string name="tasks_month_middle">Middle</string>
+    <string name="tasks_month_end">End</string>
+    <string name="tasks_month_other">Day …</string>
+    <string name="tasks_all_months">In all months</string>
     <string name="tasks_on">On %s</string>
     <string name="tasks_last_short">last</string>
-    <string name="tasks_only_months">+ Only in certain months</string>
     <string name="tasks_only">Only %s</string>
-    <string name="tasks_end">+ End</string>
+    <string name="tasks_no_end">No end</string>
     <string name="tasks_ends_on">Ends on %s</string>
     <plurals name="tasks_ends_after">
         <item quantity="one">Ends after %d time</item>
         <item quantity="other">Ends after %d times</item>
     </plurals>
-    <string name="tasks_end_never">Never ends</string>
+    <string name="tasks_end_never">Never</string>
     <string name="tasks_end_date">On a date</string>
     <string name="tasks_end_count">After a number</string>
     <string name="tasks_end_count_before">after</string>
@@ -146,7 +157,7 @@
 
     <string name="tasks_close">Close</string>
     <string name="tasks_day_today">today</string>
-    <string name="tasks_category_new">+ New</string>
+    <string name="tasks_day_tomorrow">tomorrow</string>
     <string name="tasks_category_name">New category</string>
     <string name="tasks_discard_title">Discard changes?</string>
     <string name="tasks_discard">Discard</string>

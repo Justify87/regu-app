@@ -7,9 +7,9 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
-import java.time.DayOfWeek.FRIDAY
+import java.time.DayOfWeek
 import java.time.DayOfWeek.MONDAY
-import java.time.DayOfWeek.SATURDAY
+import java.time.DayOfWeek.SUNDAY
 import java.time.DayOfWeek.THURSDAY
 import java.time.DayOfWeek.TUESDAY
 import java.time.LocalDate
@@ -23,37 +23,72 @@ import org.junit.Test
 class TaskFormTest {
     private val friday = LocalDate.of(2027, 1, 1)
     private val saturday = friday.plusDays(1)
-    private val week = ScheduleForm(friday).withUnit(RepeatUnit.WEEK)
+    private val tuesday = friday.plusDays(4)
+    private val week = ScheduleForm(friday)
     private val month = ScheduleForm(friday).withUnit(RepeatUnit.MONTH)
     private val year = ScheduleForm(friday).withUnit(RepeatUnit.YEAR)
 
     @Test
-    fun `nur Weiter ergibt jede Woche ab dem vorgeschlagenen Tag`() {
-        val form = generateSequence(TaskForm(ScheduleForm(friday), title = "Bad")) { it.advance() }.elementAt(4)
-
-        assertEquals(Step.DETAILS, form.step)
-        assertEquals(Recurrence.ofDays(7, friday), form.schedule.rule())
-        assertEquals(form, form.advance())
+    fun `ohne Auswahl gilt jede Woche ab dem vorgeschlagenen Tag`() {
+        assertEquals(Recurrence.ofDays(7, friday), week.rule())
+        assertEquals(Recurrence.ofDays(7, tuesday), ScheduleForm(friday, first = tuesday).rule())
     }
 
     @Test
-    fun `der erste Tipp ersetzt den Vorschlag, weitere kommen dazu, einer bleibt immer`() {
-        assertEquals(setOf(MONDAY), week.toggle(MONDAY).weekdays)
-        assertEquals(setOf(MONDAY, THURSDAY), week.toggle(MONDAY).toggle(THURSDAY).weekdays)
-        assertEquals(setOf(MONDAY), week.toggle(MONDAY).toggle(MONDAY).weekdays)
-        assertEquals(setOf(15), month.toggleMonthDay(15).monthDays)
-        assertEquals("auch nach einem Tipp bei der Woche", setOf(15), week.toggle(MONDAY).withUnit(RepeatUnit.MONTH).toggleMonthDay(15).monthDays)
+    fun `ein gewaehlter Tag beginnt beim naechsten ab heute, auch wenn eine andere Karte offen ist`() {
+        val form = ScheduleForm(friday, first = tuesday).toggle(MONDAY)
+
+        assertEquals(friday.plusDays(3), form.rule()!!.start)
+        assertEquals("abgewaehlt gilt wieder der Vorschlag", tuesday, form.toggle(MONDAY).rule()!!.start)
     }
 
     @Test
-    fun `der Vorschlag folgt dem Datum, selbst Gewaehltes bleibt`() {
-        assertEquals(setOf(SATURDAY), week.withStart(saturday).weekdays)
-        assertEquals(setOf(MONDAY, THURSDAY), week.toggle(MONDAY).toggle(THURSDAY).withStart(saturday).weekdays)
-        assertEquals(setOf(2), month.withStart(saturday).monthDays)
+    fun `selbst Gewaehltes bleibt beim Umentscheiden, auch kurz auf einer anderen Einheit`() {
         val third = NthWeekday(3, TUESDAY)
-        val chosen = month.copy(byWeekday = true, monthWeekday = third)
-        assertEquals(third, chosen.withStart(saturday).monthWeekday)
-        assertEquals("kurz auf Jahr und zurueck", third, chosen.withUnit(RepeatUnit.YEAR).withUnit(RepeatUnit.MONTH).monthWeekday)
+        val chosen = week.toggle(MONDAY).toggle(THURSDAY).withUnit(RepeatUnit.MONTH).withMonthWeekday(third)
+        val back = chosen.withUnit(RepeatUnit.YEAR).withUnit(RepeatUnit.MONTH)
+
+        assertEquals(third.ordinal, back.rule()!!.ordinal)
+        assertEquals(setOf(MONDAY, THURSDAY), back.withUnit(RepeatUnit.WEEK).rule()!!.weekdays)
+    }
+
+    @Test
+    fun `Monat kennt Anfang, Mitte und Ende, Jahr den Monat`() {
+        assertEquals(LocalDate.of(2027, 1, 15), month.withMonthDay(15).rule()!!.start)
+        assertEquals(LocalDate.of(2027, 1, 31), month.withMonthDay(31).rule()!!.start)
+        assertEquals(emptySet<Int>(), month.withMonthDay(15).withMonthDay(15).monthDays)
+        assertEquals(LocalDate.of(2027, 3, 1), year.withYearMonth(Month.MARCH).rule()!!.start)
+        assertEquals("im laufenden Monat ab heute", friday, year.withYearMonth(Month.JANUARY).rule()!!.start)
+        val first = year.withYearMonth(Month.MARCH).withYearByWeekday(true).rule()!!
+        assertEquals("am 1. Montag im Maerz", listOf(1, setOf(MONDAY)), listOf(first.ordinal, first.weekdays))
+    }
+
+    @Test
+    fun `zur Wahl stehen nur Tage, die passen, jede Woche einzeln auch bei groesserem Abstand`() {
+        val sundays = week.toggle(SUNDAY).withEvery(2)
+        val third = LocalDate.of(2027, 1, 3)
+
+        assertEquals(listOf(third, third.plusDays(7), third.plusDays(14)), sundays.offeredStarts())
+        assertEquals(third.plusDays(7), sundays.withStart(third.plusDays(7)).rule()!!.start)
+        assertTrue(sundays.fits(third))
+        assertFalse(sundays.fits(friday))
+        assertEquals(listOf(friday, saturday, tuesday), ScheduleForm(friday, first = tuesday).offeredStarts())
+        assertTrue("ohne Auswahl passt jeder Tag", week.fits(tuesday))
+    }
+
+    @Test
+    fun `der Name bestimmt den Vorschlag, bis selbst etwas gewaehlt ist`() {
+        val typed = TaskForm(week).named("Pflanzen gießen sonntags")
+        assertEquals(setOf(SUNDAY), typed.schedule.weekdays)
+        assertEquals("beim Tippen bleibt der Name", "Pflanzen gießen sonntags", typed.title)
+        assertEquals("Pflanzen gießen", typed.settled().title)
+        assertEquals("danach gilt es weiter", setOf(SUNDAY), typed.settled().named("Blumen").schedule.weekdays)
+        assertEquals("wieder geloescht", week, typed.named("").schedule)
+        assertEquals("sonntags", TaskForm(week).named("sonntags").settled().title)
+
+        val own = TaskForm(week.toggle(MONDAY)).named("Bad sonntags").settled()
+        assertEquals("Bad sonntags", own.title)
+        assertEquals(setOf(MONDAY), own.schedule.weekdays)
     }
 
     @Test
@@ -74,11 +109,11 @@ class TaskFormTest {
     }
 
     private val forms = listOf(
-        ScheduleForm(friday).withUnit(RepeatUnit.DAY).withEvery(10), ScheduleForm(friday).withUnit(RepeatUnit.DAY).copy(workdays = true),
+        ScheduleForm(friday).withUnit(RepeatUnit.DAY).withEvery(10),
         week, week.toggle(MONDAY).toggle(THURSDAY).withEvery(2).toggle(Month.MARCH),
-        month, month.toggleMonthDay(31), month.copy(byWeekday = true), year, year.copy(byWeekday = true),
+        month, month.toggleMonthDay(31), month.copy(byWeekday = true), year, year.withYearByWeekday(true),
         ScheduleForm(LocalDate.of(2028, 2, 29)).withUnit(RepeatUnit.YEAR),
-        ScheduleForm(LocalDate.of(2027, 1, 29)).withUnit(RepeatUnit.YEAR).copy(byWeekday = true),
+        ScheduleForm(LocalDate.of(2027, 1, 29)).withUnit(RepeatUnit.YEAR).withYearByWeekday(true),
         week.copy(end = End.COUNT, count = 5), week.copy(end = End.DATE),
     )
 
@@ -94,6 +129,16 @@ class TaskFormTest {
             val edited = ScheduleForm.of(task.copy(dueOn = later), friday).rule()!!
             assertEquals(rule.from(later).take(10).toList(), edited.from(later).take(10).toList())
         }
+    }
+
+    @Test
+    fun `Montag bis Freitag aus der alten Seite wird zu fuenf Wochentagen mit denselben Terminen`() {
+        val rule = Recurrence(friday, RepeatUnit.DAY, weekdays = DayOfWeek.entries.take(5).toSet())
+        val edited = ScheduleForm.of(Task(1, "a", rule, lastDone = null, dueOn = friday), friday).rule()!!
+
+        assertEquals(RepeatUnit.WEEK, edited.unit)
+        assertEquals(rule.from(friday).take(10).toList(), edited.from(friday).take(10).toList())
+        assertEquals(rule.averageDays, edited.averageDays)
     }
 
     @Test
@@ -116,15 +161,10 @@ class TaskFormTest {
     }
 
     @Test
-    fun `Weitergehen allein ist keine Aenderung, und alles laesst sich zwischenspeichern`() {
-        val form = TaskForm(ScheduleForm(friday))
-        assertFalse(form.advance().differsFrom(form))
-        assertTrue(form.copy(note = "x").differsFrom(form))
-
+    fun `alles laesst sich zwischenspeichern`() {
         for (schedule in forms) {
             val bytes = ByteArrayOutputStream().also { ObjectOutputStream(it).writeObject(TaskForm(schedule)) }
             assertEquals(TaskForm(schedule), ObjectInputStream(ByteArrayInputStream(bytes.toByteArray())).readObject())
         }
-        assertEquals(setOf(FRIDAY), week.weekdays)
     }
 }

@@ -2,7 +2,8 @@
 
 Wie sich Regu bedient und warum: `docs/DESIGN-WISSEN.md`.
 
-Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eigene Linie: **Karteikasten**.
+Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Übernommen sind daraus (angesehen am 01.01.2027): große Überschrift
+ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger auffälliger Knopf. Seit M08 eigene Linie: **Karteikasten**.
 
 ## Aussehen
 
@@ -15,8 +16,10 @@ Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eige
 - Heute Erledigtes steht unten, mit Haken und blasserem Namen.
 - Blasser Ring: nur Ausblick, hier lässt sich noch nichts abhaken.
 
-- **Auswahl:** gestrichelt ist ein Vorschlag, getönt mit Rand gewählt (`OptionChip`). Voll gefüllt ist je Seite nur
-  der Hauptknopf. Was zusammengehört, liegt in einem Kasten.
+- **Jede Seite:** blauer Kopf mit Überschrift, darunter Papier mit runden oberen Ecken. **Registerkarten nur, wo man
+  zwischen mehreren wechselt** (Nutzer, 01.01.2027). Blätter von unten sind Papier ohne blauen Kopf.
+- **Angaben** sind Zeilen mit Symbol im runden Farbfeld, ohne Kasten und Trennlinie. Grau heißt: noch leer.
+- **Gewählt:** Knöpfe wie "Alle" im Filter, Listenzeilen in der Farbe des Kopfes mit Haken.
 
 ## Farbe
 
@@ -29,11 +32,11 @@ Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eige
 
 - `MaterialExpressiveTheme` mit `MotionScheme.expressive()`, Federn statt fester Zeiten.
 - Abhaken: Symbol verformt sich, kurzes haptisches Feedback, Karte wird neutral und gleitet nach unten.
-- Plus: Die Seite wächst aus dem Knopf heraus. Neue Schritte gleiten von unten ins Bild (D034).
+- Plus: Die Seite wächst aus dem Knopf heraus. Auswahlblätter gleiten von unten ins Bild (D037).
 - Tage wechseln per Tipp oder Wischen.
 - Systemeinstellung "Animationen reduzieren" beachten.
 
 ## Schrift
 
 Google Sans Flex, überall dieselbe Breite, nur zwei Stärken: normal zum Lesen, mittel für Titel und Knöpfe
-(D019, D031). Keine breiten oder fetten Sonderschnitte.
+(D019, D031). Auf einer Seite höchstens zwei Größen: 22 sp für die Überschrift, 16 sp für alles andere. Keine breiten oder fetten Sonderschnitte.

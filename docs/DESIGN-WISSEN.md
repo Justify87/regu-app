@@ -4,7 +4,7 @@ zweck: Belegte Regeln zur Bedienung, dazu was der Nutzer daraus entschieden hat
 stand: 2027-01-01
 gilt_fuer: Oberfläche in :feature:tasks und :core:designsystem
 aussehen: docs/DESIGN.md
-umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md, docs/milestones/M09.md]
+umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md, docs/milestones/M09.md, docs/milestones/M10.md]
 ---
 
 # Design-Wissen
@@ -18,32 +18,51 @@ umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.
 | `[Q1]` | Beleg, siehe [Quellen](#quellen) |
 | `[Regu]` | Eigene Ableitung oder Entscheidung, keine fremde Quelle |
 
-**Leitsatz:** Häufiges mit einem Tipp, Seltenes höchstens eine Ebene tiefer, nichts geht verloren.
+**Leitsatz:** Erst fragen, was man im Kopf hat ("sonntags"), dann rechnen. Immer nur die eine Auswahl, die gerade passt.
 
 | Aufgabe | Handgriffe vorher | Ziel |
 |---|---|---|
-| Wochenaufgabe anlegen, ohne Tippen gezählt | 4 | 6, mit einer Idee 3 (D034) |
-| Aufgabe ändern | 4 | 3 |
+| "Pflanzen gießen, sonntags" anlegen, ohne Tippen gezählt | 6 | 3: Plus, So, Hinzufügen (D038) |
+| Rhythmus einer Aufgabe ändern | 3 | 4, dafür ruhige Seite (D037) |
 | Abhaken | 1 | 1 |
 | Abhaken zurücknehmen, nach dem Hinweis | nur über das Datum | 1 |
 | Nach Kategorie filtern | 1 | 1 |
 
-## F1 Anlegen: eine Seite, Schritt für Schritt
+## F1 Anlegen: eine ruhige Seite
 
-**Befund des Nutzers (01.01.2027):** Das kleine Blatt reicht nicht. Es fehlen Notiz und echte Regeln, und alles
-auf einmal überflutet.
+**Befund des Nutzers (01.01.2027):** Zu viele Knöpfe auf einmal, man wird erschlagen. Die Seite muss trotzdem
+aussehen wie der Rest der App. Ein Reiter ohne weitere Reiter ist sinnlos, kleine Beschriftung über jedem Wert wirkt
+wie eine Excel-Tabelle. Eine Liste fertiger Rhythmen verwirrt: "Alle 2 Wochen, ab wann denn?" Gedacht wird in Tagen: "immer sonntags".
 
 - Plus MUSS eine ganze Seite öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
-- Schritte MÜSSEN nacheinander erscheinen und danach stehen bleiben. Das Neue scrollt von selbst ins Bild. `[Regu]`
-- Der Hauptknopf MUSS immer unten sichtbar sein, auch über der Tastatur. Nur er ist voll gefüllt. `[Q1]`
-- Gestrichelt heißt Vorschlag, den "Weiter" übernimmt. Getönt mit Rand heißt gewählt. `[Regu]`
-- Es DARF NUR zu sehen sein, was zur gewählten Einheit passt. Seltenes ist eingeklappt. `[Q2]`
-- Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. Vorschläge folgen dem Datum. `[Regu]`
-- Unten steht die Regel als Satz mit den nächsten drei Terminen. `[Regu]`
+- Der Name steht groß im blauen Kopf, dort wo in der Liste "Aufgaben" steht. Er ist selbst das Eingabefeld. `[Regu]`
+- Jede Angabe MUSS für sich verständlich sein: Symbol und Klartext ("Nächstes Mal am Montag"), ohne Kasten und ohne
+  Beschriftung darüber. Sinnvoll vorbelegt. Abweichung von `[Q9]`, das Bezeichnung und Wert untereinander stellt. `[Regu]`
+- Angaben stehen untereinander, NICHT als Lückentext in einem Satz. `[Q14]`
+- Der Rhythmus wird beim Anlegen direkt auf der Seite gefragt, in dieser Reihenfolge: Tag, Woche, Monat oder Jahr,
+  dann welcher Tag, dann ab wann. Zu sehen ist nur die Auswahl zur gewählten Einheit. `[Q2]` `[Q10]` `[Q15]`
+- "Ab wann" MUSS immer als Datum dastehen. Bei größerem Abstand stehen die beiden Termine danach dabei. `[Regu]`
+- Ein Tag ist NICHT Pflicht. Ohne Wahl steht ausgeschrieben da, was gilt ("Ab heute, immer freitags"). `[Regu]`
+- Ein Rhythmus im Namen ("dienstags und donnerstags") wird erkannt und sichtbar übernommen. Uhrzeiten bleiben im
+  Namen stehen, weil die App keine kennt. `[Q16]`
+- Beim Bearbeiten steht die Regel zuerst nur als Satz da und öffnet sich beim Antippen. `[Regu]`
+- Alle anderen Auswahlen erscheinen erst beim Antippen, immer nur eine zugleich, als Blatt von unten. `[Q3]`
+- Blätter DARF man NICHT stapeln. "Mehr Möglichkeiten" ist darum eine eigene Seite: genauer Monatstag, nur bestimmte
+  Monate, Ende. `[Q3]`
+- Der Name DARF den Vorschlag bestimmen, solange nichts selbst gewählt ist. Die Reihenfolge bleibt gleich. `[Regu]`
+- Freiwilliges (Kategorie, Notiz) ist sichtbar, aber grau, bis es ausgefüllt ist. `[Regu]`
+- "Nächstes Mal" bietet nur Tage an, die zur Regel passen. `[Regu]`
+- Bei "Mehr Möglichkeiten" ist die Überschrift die Regel als Satz und ändert sich beim Einstellen mit. `[Regu]`
+- Der Hauptknopf MUSS immer unten rechts sichtbar sein, am Platz des Plus, auch über der Tastatur. `[Q1]` `[Q13]`
+- Höchstens ein Hauptknopf, zwei Schriftgrößen (22 und 16 sp) und eine offene Auswahl zugleich. `[Q11]`
+- Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. `[Regu]`
 - Schließen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`
 - Nach dem Speichern springt die Liste zu dem Tag, an dem die Aufgabe steht. `[Regu]`
 
-**Verworfen:** Blatt über der Liste (bis M08, D027). Plus und Minus für den Abstand, zu viele Tipps.
+**Verworfen:** Blatt für die ganze Aufgabe (D027). Schritte mit "Weiter" (D034), bei häufiger Nutzung lästig `[Q12]`.
+Knopfreihen zum Wischen und Ideen als Knöpfe. Gestrichelte Vorschläge. Schlichte Seite ohne blauen Kopf, sie wirkte
+wie eine fremde App. Registerkarte als Titel, Angaben in Kästen mit Beschriftung, Kacheln im Raster, Satz mit Lücken. Liste fertiger
+Rhythmen samt "zuletzt benutzt", sie verdrängte die Wochentage und ließ den Start offen.
 
 ## F2 Liste: mehr Aufgaben auf einen Blick
 
@@ -63,8 +82,8 @@ auf einmal überflutet.
 
 **Befund:** Die Detailseite ist ein Umweg. Stift und Papierkorb sind gleich auffällig und unbeschriftet.
 
-- Antippen einer Karte MUSS die ausgefüllte Seite öffnen, alle Schritte offen, die Tastatur bleibt zu. `[Regu]`
-- "Verlauf" und "Löschen" stehen beschriftet unter den Angaben, Löschen abgesetzt. `[Q1]`
+- Antippen einer Karte MUSS die ausgefüllte Seite öffnen, die Tastatur bleibt zu. `[Regu]`
+- "Verlauf" steht als letzte Zeile unter den Angaben, "Löschen" im Menü mit den drei Punkten. `[Regu]`
 - Verlauf MUSS eine eigene Seite sein, weil er lang wird. `[Q3]`
 - Löschen ohne Sicherheitsfrage, dafür mit gut sichtbarem Rückgängig. `[Q7]`
 - Wischen oder langes Drücken DARF NICHT der einzige Weg zu einer Aktion sein. `[Q7]`
@@ -91,7 +110,7 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 
 **Befund:** Fürs Wählen einer vorhandenen Kategorie steht ein großes Textfeld im Weg.
 
-- Vorhandene Kategorien als Knöpfe, dahinter "Neu". Erst dann erscheint ein Textfeld. `[Q2]`
+- Beim Bearbeiten: vorhandene Kategorien als Liste im Blatt, zuletzt "Neue Kategorie". Erst dann erscheint ein Textfeld. `[Q2]`
 - Die Filterleiste bleibt sichtbar, der aktive Filter ist immer erkennbar. `[Q2]`
 
 **Abweichung:** Das Drei-Punkte-Menü bleibt, obwohl Google es in der Kopfzeile möglichst vermeidet
@@ -122,7 +141,7 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 
 ## Quellen
 
-Gelesen am 31.12.2026. Bei Q1 bis Q3, Q6 und Q7 liegt eine Zusammenfassung zugrunde.
+Gelesen am 31.12.2026, ab Q9 am 01.01.2027. Bei Q1 bis Q3, Q6, Q7 und ab Q9 liegt eine Zusammenfassung zugrunde.
 
 | Nr. | Quelle | Aussage | Einordnung |
 |---|---|---|---|
@@ -134,3 +153,11 @@ Gelesen am 31.12.2026. Bei Q1 bis Q3, Q6 und Q7 liegt eine Zusammenfassung zugru
 | Q6 | [Android, Core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | Mindestens 48 dp, Kontrast 4,5 zu 1, kein Datenverlust bei Zurück | Offizielle Richtlinie |
 | Q7 | [NN/g, Contextual Swipe](https://www.nngroup.com/articles/contextual-swipe/) | Wischgesten werden übersehen und lösen versehentlich aus | Unabhängig, von 2017 |
 | Q8 | [Material 3, Snackbar](https://m3.material.io/components/snackbar/guidelines) | Hinweis mit Knopf soll stehen bleiben und nie der einzige Weg sein | Offizielle Richtlinie |
+| Q9 | [Android, Settings](https://developer.android.com/design/ui/mobile/guides/patterns/settings) | Name als Haupttext, aktueller Wert darunter, Auswahl im Fenster oder auf einer Unterseite | Offizielle Richtlinie |
+| Q10 | [NN/g, Simplicity vs. Choice](https://www.nngroup.com/articles/simplicity-vs-choice/) | Jede zusätzliche Option kostet Zeit und verdeckt die gesuchte | Unabhängig |
+| Q11 | [NN/g, Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | Höchstens drei Schriftgrößen und drei Kontraststufen | Unabhängig |
+| Q12 | [NN/g, Wizards](https://www.nngroup.com/articles/wizards/) | Schritt für Schritt passt zu Seltenem, bei häufiger Nutzung stört es | Unabhängig, von 2017 |
+| Q13 | [Google Design, Expressive](https://design.google/library/expressive-material-design-google-research) | Ein größerer Hauptknopf wird schneller gefunden, Vertrautes muss dabei erhalten bleiben | Eigene Studie von Google |
+| Q14 | [Adam Silver](https://www.adamsilver.io/blog/why-anthony-hobdays-sentence-style-form-is-bad-ux-and-what-to-do-instead/), [Adrian Roselli](https://adrianroselli.com/2021/08/sentence-forms-not-mad-libs.html) | Eingabe als Satz ist schwer bedienbar und vorzulesen | Fachautoren, Webseiten statt Apps |
+| Q15 | [NCI zu Wenn-dann-Plänen](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions) | Ein konkreter Zeitpunkt hilft beim Umsetzen (94 Studien, mittlerer bis großer Effekt) | Forschung, nicht speziell Haushalt, Seite nicht mehr gepflegt |
+| Q16 | [Todoist](https://www.todoist.com/help/articles/introduction-to-recurring-dates) | Erkennt "every Monday" beim Tippen, Start ist ohne Angabe heute | Hersteller |

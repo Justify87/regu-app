@@ -29,6 +29,14 @@ internal fun startText(day: LocalDate, today: LocalDate): String = when {
     else -> "${day.dayOfWeek.label(TextStyle.SHORT)}, ${day.label("dMMMM", today)}"
 }
 
+/** Ausführlich: "heute", "morgen", "Sonntag, 3. Januar". */
+@Composable
+internal fun dayText(day: LocalDate, today: LocalDate): String = when (day) {
+    today -> stringResource(R.string.tasks_day_today)
+    today.plusDays(1) -> stringResource(R.string.tasks_day_tomorrow)
+    else -> day.label("EEEEdMMMM", today)
+}
+
 /** Kurz für die nächsten Termine: "heute", "Mo 1. Feb". */
 @Composable
 internal fun nextDateText(day: LocalDate, today: LocalDate): String =
@@ -37,7 +45,7 @@ internal fun nextDateText(day: LocalDate, today: LocalDate): String =
 
 /** Das Jahr steht nur dabei, wenn es ein anderes ist. */
 @Composable
-private fun LocalDate.label(pattern: String, today: LocalDate) = label(if (year == today.year) pattern else pattern + "yyyy")
+internal fun LocalDate.label(pattern: String, today: LocalDate) = label(if (year == today.year) pattern else pattern + "yyyy")
 
 /** [pattern] nennt nur die Bestandteile. Reihenfolge und Punkte bestimmt die Sprache. */
 @Composable

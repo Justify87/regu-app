@@ -41,6 +41,8 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D034 | Ganze Seite zum Anlegen und Bearbeiten, Schritt für Schritt (Nutzer, 01.01.2027) | Ersetzt D027. Mit Notiz, Kategorie, Beginn und Regeln wird ein Blatt zu eng. Mehr Handgriffe, dafür ist immer nur der nächste Schritt zu überlegen |
 | D035 | Echte Wiederholungsregeln (`Recurrence`) statt einer Zahl von Tagen (Nutzer, 01.01.2027) | Ersetzt D017. "Jeden Monat am 15." und "3. Dienstag" lassen sich in Tagen nicht ausdrücken. Die Dringlichkeit misst sich am üblichen Abstand, damit die Farben wie gewohnt wandern |
 | D036 | Beendete Aufgaben stehen blass am Ende von "Später" | Sonst wären sie unauffindbar und ließen sich weder löschen noch neu starten |
+| D037 | Ruhige Seite: Name im blauen Kopf, Angaben als Zeilen mit Symbol, Auswahl erst beim Antippen (Nutzer, 01.01.2027) | Ersetzt die Schritte aus D034, die ganze Seite bleibt. Alle Knöpfe auf einmal haben erschlagen, Reiter und Kästen wirkten wie eine Tabelle. Rhythmus ändern kostet einen Tipp mehr |
+| D038 | Rhythmus in drei kleinen Fragen auf der Seite: Einheit, Tag, ab wann (Nutzer, 01.01.2027) | Ersetzt die Liste fertiger Rhythmen aus D037. Menschen denken "sonntags", nicht "alle 7 Tage ab heute". "Zuletzt benutzt" entfällt, weil die direkte Wahl kürzer ist |
 
 ## D009: Temporärer Dev-Schlüssel
 
