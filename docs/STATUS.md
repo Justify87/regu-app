@@ -1,5 +1,5 @@
-**Meilenstein:** M09 (ganze Seite "Neue Aufgabe", echte Wiederholungsregeln, Notiz) auf Zweig `m09-neue-aufgabe`,
-aufgebaut auf `m08-tage`. Umgesetzt, Abnahme durch den Nutzer offen. M08 ist ebenfalls noch nicht in `main`.
+**Meilenstein:** M08 und M09 sind abgenommen und zum Zusammenführen freigegeben (Zweig `m09-neue-aufgabe`).
+Darin steckt auch der bisherige Stand von M05.
 
 **M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
 `scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
@@ -12,4 +12,4 @@ es stammt aus der Zeit vor M08.
 
 **Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
 
-**Nächster Schritt:** Rückmeldung zu M09 einarbeiten.
+**Nächster Schritt:** Der Nutzer entscheidet, was als Nächstes kommt.

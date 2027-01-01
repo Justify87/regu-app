@@ -61,8 +61,8 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M05](docs/milestones/M05.md) | Tempo | Messwerte vorher und nachher liegen vor, kein sichtbares Ruckeln auf dem OnePlus 12 | DOING (aufgeschoben durch den Nutzer, 01.01.2027) |
 | [M06](docs/milestones/M06.md) | Liste aufräumen | Mindestens 11 Karten sichtbar, Haken durch erneutes Antippen zurücknehmbar | VERIFIED (31.12.2026: 11 Karten im Emulator gezählt, Tests und Maestro-Abläufe mit Gegenprobe, vom Nutzer abgenommen) |
 | [M07](docs/milestones/M07.md) | Blatt statt Formular und Detailseite, Tag nachtragen | Anlegen mit 2, Ändern mit 3 Handgriffen, nichts Getipptes geht verloren | VERIFIED (31.12.2026: Tests und fünf Maestro-Abläufe mit Gegenproben, vom Nutzer abgenommen. Rhythmus ändern braucht 4 Handgriffe) |
-| [M08](docs/milestones/M08.md) | Tage als Registerkarten, schlanke Karten, Einstellungsseite | Tage, Nachrücken, Zähler, Einstellung und Sicherung belegt, vom Nutzer abgenommen | IMPLEMENTED (Abnahme offen) |
-| [M09](docs/milestones/M09.md) | Ganze Seite "Neue Aufgabe" mit echten Wiederholungsregeln und Notiz | Terminregeln, Umstellung alter Daten, Umentscheiden und Bearbeiten belegt, vom Nutzer abgenommen | IMPLEMENTED (Abnahme offen) |
+| [M08](docs/milestones/M08.md) | Tage als Registerkarten, schlanke Karten, Einstellungsseite | Tage, Nachrücken, Zähler, Einstellung und Sicherung belegt, vom Nutzer abgenommen | VERIFIED (01.01.2027: Tests und Maestro-Abläufe, vom Nutzer abgenommen) |
+| [M09](docs/milestones/M09.md) | Ganze Seite "Neue Aufgabe" mit echten Wiederholungsregeln und Notiz | Terminregeln, Umstellung alter Daten, Umentscheiden und Bearbeiten belegt, vom Nutzer abgenommen | VERIFIED (01.01.2027: Tests, sieben Maestro-Abläufe, zwei Gegenproben, Update von Build 29 auf 30, vom Nutzer abgenommen) |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).
