@@ -18,11 +18,11 @@ umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.
 | `[Q1]` | Beleg, siehe [Quellen](#quellen) |
 | `[Regu]` | Eigene Ableitung oder Entscheidung, keine fremde Quelle |
 
-**Leitsatz:** Die Seite zeigt Antworten, keine Möglichkeiten. Auswahl kommt beim Antippen, nichts geht verloren.
+**Leitsatz:** Erst fragen, was man im Kopf hat ("sonntags"), dann rechnen. Immer nur die eine Auswahl, die gerade passt.
 
 | Aufgabe | Handgriffe vorher | Ziel |
 |---|---|---|
-| Wochenaufgabe anlegen, ohne Tippen gezählt | 6 | 2 (D037) |
+| "Pflanzen gießen, sonntags" anlegen, ohne Tippen gezählt | 6 | 3: Plus, So, Hinzufügen (D038) |
 | Rhythmus einer Aufgabe ändern | 3 | 4, dafür ruhige Seite (D037) |
 | Abhaken | 1 | 1 |
 | Abhaken zurücknehmen, nach dem Hinweis | nur über das Datum | 1 |
@@ -32,20 +32,27 @@ umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.
 
 **Befund des Nutzers (01.01.2027):** Zu viele Knöpfe auf einmal, man wird erschlagen. Die Seite muss trotzdem
 aussehen wie der Rest der App. Ein Reiter ohne weitere Reiter ist sinnlos, kleine Beschriftung über jedem Wert wirkt
-wie eine Excel-Tabelle.
+wie eine Excel-Tabelle. Eine Liste fertiger Rhythmen verwirrt: "Alle 2 Wochen, ab wann denn?" Gedacht wird in Tagen: "immer sonntags".
 
 - Plus MUSS eine ganze Seite öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
 - Der Name steht groß im blauen Kopf, dort wo in der Liste "Aufgaben" steht. Er ist selbst das Eingabefeld. `[Regu]`
 - Jede Angabe MUSS für sich verständlich sein: Symbol und Klartext ("Nächstes Mal am Montag"), ohne Kasten und ohne
   Beschriftung darüber. Sinnvoll vorbelegt. Abweichung von `[Q9]`, das Bezeichnung und Wert untereinander stellt. `[Regu]`
 - Angaben stehen untereinander, NICHT als Lückentext in einem Satz. `[Q14]`
-- Auswahl DARF erst beim Antippen erscheinen, immer nur eine zugleich, als Blatt von unten. `[Q3]` `[Q10]`
-- Blätter DARF man NICHT stapeln. "Eigener Rhythmus" ist darum eine eigene Seite. `[Q3]`
-- Die Rhythmusliste zeigt acht übliche Werte von oft nach selten, dann höchstens zwei zuletzt benutzte eigene. `[Regu]`
+- Der Rhythmus wird beim Anlegen direkt auf der Seite gefragt, in dieser Reihenfolge: Tag, Woche, Monat oder Jahr,
+  dann welcher Tag, dann ab wann. Zu sehen ist nur die Auswahl zur gewählten Einheit. `[Q2]` `[Q10]` `[Q15]`
+- "Ab wann" MUSS immer als Datum dastehen. Bei größerem Abstand stehen die beiden Termine danach dabei. `[Regu]`
+- Ein Tag ist NICHT Pflicht. Ohne Wahl steht ausgeschrieben da, was gilt ("Ab heute, immer freitags"). `[Regu]`
+- Ein Rhythmus im Namen ("dienstags und donnerstags") wird erkannt und sichtbar übernommen. Uhrzeiten bleiben im
+  Namen stehen, weil die App keine kennt. `[Q16]`
+- Beim Bearbeiten steht die Regel zuerst nur als Satz da und öffnet sich beim Antippen. `[Regu]`
+- Alle anderen Auswahlen erscheinen erst beim Antippen, immer nur eine zugleich, als Blatt von unten. `[Q3]`
+- Blätter DARF man NICHT stapeln. "Mehr Möglichkeiten" ist darum eine eigene Seite: genauer Monatstag, nur bestimmte
+  Monate, Ende. `[Q3]`
 - Der Name DARF den Vorschlag bestimmen, solange nichts selbst gewählt ist. Die Reihenfolge bleibt gleich. `[Regu]`
 - Freiwilliges (Kategorie, Notiz) ist sichtbar, aber grau, bis es ausgefüllt ist. `[Regu]`
 - "Nächstes Mal" bietet nur Tage an, die zur Regel passen. `[Regu]`
-- Bei "Eigener Rhythmus" ist die Überschrift die Regel als Satz und ändert sich beim Einstellen mit. `[Regu]`
+- Bei "Mehr Möglichkeiten" ist die Überschrift die Regel als Satz und ändert sich beim Einstellen mit. `[Regu]`
 - Der Hauptknopf MUSS immer unten rechts sichtbar sein, am Platz des Plus, auch über der Tastatur. `[Q1]` `[Q13]`
 - Höchstens ein Hauptknopf, zwei Schriftgrößen (22 und 16 sp) und eine offene Auswahl zugleich. `[Q11]`
 - Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. `[Regu]`
@@ -54,7 +61,8 @@ wie eine Excel-Tabelle.
 
 **Verworfen:** Blatt für die ganze Aufgabe (D027). Schritte mit "Weiter" (D034), bei häufiger Nutzung lästig `[Q12]`.
 Knopfreihen zum Wischen und Ideen als Knöpfe. Gestrichelte Vorschläge. Schlichte Seite ohne blauen Kopf, sie wirkte
-wie eine fremde App. Registerkarte als Titel, Angaben in Kästen mit Beschriftung, Kacheln im Raster, Satz mit Lücken.
+wie eine fremde App. Registerkarte als Titel, Angaben in Kästen mit Beschriftung, Kacheln im Raster, Satz mit Lücken. Liste fertiger
+Rhythmen samt "zuletzt benutzt", sie verdrängte die Wochentage und ließ den Start offen.
 
 ## F2 Liste: mehr Aufgaben auf einen Blick
 
@@ -151,3 +159,5 @@ Gelesen am 31.12.2026, ab Q9 am 01.01.2027. Bei Q1 bis Q3, Q6, Q7 und ab Q9 lieg
 | Q12 | [NN/g, Wizards](https://www.nngroup.com/articles/wizards/) | Schritt für Schritt passt zu Seltenem, bei häufiger Nutzung stört es | Unabhängig, von 2017 |
 | Q13 | [Google Design, Expressive](https://design.google/library/expressive-material-design-google-research) | Ein größerer Hauptknopf wird schneller gefunden, Vertrautes muss dabei erhalten bleiben | Eigene Studie von Google |
 | Q14 | [Adam Silver](https://www.adamsilver.io/blog/why-anthony-hobdays-sentence-style-form-is-bad-ux-and-what-to-do-instead/), [Adrian Roselli](https://adrianroselli.com/2021/08/sentence-forms-not-mad-libs.html) | Eingabe als Satz ist schwer bedienbar und vorzulesen | Fachautoren, Webseiten statt Apps |
+| Q15 | [NCI zu Wenn-dann-Plänen](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions) | Ein konkreter Zeitpunkt hilft beim Umsetzen (94 Studien, mittlerer bis großer Effekt) | Forschung, nicht speziell Haushalt, Seite nicht mehr gepflegt |
+| Q16 | [Todoist](https://www.todoist.com/help/articles/introduction-to-recurring-dates) | Erkennt "every Monday" beim Tippen, Start ist ohne Angabe heute | Hersteller |
