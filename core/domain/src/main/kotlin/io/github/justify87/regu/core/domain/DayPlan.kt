@@ -1,7 +1,6 @@
 package io.github.justify87.regu.core.domain
 
 import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 
 /** Eine Registerkarte. Ohne [day] ist es "Später": alles, was erst nach den gezeigten Tagen fällig ist. */
 data class PlannedDay(val day: LocalDate?, val tasks: List<PlannedTask>)
@@ -12,37 +11,40 @@ enum class Mark {
 
     /** Nur ein Ausblick auf einen späteren Termin: Vorher ist noch ein anderer dran. */
     PREVIEW,
+
+    /** Die Wiederholung ist zu Ende und alles erledigt. */
+    ENDED,
 }
 
-/** [urgency] gibt es nur für heute Offenes. An anderen Tagen ist noch nichts dringend. */
-data class PlannedTask(val task: Task, val mark: Mark, val urgency: Urgency? = null)
+/** [urgency] und [missed] gibt es nur für heute Offenes. An anderen Tagen ist noch nichts dringend. */
+data class PlannedTask(val task: Task, val mark: Mark, val urgency: Urgency? = null, val missed: Int = 0)
 
 /**
  * Verteilt die Aufgaben auf heute, die nächsten [daysAhead] Tage und "Später".
  * Überfälliges steht bei heute, heute Erledigtes dort am Ende. Kommt eine Aufgabe in den nächsten Tagen
- * mehrmals dran, steht sie an jedem dieser Tage.
+ * mehrmals dran, steht sie an jedem dieser Tage. Beendetes steht ganz am Ende von "Später", damit es auffindbar bleibt.
  */
 fun List<Task>.planFrom(today: LocalDate, daysAhead: Int): List<PlannedDay> {
     val ranked = rankedOn(today)
     val (done, open) = ranked.partition { it.task.isDoneOn(today) }
-    val now = open.filter { it.task.dueOn <= today }.map { PlannedTask(it.task, Mark.OPEN, it.urgency) } +
+    val now = open.filter { it.task.dueOn != null && it.task.dueOn <= today }
+        .map { PlannedTask(it.task, Mark.OPEN, it.urgency, it.task.missedOn(today)) } +
         done.map { PlannedTask(it.task, Mark.DONE) }
     val next = (1L..daysAhead).map { offset ->
         val day = today.plusDays(offset)
         PlannedDay(day, ranked.filter { it.task.comesUpOn(day) }.map { it.task.plannedOn(day, today) })
     }
-    val later = ranked.map { it.task }
-        .filter { it.dueOn > today.plusDays(daysAhead.toLong()) }
-        .sortedBy { it.dueOn }
-        .map { it.plannedOn(it.dueOn, today) }
-    return listOf(PlannedDay(today, now)) + next + PlannedDay(null, later)
+    val last = today.plusDays(daysAhead.toLong())
+    val later = ranked.map { it.task }.tasksAfter(last).map { (day, task) -> task.plannedOn(day, today) }
+    val ended = open.filter { it.task.dueOn == null }.map { PlannedTask(it.task, Mark.ENDED) }
+    return listOf(PlannedDay(today, now)) + next + PlannedDay(null, later + ended)
 }
 
+private fun List<Task>.tasksAfter(day: LocalDate): List<Pair<LocalDate, Task>> =
+    mapNotNull { task -> task.dueOn?.takeIf { it > day }?.let { it to task } }.sortedBy { it.first }
+
 /** Überfälliges steht schon bei heute, seine nächsten Termine folgen dem festen Takt. */
-private fun Task.comesUpOn(day: LocalDate): Boolean {
-    val distance = ChronoUnit.DAYS.between(dueOn, day)
-    return distance >= 0 && distance % intervalDays == 0L
-}
+private fun Task.comesUpOn(day: LocalDate): Boolean = dueOn != null && (day == dueOn || day > dueOn && rule.isOn(day))
 
 /** Vorziehen geht nur beim nächsten Termin, und nur einmal am Tag. */
 private fun Task.plannedOn(day: LocalDate, today: LocalDate) =

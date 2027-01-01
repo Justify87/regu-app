@@ -1,13 +1,15 @@
-**Meilenstein:** M08 (Tage als Registerkarten) auf Zweig `m08-tage`, aufgebaut auf `m05-tempo`.
-Umgesetzt, Abnahme durch den Nutzer offen. Weitere Überarbeitung der Oberfläche ist angekündigt.
+**Meilenstein:** M09 (ganze Seite "Neue Aufgabe", echte Wiederholungsregeln, Notiz) auf Zweig `m09-neue-aufgabe`,
+aufgebaut auf `m08-tage`. Umgesetzt, Abnahme durch den Nutzer offen. M08 ist ebenfalls noch nicht in `main`.
 
 **M05 (Tempo):** aufgeschoben, bis der Nutzer selbst damit anfängt. **Nicht danach fragen.** Dann:
 `scripts/tempo.sh <Gerät> build/m05/vorher/app.apk vorher`, ebenso `nachher` (neu bauen), abwechselnd (L027),
 danach beide Mess-Apps vom Handy entfernen. Das Startprofil vorher neu aufzeichnen (`scripts/startprofil.sh`),
 es stammt aus der Zeit vor M08.
 
-**Wichtig:** Robolectric-Tests liefen bis M07 nie (L028). Seit M08 laufen sie wirklich.
+**Termine:** Die Regel einer Aufgabe ist `Recurrence` (D035), Termine sind fest (D033).
 
-**Takt:** Termine sind fest (D033). Monate zählen weiter als 30 Tage (D017), sie wandern also im Kalender.
+**Erinnerungen:** noch nicht gebaut. Der Nutzer entscheidet später, getrennt von der Aufgabe.
 
-**Nächster Schritt:** Rückmeldung zu M08 einarbeiten.
+**Ungeprüft:** echtes Handy, Vorlesehilfe (TalkBack).
+
+**Nächster Schritt:** Rückmeldung zu M09 einarbeiten.

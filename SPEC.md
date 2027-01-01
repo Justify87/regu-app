@@ -17,7 +17,10 @@ Zielgerät: OnePlus 12. `minSdk 33`, `targetSdk 37`, `compileSdk 37.1`.
 
 ## Dringlichkeit
 
-`Dringlichkeit = Tage seit dem vorigen Termin / Rhythmus in Tagen`
+`Dringlichkeit = Tage seit dem vorigen Termin / üblicher Abstand in Tagen`
+
+Der übliche Abstand zählt einen Monat als 30 und ein Jahr als 365 Tage. Bei mehreren Tagen je Woche oder Monat wird
+entsprechend geteilt. Der Termin selbst folgt immer der genauen Regel (`Recurrence`, D035).
 
 | Dringlichkeit | Farbe | Beispiel: alle 10 Tage |
 |---|---|---|
@@ -31,9 +34,10 @@ Zielgerät: OnePlus 12. `minSdk 33`, `targetSdk 37`, `compileSdk 37.1`.
   Dringlichkeit oben. Farbe gibt es nur dort.
 - Zähler: wie oft die Aufgabe seit der letzten Erledigung fällig war, sichtbar sobald sie überfällig ist.
 - Der Takt ist fest (D033): Freitags fällig und erst am Sonntag erledigt heißt wieder Freitag. Vorziehen erledigt den
-  nächsten Termin. Verschieben lässt er sich im Blatt über "Fällig".
+  nächsten Termin. Verschieben lässt er sich beim Bearbeiten über "Ab".
 - Gerechnet wird in Kalendertagen der Zeitzone des Handys. Um Mitternacht aktualisiert sich die Anzeige.
-- Neue Aufgabe: Der erste Termin ist wählbar, Standard ist der Tag der offenen Registerkarte.
+- Neue Aufgabe: Der Beginn ist wählbar, Vorschlag ist der Tag der offenen Registerkarte. Der erste Termin ist der
+  erste Tag ab dem Beginn, der zur Regel passt.
 - Farbe ist nie das einzige Signal. Überfälliges trägt den Zähler.
 
 Pflicht-Testfälle:
@@ -58,6 +62,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M06](docs/milestones/M06.md) | Liste aufräumen | Mindestens 11 Karten sichtbar, Haken durch erneutes Antippen zurücknehmbar | VERIFIED (31.12.2026: 11 Karten im Emulator gezählt, Tests und Maestro-Abläufe mit Gegenprobe, vom Nutzer abgenommen) |
 | [M07](docs/milestones/M07.md) | Blatt statt Formular und Detailseite, Tag nachtragen | Anlegen mit 2, Ändern mit 3 Handgriffen, nichts Getipptes geht verloren | VERIFIED (31.12.2026: Tests und fünf Maestro-Abläufe mit Gegenproben, vom Nutzer abgenommen. Rhythmus ändern braucht 4 Handgriffe) |
 | [M08](docs/milestones/M08.md) | Tage als Registerkarten, schlanke Karten, Einstellungsseite | Tage, Nachrücken, Zähler, Einstellung und Sicherung belegt, vom Nutzer abgenommen | IMPLEMENTED (Abnahme offen) |
+| [M09](docs/milestones/M09.md) | Ganze Seite "Neue Aufgabe" mit echten Wiederholungsregeln und Notiz | Terminregeln, Umstellung alter Daten, Umentscheiden und Bearbeiten belegt, vom Nutzer abgenommen | IMPLEMENTED (Abnahme offen) |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

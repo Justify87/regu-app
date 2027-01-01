@@ -12,7 +12,7 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.feature.tasks.TaskUndo
-import io.github.justify87.regu.feature.tasks.Undoable
+import io.github.justify87.regu.feature.tasks.LastStep
 import java.time.LocalDate
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,7 +30,7 @@ sealed interface TaskHistoryUiState {
         val today: LocalDate,
         val title: String,
         val history: List<LocalDate>,
-        val undoable: Undoable? = null,
+        val lastStep: LastStep? = null,
     ) : TaskHistoryUiState
 }
 
@@ -38,9 +38,9 @@ sealed interface TaskHistoryAction {
     /** Ergänzt einen vergessenen Tag. */
     data class Backfill(val day: LocalDate) : TaskHistoryAction
 
-    data class Undo(val step: Undoable) : TaskHistoryAction
+    data class Undo(val step: LastStep) : TaskHistoryAction
 
-    data class UndoExpired(val step: Undoable) : TaskHistoryAction
+    data class UndoExpired(val step: LastStep) : TaskHistoryAction
 }
 
 @AssistedInject
@@ -55,10 +55,10 @@ class TaskHistoryViewModel(
             repository.tasks,
             today.observe(),
             repository.history(taskId),
-            undo.undoable,
-        ) { tasks, day, history, undoable ->
+            undo.lastStep,
+        ) { tasks, day, history, lastStep ->
             val task = tasks.find { it.id == taskId } ?: return@combine TaskHistoryUiState.Gone
-            TaskHistoryUiState.Ready(day, task.title, history, undoable)
+            TaskHistoryUiState.Ready(day, task.title, history, lastStep)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskHistoryUiState.Loading)
 
     fun onAction(action: TaskHistoryAction) {

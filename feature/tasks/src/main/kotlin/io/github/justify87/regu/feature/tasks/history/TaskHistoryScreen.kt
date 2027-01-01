@@ -80,10 +80,12 @@ internal fun TaskHistoryScreen(
             )
         },
         snackbarHost = {
+            if (ready == null) return@Scaffold
             UndoSnackbarHost(
-                undoable = ready?.undoable,
+                lastStep = ready.lastStep,
                 onUndo = { onAction(TaskHistoryAction.Undo(it)) },
                 onExpired = { onAction(TaskHistoryAction.UndoExpired(it)) },
+                today = ready.today,
             )
         },
     ) { insets ->

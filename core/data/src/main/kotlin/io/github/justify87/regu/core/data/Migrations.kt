@@ -55,3 +55,33 @@ internal val MIGRATION_4_5 = object : Migration(4, 5) {
         )
     }
 }
+
+/**
+ * Wiederholungsregeln (M09) statt einer Zahl von Tagen, wie `Recurrence.ofDays`: 30 Tage werden ein Monat, 7 eine
+ * Woche. Der nächste Termin bleibt. Weil er nun fehlen darf, braucht es eine neue Tabelle. Room schaltet die
+ * Fremdschlüssel erst nach dem Umbau ein, das Löschen der alten nimmt den Verlauf also nicht mit.
+ */
+internal val MIGRATION_5_6 = object : Migration(5, 6) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE `tasks_new` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, " +
+                "`category` TEXT, `note` TEXT, `dueOn` INTEGER, `start` INTEGER NOT NULL, `unit` TEXT NOT NULL, " +
+                "`every` INTEGER NOT NULL, `weekdays` INTEGER NOT NULL, `monthDays` INTEGER NOT NULL, " +
+                "`ordinal` INTEGER, `months` INTEGER NOT NULL, `until` INTEGER, `counted` INTEGER NOT NULL)",
+        )
+        // Tag 0 war ein Donnerstag, darum + 3.
+        val weekday = "1 << ((`firstDue` + 3) % 7)"
+        val monthDay = "1 << (CAST(strftime('%d', `firstDue` * 86400, 'unixepoch') AS INTEGER) - 1)"
+        fun byUnit(month: String, week: String, day: String) =
+            "CASE WHEN `intervalDays` % 30 = 0 THEN $month WHEN `intervalDays` % 7 = 0 THEN $week ELSE $day END"
+        connection.execSQL(
+            "INSERT INTO `tasks_new` (`id`, `title`, `category`, `dueOn`, `start`, `unit`, `every`, `weekdays`, " +
+                "`monthDays`, `months`, `counted`) SELECT `id`, `title`, `category`, `firstDue`, `firstDue`, " +
+                byUnit("'MONTH'", "'WEEK'", "'DAY'") + ", " +
+                byUnit("`intervalDays` / 30", "`intervalDays` / 7", "`intervalDays`") + ", " +
+                byUnit("0", weekday, "0") + ", " + byUnit(monthDay, "0", "0") + ", 0, 0 FROM `tasks`",
+        )
+        connection.execSQL("DROP TABLE `tasks`")
+        connection.execSQL("ALTER TABLE `tasks_new` RENAME TO `tasks`")
+    }
+}

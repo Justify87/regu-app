@@ -20,12 +20,6 @@ data class Urgency(val elapsedDays: Long, val intervalDays: Int) {
     val overdueDays: Long get() = elapsedDays - intervalDays
 
     /**
-     * Wie oft die Aufgabe seit der letzten Erledigung schon fällig war. 0, solange nichts überfällig ist.
-     * Wöchentlich: ab Tag 8 einmal, ab Tag 14 zweimal, ab Tag 21 dreimal.
-     */
-    val missedCount: Int get() = if (overdueDays > 0) (elapsedDays / intervalDays).toInt() else 0
-
-    /**
      * Lage zwischen den Stufen für weiche Farbübergänge: 0 neutral, 1 Gelb, 2 Orange, 3 Rot.
      * Unter 100 % bleibt sie 0, die Farbe beginnt also genau am Fälligkeitstag.
      */
@@ -41,8 +35,20 @@ data class Urgency(val elapsedDays: Long, val intervalDays: Int) {
 data class RankedTask(val task: Task, val urgency: Urgency)
 
 /** Tage seit dem Beginn des laufenden Rhythmus. Fällig ist die Aufgabe, wenn er einmal herum ist. */
-fun Task.urgencyOn(today: LocalDate) =
-    Urgency((ChronoUnit.DAYS.between(dueOn, today) + intervalDays).coerceAtLeast(0), intervalDays)
+fun Task.urgencyOn(today: LocalDate): Urgency {
+    val interval = rule.averageDays
+    val late = dueOn?.let { ChronoUnit.DAYS.between(it, today) } ?: return Urgency(0, interval)
+    return Urgency((late + interval).coerceAtLeast(0), interval)
+}
+
+/**
+ * Wie oft die Aufgabe seit der letzten Erledigung schon fällig war. 0, solange nichts überfällig ist.
+ * Wöchentlich: ab dem Tag nach dem Termin einmal, am nächsten Termin zweimal.
+ */
+fun Task.missedOn(today: LocalDate): Int {
+    val due = dueOn?.takeIf { it < today } ?: return 0
+    return 1 + rule.from(due.plusDays(1)).takeWhile { it <= today }.count()
+}
 
 /** Höchste Dringlichkeit zuerst, bei Gleichstand die ältere Aufgabe. */
 fun List<Task>.rankedOn(today: LocalDate): List<RankedTask> =

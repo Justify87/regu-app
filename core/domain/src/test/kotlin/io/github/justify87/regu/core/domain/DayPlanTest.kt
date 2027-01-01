@@ -1,5 +1,6 @@
 package io.github.justify87.regu.core.domain
 
+import java.time.DayOfWeek
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -9,14 +10,18 @@ class DayPlanTest {
     private val friday = LocalDate.of(2027, 1, 1)
 
     private fun new(title: String, every: Int, dueIn: Long) =
-        Task(title.hashCode().toLong(), title, every, lastDone = null, dueOn = friday.plusDays(dueIn))
+        friday.plusDays(dueIn).let { due ->
+            Task(title.hashCode().toLong(), title, Recurrence.ofDays(every, due), lastDone = null, dueOn = due)
+        }
 
     private fun done(title: String, every: Int, daysAgo: Long) =
-        Task(title.hashCode().toLong(), title, every, friday.minusDays(daysAgo), dueOn = friday.plusDays(every - daysAgo))
+        friday.plusDays(every - daysAgo).let { due ->
+            Task(title.hashCode().toLong(), title, Recurrence.ofDays(every, due), friday.minusDays(daysAgo), due)
+        }
 
     private fun List<PlannedDay>.titles() = map { day -> day.tasks.map { it.task.title } }
 
-    private fun Task.missedOn(daysLater: Long) = urgencyOn(friday.plusDays(daysLater)).missedCount
+    private fun Task.missedAfter(days: Long) = missedOn(friday.plusDays(days))
 
     @Test
     fun `es gibt heute, die naechsten Tage und spaeter`() {
@@ -77,9 +82,9 @@ class DayPlanTest {
     fun `der Zaehler steigt mit jedem weiteren Termin`() {
         val weekly = new("wöchentlich", 7, dueIn = 0)
 
-        assertEquals(listOf(0, 1, 1, 2, 2, 3), listOf(0L, 1, 6, 7, 13, 14).map { weekly.missedOn(it) })
-        assertEquals(0, done("erledigt", 7, daysAgo = 0).missedOn(7))
-        assertEquals(2, done("erledigt", 7, daysAgo = 0).missedOn(14))
+        assertEquals(listOf(0, 1, 1, 2, 2, 3), listOf(0L, 1, 6, 7, 13, 14).map { weekly.missedAfter(it) })
+        assertEquals(0, done("erledigt", 7, daysAgo = 0).missedAfter(7))
+        assertEquals(2, done("erledigt", 7, daysAgo = 0).missedAfter(14))
     }
 
     @Test
@@ -103,5 +108,26 @@ class DayPlanTest {
     @Test
     fun `nach der Datumsgrenze zaehlt morgen erledigt als heute`() {
         assertTrue(done("Datumsgrenze", 7, daysAgo = -1).isDoneOn(friday))
+    }
+
+    @Test
+    fun `zwei Wochentage stehen an beiden Tagen und zaehlen einzeln`() {
+        val monday = friday.plusDays(3)
+        val rule = Recurrence(monday, RepeatUnit.WEEK, weekdays = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY))
+        val task = Task(1, "Muell", rule, lastDone = null, dueOn = monday)
+
+        assertEquals(listOf(3, 6), listOf(task).planFrom(friday, 6).indices.filter { listOf(task).planFrom(friday, 6)[it].tasks.isNotEmpty() })
+        assertEquals(listOf(0, 1, 2, 3), listOf(3L, 5, 6, 10).map { task.missedAfter(it) })
+    }
+
+    @Test
+    fun `Beendetes steht ganz hinten und heute Erledigtes zuerst noch heute`() {
+        val ended = done("zu Ende", 7, daysAgo = 3).copy(dueOn = null)
+        val today = done("gerade fertig", 7, daysAgo = 0).copy(dueOn = null)
+        val plan = listOf(ended, today, new("fern", 30, dueIn = 20)).planFrom(friday, 5)
+
+        assertEquals(listOf("gerade fertig"), plan.first().tasks.map { it.task.title })
+        assertEquals(listOf("fern", "zu Ende"), plan.last().tasks.map { it.task.title })
+        assertEquals(Mark.ENDED, plan.last().tasks.last().mark)
     }
 }

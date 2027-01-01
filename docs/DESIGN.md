@@ -15,6 +15,9 @@ Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eige
 - Heute Erledigtes steht unten, mit Haken und blasserem Namen.
 - Blasser Ring: nur Ausblick, hier lässt sich noch nichts abhaken.
 
+- **Auswahl:** gestrichelt ist ein Vorschlag, getönt mit Rand gewählt (`OptionChip`). Voll gefüllt ist je Seite nur
+  der Hauptknopf. Was zusammengehört, liegt in einem Kasten.
+
 ## Farbe
 
 - Grundfarben aus Material You (Farben des Handys).
@@ -26,7 +29,8 @@ Ausgangspunkt war Grit (nur Screenshots ansehen, GPL, siehe D006). Seit M08 eige
 
 - `MaterialExpressiveTheme` mit `MotionScheme.expressive()`, Federn statt fester Zeiten.
 - Abhaken: Symbol verformt sich, kurzes haptisches Feedback, Karte wird neutral und gleitet nach unten.
-- Antippen: Blatt gleitet von unten über die Liste (D027). Tage wechseln per Tipp oder Wischen.
+- Plus: Die Seite wächst aus dem Knopf heraus. Neue Schritte gleiten von unten ins Bild (D034).
+- Tage wechseln per Tipp oder Wischen.
 - Systemeinstellung "Animationen reduzieren" beachten.
 
 ## Schrift

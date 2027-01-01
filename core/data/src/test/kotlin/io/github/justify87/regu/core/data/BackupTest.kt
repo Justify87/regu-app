@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.Recurrence
+import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.TaskInput
 import java.io.File
 import java.time.LocalDate
@@ -34,7 +36,7 @@ class BackupTest {
     private suspend fun fill() {
         database.taskDao().insertRecord(record("Bad \"putzen\" 🛁", 10, today.minusDays(15), "Haushalt"))
         database.taskDao().insertRecord(record("Ölstand prüfen", 90, today))
-        repository.add(TaskInput("Noch nie gemacht", 7, dueOn = today.plusDays(3)))
+        repository.add(input("Noch nie gemacht", 7, today.plusDays(3)))
         val id = repository.tasks.first().first().id
         repository.complete(id, today.minusDays(4))
         repository.complete(id, today)
@@ -86,7 +88,7 @@ class BackupTest {
             """{"format":"regu-backup","version":$version,"tasks":[$tasks]}"""
 
         assertEquals(1, (BackupFormat.decode(file(task)) as BackupContent.Tasks).tasks.size)
-        assertEquals(BackupContent.TooNew, BackupFormat.decode(file(task, version = 4)))
+        assertEquals(BackupContent.TooNew, BackupFormat.decode(file(task, version = 5)))
         // Alte Dateien ohne ersten Termin bleiben lesbar, neue dürfen einen leeren Verlauf haben.
         val old = (BackupFormat.decode(file(task)) as BackupContent.Tasks).tasks.single()
         assertEquals(today.plusDays(7), old.dueOn)
@@ -101,6 +103,36 @@ class BackupTest {
             file(task.replace("2026-12-31", "2026-13-45")), file(task.replace("\"2026-12-31\"", "")),
             file("$task,{}"), file(never.replace("2027-01-04", "morgen"), version = 2),
         ).forEach { assertEquals(it, BackupContent.Unreadable, BackupFormat.decode(it)) }
+    }
+
+    @Test
+    fun `Notiz, Ende und jede Art von Regel stehen in der Sicherung`() = runTest {
+        allKindsOfRules(today).forEach { repository.add(TaskInput("a", it, note = "Zeile 1\nZeile 2")) }
+        val once = Recurrence(today, RepeatUnit.DAY, until = today, counted = true)
+        repository.add(TaskInput("beendet", once))
+        repository.complete(repository.tasks.first().last().id, today)
+        val before = everything()
+        assertNull(before.last().dueOn)
+
+        backup.export(uri)
+
+        assertEquals(before, readTasks())
+    }
+
+    @Test
+    fun `Dateien bis Version 3 werden zu Wochen und Monaten, unsinnige Regeln abgelehnt`() {
+        fun decode(task: String, version: Int) =
+            BackupFormat.decode("""{"format":"regu-backup","version":$version,"tasks":[$task]}""")
+        val old = """{"title":"a","intervalDays":30,"dueOn":"2027-01-12","completedOn":[]}"""
+        val task = (decode(old, 3) as BackupContent.Tasks).tasks.single()
+        assertEquals(Recurrence.ofDays(30, LocalDate.of(2027, 1, 12)), task.rule)
+        assertEquals(LocalDate.of(2027, 1, 12), task.dueOn)
+
+        val new = """{"title":"a","completedOn":[],"dueOn":"2027-01-12","repeat":{"start":"2027-01-12","unit":"WEEK",""" +
+            """"every":1,"weekdays":[2],"monthDays":[],"months":[],"counted":false}}"""
+        assertEquals(1, (decode(new, 4) as BackupContent.Tasks).tasks.size)
+        listOf("WEEK" to "HOUR", "[2]" to "[8]", "[2]" to "[]", "\"every\":1" to "\"every\":0", "\"months\":[]" to "\"months\":[13]")
+            .forEach { (from, to) -> assertEquals(to, BackupContent.Unreadable, decode(new.replace(from, to), 4)) }
     }
 
     @Test

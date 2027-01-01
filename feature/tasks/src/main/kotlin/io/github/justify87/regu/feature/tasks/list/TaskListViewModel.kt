@@ -14,7 +14,7 @@ import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.planFrom
 import io.github.justify87.regu.feature.tasks.TaskUndo
-import io.github.justify87.regu.feature.tasks.Undoable
+import io.github.justify87.regu.feature.tasks.LastStep
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,7 +33,7 @@ sealed interface TaskListUiState {
         val hasTasks: Boolean,
         val categories: List<String> = emptyList(),
         val category: String? = null,
-        val undoable: Undoable? = null,
+        val lastStep: LastStep? = null,
     ) : TaskListUiState
 }
 
@@ -43,9 +43,9 @@ sealed interface TaskListAction {
     /** Den heutigen Haken zurücknehmen. */
     data class Uncomplete(val task: Task) : TaskListAction
 
-    data class Undo(val step: Undoable) : TaskListAction
+    data class Undo(val step: LastStep) : TaskListAction
 
-    data class UndoExpired(val step: Undoable) : TaskListAction
+    data class UndoExpired(val step: LastStep) : TaskListAction
 
     /** `null` zeigt alle. */
     data class Filter(val category: String?) : TaskListAction
@@ -67,19 +67,21 @@ class TaskListViewModel(
             repository.tasks,
             today.observe(),
             settings.daysAhead,
-            undo.undoable,
+            undo.lastStep,
             chosenCategory,
-        ) { tasks, day, daysAhead, undoable, chosen ->
+        ) { tasks, day, daysAhead, lastStep, chosen ->
             val categories = tasks.categories()
             // Verschwindet die gewählte Kategorie, sind wieder alle Aufgaben zu sehen.
-            val category = chosen?.takeIf { it in categories }
+            // Was gerade gespeichert wurde, darf der Filter nicht verstecken.
+            val hidden = lastStep is LastStep.Saved && lastStep.category != chosen
+            val category = chosen?.takeIf { it in categories && !hidden }
             TaskListUiState.Ready(
                 today = day,
                 days = tasks.filter { category == null || it.category == category }.planFrom(day, daysAhead),
                 hasTasks = tasks.isNotEmpty(),
                 categories = categories,
                 category = category,
-                undoable = undoable,
+                lastStep = lastStep,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskListUiState.Loading)
 

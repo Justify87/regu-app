@@ -1,59 +1,63 @@
 # Bearbeiten ändert die Aufgabe, nichts Getipptes geht verloren, Löschen lässt sich zurücknehmen,
 # Kategorien filtern die Liste.
-# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS="alle 9 Tage" <diese Datei>
+# Gegenprobe (muss scheitern): maestro test -e RHYTHMUS="Alle 9 Tage" <diese Datei>
 appId: io.github.justify87.regu.dev
 name: Bearbeiten, Löschen, Filtern
 env:
-  RHYTHMUS: ${RHYTHMUS || "alle 3 Tage"}
+  RHYTHMUS: ${RHYTHMUS || "Alle 10 Tage"}
 ---
 - launchApp:
     clearState: true
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Fenster putzen"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern" # Blatt ist weg, sonst trifft der nächste Tipp noch dessen Text
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "B"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Fenster putzen"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen" # Seite ist weg, sonst trifft der nächste Tipp noch deren Text
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "B"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 
 - tapOn: "B"
 - assertVisible: "Aufgabe bearbeiten"
-- tapOn: "Was ist zu tun.*"
+- tapOn: "B"
 - inputText: "lumen gießen"
-- tapOn: "jede Woche"
-- tapOn: "Alle"
-- eraseText: 4
-- inputText: "3"
-- tapOn: "Tage"
-- tapOn: "Kategorie"
-- tapOn: "Neu"
-- inputText: "Garten"
+- tapOn: "Tag"
+- tapOn: "andere"
+- inputText: "10" # ersetzt die markierte Zahl
+- assertVisible: ${RHYTHMUS}
+- tapOn: "\\+ Neu"
+- inputText: "Balkon" # ohne Eingabetaste, gilt trotzdem
 - takeScreenshot: 1-bearbeiten
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"
 
-# Wegwischen mit ungespeicherter Änderung fragt nach und behält den Text.
+# Schließen mit ungespeicherter Änderung fragt nach und behält den Text.
 - tapOn: "Blumen gießen"
 - assertVisible: ${RHYTHMUS}
-- tapOn: "Was ist zu tun.*"
-- inputText: "neu" # landet dort, wo der Finger den Cursor hinsetzt, oft mitten im Wort
-- swipe:
-    from: "Aufgabe bearbeiten"
-    direction: DOWN
+- tapOn: "Notiz"
+- inputText: "Nicht zu viel"
+- tapOn: "Schließen"
 - assertVisible: "Änderungen verwerfen\\?"
 - takeScreenshot: 2-nachfrage
 - tapOn: "Weiter bearbeiten"
-- assertVisible: ".*neu.*"
-- tapOn: "Schließen"
+- assertVisible: "Nicht zu viel"
+- hideKeyboard
+- back
 - tapOn: "Verwerfen"
 - assertNotVisible: "Speichern"
-- assertVisible: "Blumen gießen"
+
+# Ohne Änderung schließt es sofort.
+- tapOn: "Blumen gießen"
+- assertVisible: "Notiz"
+- takeScreenshot: 3-seite
+- tapOn: "Schließen"
+- assertNotVisible: "Speichern"
 
 - tapOn: "Blumen gießen"
-- takeScreenshot: 3-blatt
 - tapOn: "Löschen"
 - assertVisible: "Blumen gießen gelöscht"
 - assertNotVisible: "Blumen gießen"
@@ -61,7 +65,7 @@ env:
 - tapOn: "Rückgängig"
 - assertVisible: "Blumen gießen"
 
-- tapOn: "Garten"
+- tapOn: "Balkon"
 - assertNotVisible: "Fenster putzen"
 - assertVisible: "Blumen gießen"
 - takeScreenshot: 5-gefiltert

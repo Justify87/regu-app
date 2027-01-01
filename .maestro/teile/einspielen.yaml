@@ -1,4 +1,4 @@
-# Spielt ${DATEI} in die leere App ein und prüft Aufgaben, Kategorie, Rhythmus und Verlauf.
+# Spielt ${DATEI} in die leere App ein und prüft Aufgaben, Kategorie, Notiz, Rhythmus und Verlauf.
 appId: io.github.justify87.regu.dev
 name: Teil Einspielen
 ---
@@ -13,14 +13,14 @@ name: Teil Einspielen
 - tapOn: "Zurück"
 - assertVisible: "Reifen wechseln"
 - tapOn: "Reifen wechseln"
-- assertVisible: "alle 7 Monate"
-- assertVisible: "Fällig: heute" # noch nie erledigt
+- assertVisible: "Alle 7 Monate am .*"
+- assertVisible: "Nächste: heute.*" # noch nie erledigt
 - tapOn: "Schließen"
 - assertNotVisible: "Speichern"
 - tapOn: "Bad putzen"
-- assertVisible: "jede Woche"
-- assertVisible: "Haushalt"
-- assertVisible: "Fällig: .*"
+- assertVisible: "Jeden .*"
+- assertVisible: "Putzen"
+- assertVisible: "Mit Essig"
 - tapOn: "Verlauf"
 - assertVisible: "nach 1 Tag"
 - tapOn: "Zurück"

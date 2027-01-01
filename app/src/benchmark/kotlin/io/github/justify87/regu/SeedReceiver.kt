@@ -6,6 +6,7 @@ import android.content.Intent
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import io.github.justify87.regu.core.domain.Backup
+import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.TaskRecord
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
@@ -35,7 +36,7 @@ class SeedReceiver : BroadcastReceiver() {
         val last = today.minusDays((interval * (n % 9) / 5).toLong())
         TaskRecord(
             title = "Aufgabe ${n + 1}" + if (n % 4 == 0) " mit einem etwas längeren Namen" else "",
-            intervalDays = interval,
+            rule = Recurrence.ofDays(interval, last.plusDays(interval.toLong())),
             category = listOf(null, "Haushalt", "Garten", "Auto")[n % 4],
             dueOn = last.plusDays(interval.toLong()),
             history = List(10) { last.minusDays((it * interval).toLong()) },

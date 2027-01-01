@@ -4,13 +4,14 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UrgencyTest {
     private val today = LocalDate.of(2026, 12, 31)
 
-    private fun done(id: Long, intervalDays: Int, day: LocalDate) = Task(id, "Aufgabe $id", intervalDays, day, day.plusDays(intervalDays.toLong()))
+    private fun done(id: Long, intervalDays: Int, day: LocalDate) = day.plusDays(intervalDays.toLong()).let { due ->
+        Task(id, "Aufgabe $id", Recurrence.ofDays(intervalDays, due), day, due)
+    }
 
     private fun task(id: Long, intervalDays: Int, daysAgo: Long) =
         done(id, intervalDays, today.minusDays(daysAgo))
@@ -86,10 +87,8 @@ class UrgencyTest {
     }
 
     @Test
-    fun `der Rhythmus wird in der groessten glatten Einheit gezeigt`() {
-        assertEquals(Interval(10, IntervalUnit.DAYS), Interval.ofDays(10))
-        assertEquals(Interval(2, IntervalUnit.WEEKS), Interval.ofDays(14))
-        assertEquals(Interval(3, IntervalUnit.MONTHS), Interval.ofDays(90))
-        assertTrue((1..400).all { Interval.ofDays(it).days == it })
+    fun `eine beendete Aufgabe ist nie dringend`() {
+        assertEquals(UrgencyLevel.NEUTRAL, task(1, 7, 100).copy(dueOn = null).urgencyOn(today).level)
+        assertEquals(0, task(1, 7, 100).copy(dueOn = null).missedOn(today))
     }
 }

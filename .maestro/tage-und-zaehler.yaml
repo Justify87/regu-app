@@ -10,37 +10,35 @@ env:
 - evalScript: ${var n = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"]; var t = new Date().getDay(); output.heute = "Heute \\(" + n[t] + "\\)"; output.morgen = n[(t + 1) % 7]; output.danach = n[(t + 2) % 7]}
 - assertVisible: ${output.heute}
 
-# Auf der Karte von morgen angelegt, also morgen fällig und heute nicht zu sehen.
+# Auf der Karte von morgen ist morgen vorgeschlagen. Danach ist sie heute nicht zu sehen.
 - tapOn: ${output.morgen}
 - assertVisible: "Nichts zu tun|Noch keine Aufgaben.*"
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Fenster putzen"
-- assertVisible: "Fällig: ${output.morgen}"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Fenster putzen"
+- assertVisible: "Jeden ${output.morgen}"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 - assertVisible: "Fenster putzen"
 - assertNotVisible: ".*verpasst"
 - tapOn: ${output.heute}
 - assertVisible: "Nichts zu tun"
 
 # Jeden zweiten Tag, der erste Termin war vor 5 Tagen: Termine vor 5, 3 und 1 Tagen, also dreimal.
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Bad putzen"
-- tapOn: "jede Woche"
-- tapOn: "Alle"
-- eraseText: 4
-- inputText: "2"
-- tapOn: "Tage"
-- tapOn: "Fällig: heute"
-- tapOn: "Anderer Tag"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Tag"
+- tapOn: "alle 2"
+- tapOn: "Ab Datum …"
 - runFlow:
     file: teile/tag-waehlen.yaml
     env:
       TAGE: "5"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 - assertVisible: "Bad putzen"
 - assertVisible: ${ZAEHLER}
 - takeScreenshot: 1-heute

@@ -36,6 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +59,7 @@ import io.github.justify87.regu.core.designsystem.SegmentGap
 import io.github.justify87.regu.core.domain.Mark
 import io.github.justify87.regu.core.domain.PlannedTask
 import io.github.justify87.regu.feature.tasks.Choice
+import io.github.justify87.regu.feature.tasks.LastStep
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
 import io.github.justify87.regu.feature.tasks.tabText
@@ -82,6 +84,12 @@ internal fun TaskListRoute(links: TaskListLinks, viewModel: TaskListViewModel = 
 @Composable
 internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAction) -> Unit, links: TaskListLinks) {
     val pager = rememberPagerState { state.days.size }
+    // Nach dem Speichern steht die Aufgabe vielleicht an einem anderen Tag. Dann geht es dorthin.
+    LaunchedEffect(state.lastStep) {
+        val day = (state.lastStep as? LastStep.Saved)?.day ?: return@LaunchedEffect
+        val page = state.days.indexOfFirst { page -> page.day?.let { it >= day } == true }
+        pager.animateScrollToPage(if (page < 0) state.days.lastIndex else page)
+    }
     Scaffold(
         containerColor = RegisterColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -105,9 +113,10 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
         },
         snackbarHost = {
             UndoSnackbarHost(
-                undoable = state.undoable,
+                lastStep = state.lastStep,
                 onUndo = { onAction(TaskListAction.Undo(it)) },
                 onExpired = { onAction(TaskListAction.UndoExpired(it)) },
+                today = state.today,
             )
         },
     ) { insets ->

@@ -16,12 +16,12 @@ internal class RoomTaskRepository(private val dao: TaskDao) : TaskRepository {
     override fun history(taskId: Long): Flow<List<LocalDate>> =
         dao.observeDays(taskId).map { days -> days.map(LocalDate::ofEpochDay) }
 
-    override suspend fun add(input: TaskInput) = dao.insertRecord(
-        TaskRecord(input.title, input.intervalDays, input.category, input.dueOn, history = emptyList()),
-    )
+    override suspend fun add(input: TaskInput) {
+        val rule = requireNotNull(input.rule) { "Neue Aufgabe ohne Regel" }
+        dao.insertRecord(TaskRecord(input.title, rule, input.category, rule.start, history = emptyList(), input.note))
+    }
 
-    override suspend fun update(taskId: Long, input: TaskInput) =
-        dao.updateTask(taskId, input.title, input.intervalDays, input.category, input.dueOn.toEpochDay())
+    override suspend fun update(taskId: Long, input: TaskInput) = dao.update(taskId, input)
 
     override suspend fun delete(taskId: Long): DeletedTask? = dao.delete(taskId)
 

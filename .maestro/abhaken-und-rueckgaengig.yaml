@@ -10,25 +10,26 @@ env:
     clearState: true
 
 # Zuerst eine heute fällige Aufgabe, damit die Reihenfolge nicht zufällig stimmt.
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Fenster putzen"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Fenster putzen"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 - assertVisible: "Fenster putzen"
 
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Bad putzen"
-- tapOn: "Fällig: heute"
-- tapOn: "Anderer Tag"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Ab Datum …"
 - runFlow:
     file: teile/tag-waehlen.yaml
     env:
       TAGE: "5"
 - takeScreenshot: 0-anlegen
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 
 - assertVisible: ${VERPASST}
 - assertVisible:

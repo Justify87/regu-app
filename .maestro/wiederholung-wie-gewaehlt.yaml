@@ -1,0 +1,62 @@
+# Selbst gewählte Tage überleben jedes Umentscheiden, und Monate, Anzahl und Notiz sind nach einem Neustart noch da.
+# Gegenprobe (muss scheitern): maestro test -e REGEL="Jede Woche am Mo und Fr.*" <diese Datei>
+appId: io.github.justify87.regu.dev
+name: Wiederholung wie gewählt
+env:
+  REGEL: ${REGEL || "Jede Woche am Mo und Do.*"}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Müll"
+- tapOn: "Notiz"
+- inputText: "Gelbe Tonne"
+- tapOn: "Mo"
+- tapOn: "Do"
+- assertVisible: ${REGEL}
+- tapOn: "Monat"
+- tapOn: "15"
+- assertVisible: "Jeden Monat am 15."
+- tapOn: "Am (1|2|3|4|letzten)\\.? [A-Z].*" # am soundsovielten Wochentag
+- tapOn: "3."
+- tapOn: "Di"
+- assertVisible: "Jeden Monat am 3. Dienstag"
+- tapOn: "Jahr"
+- takeScreenshot: 1-jahr
+- tapOn: "Monat"
+- assertVisible: "Jeden Monat am 3. Dienstag"
+- takeScreenshot: 2-monat
+
+- tapOn: "Woche"
+- tapOn: "\\+ Ende"
+- tapOn: "Nach Anzahl"
+- inputText: "4"
+- assertVisible: "Jede Woche am Mo und Do, 4-mal"
+- hideKeyboard
+- takeScreenshot: 3-ende
+- tapOn: "\\+ Nur in bestimmten Monaten"
+- tapOn: "Mai"
+- tapOn: "Jun"
+- tapOn: "Jul"
+- assertVisible: "Jede Woche am Mo und Do, nur Mai bis Jul, 4-mal"
+- takeScreenshot: 4-monate
+- tapOn: "Aufgabe hinzufügen"
+- assertVisible: "Müll" # springt auf die Karte "Später"
+
+- stopApp
+- launchApp:
+    clearState: false
+- repeat: # die letzte Karte liegt außerhalb des Bildes
+    while:
+      notVisible: "Später"
+    times: 6
+    commands:
+      - swipe:
+          direction: LEFT
+- tapOn: "Später"
+- tapOn: "Müll"
+- assertVisible: "Jede Woche am Mo und Do, nur Mai bis Jul, 4-mal"
+- assertVisible: "Gelbe Tonne"
+- takeScreenshot: 5-nach-neustart

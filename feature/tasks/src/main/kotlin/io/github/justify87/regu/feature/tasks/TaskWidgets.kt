@@ -34,12 +34,18 @@ import io.github.justify87.regu.core.designsystem.DoneMark
 import io.github.justify87.regu.core.designsystem.UrgencyColors
 import io.github.justify87.regu.core.domain.Mark
 import io.github.justify87.regu.core.designsystem.R as DesignR
+import java.time.LocalDate
 
-/** Offen: ein Ring. Heute erledigt: gefüllte Form mit Haken, noch einmal antippen nimmt ihn zurück. */
+/** Offen: ein Ring. Blass: gerade nichts zu tun. Heute erledigt: gefüllte Form mit Haken, noch einmal antippen nimmt ihn zurück. */
 @Composable
 internal fun DoneButton(title: String, mark: Mark, colors: UrgencyColors, onToggle: () -> Unit) {
-    if (mark == Mark.PREVIEW) {
-        Box(Modifier.size(48.dp).alpha(0.35f), contentAlignment = Alignment.Center) { DoneMark(done = false, colors) }
+    if (mark == Mark.PREVIEW || mark == Mark.ENDED) {
+        val ended = mark == Mark.ENDED
+        val description = stringResource(R.string.tasks_ended)
+        Box(
+            modifier = Modifier.size(48.dp).alpha(0.35f).semantics { if (ended) contentDescription = description },
+            contentAlignment = Alignment.Center,
+        ) { DoneMark(done = ended, colors) }
         return
     }
     val done = mark == Mark.DONE
@@ -93,22 +99,34 @@ internal fun Choice(text: String, selected: Boolean, onSelect: () -> Unit) {
 
 @Composable
 internal fun UndoSnackbarHost(
-    undoable: Undoable?,
-    onUndo: (Undoable) -> Unit,
-    onExpired: (Undoable) -> Unit,
+    lastStep: LastStep?,
+    onUndo: (LastStep) -> Unit,
+    onExpired: (LastStep) -> Unit,
+    today: LocalDate,
     host: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    if (undoable != null) {
-        val message = when (undoable) {
-            is Undoable.Completion -> stringResource(R.string.tasks_done_message, undoable.title)
-            is Undoable.Backfill -> stringResource(R.string.tasks_backfilled_message, undoable.day.asText())
-            is Undoable.Deletion -> stringResource(R.string.tasks_deleted_message, undoable.title)
+    if (lastStep != null) {
+        val message = when (lastStep) {
+            is LastStep.Completion -> stringResource(R.string.tasks_done_message, lastStep.title)
+            is LastStep.Backfill -> stringResource(R.string.tasks_backfilled_message, lastStep.day.asText())
+            is LastStep.Deletion -> stringResource(R.string.tasks_deleted_message, lastStep.title)
+            is LastStep.Saved -> savedText(lastStep, today)
         }
         val undo = stringResource(R.string.tasks_undo)
-        LaunchedEffect(undoable) {
-            val result = host.showSnackbar(message, undo, duration = SnackbarDuration.Long)
-            if (result == SnackbarResult.ActionPerformed) onUndo(undoable) else onExpired(undoable)
+        LaunchedEffect(lastStep) {
+            val result = if (lastStep is LastStep.Saved) {
+                host.showSnackbar(message, duration = SnackbarDuration.Short)
+            } else {
+                host.showSnackbar(message, undo, duration = SnackbarDuration.Long)
+            }
+            if (result == SnackbarResult.ActionPerformed) onUndo(lastStep) else onExpired(lastStep)
         }
     }
     SnackbarHost(host)
+}
+
+@Composable
+private fun savedText(step: LastStep.Saved, today: LocalDate): String {
+    val day = step.day?.let { startText(it, today) } ?: return stringResource(R.string.tasks_saved)
+    return stringResource(if (step.isNew) R.string.tasks_added_message else R.string.tasks_saved_message, day)
 }

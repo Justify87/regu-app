@@ -4,7 +4,7 @@ zweck: Belegte Regeln zur Bedienung, dazu was der Nutzer daraus entschieden hat
 stand: 2027-01-01
 gilt_fuer: Oberfläche in :feature:tasks und :core:designsystem
 aussehen: docs/DESIGN.md
-umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md]
+umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.md, docs/milestones/M09.md]
 ---
 
 # Design-Wissen
@@ -22,25 +22,28 @@ umsetzung: [docs/milestones/M06.md, docs/milestones/M07.md, docs/milestones/M08.
 
 | Aufgabe | Handgriffe vorher | Ziel |
 |---|---|---|
-| Wochenaufgabe anlegen, ohne Tippen gezählt | 4 | 2 |
+| Wochenaufgabe anlegen, ohne Tippen gezählt | 4 | 6, mit einer Idee 3 (D034) |
 | Aufgabe ändern | 4 | 3 |
 | Abhaken | 1 | 1 |
 | Abhaken zurücknehmen, nach dem Hinweis | nur über das Datum | 1 |
 | Nach Kategorie filtern | 1 | 1 |
 
-## F1 Anlegen: Blatt über der Liste
+## F1 Anlegen: eine Seite, Schritt für Schritt
 
-**Befund:** Tastatur öffnet sich nicht von selbst und verdeckt Speichern. Alle Felder wirken gleich
-wichtig, obwohl nur der Name Pflicht ist.
+**Befund des Nutzers (01.01.2027):** Das kleine Blatt reicht nicht. Es fehlen Notiz und echte Regeln, und alles
+auf einmal überflutet.
 
-- Plus MUSS ein Blatt von unten öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
-- Speichern MUSS direkt über der Tastatur sichtbar bleiben. `[Q1]`
-- Rhythmus, der nächste Termin ("Fällig") und Kategorie sind vorbelegte Knöpfe, die ihren Wert zeigen. `[Q2]`
-- Eine Auswahl klappt **im** Blatt auf, immer nur eine. Blätter DÜRFEN NICHT übereinanderliegen. `[Q3]`
-- Das Blatt MUSS kurz bleiben und einen sichtbaren Schließen-Knopf haben, Zurück schließt es. `[Q3]`
-- Wegwischen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`
+- Plus MUSS eine ganze Seite öffnen, Cursor im Namen, Tastatur offen. `[Regu]`
+- Schritte MÜSSEN nacheinander erscheinen und danach stehen bleiben. Das Neue scrollt von selbst ins Bild. `[Regu]`
+- Der Hauptknopf MUSS immer unten sichtbar sein, auch über der Tastatur. Nur er ist voll gefüllt. `[Q1]`
+- Gestrichelt heißt Vorschlag, den "Weiter" übernimmt. Getönt mit Rand heißt gewählt. `[Regu]`
+- Es DARF NUR zu sehen sein, was zur gewählten Einheit passt. Seltenes ist eingeklappt. `[Q2]`
+- Selbst Gewähltes DARF beim Umentscheiden NICHT verloren gehen. Vorschläge folgen dem Datum. `[Regu]`
+- Unten steht die Regel als Satz mit den nächsten drei Terminen. `[Regu]`
+- Schließen DARF Getipptes NICHT verlieren: Bei Änderungen nachfragen, sonst sofort schließen. `[Regu]`
+- Nach dem Speichern springt die Liste zu dem Tag, an dem die Aufgabe steht. `[Regu]`
 
-**Verworfen:** ganze Formularseite. Sie verlässt die Liste und wirkt wie ein Formular.
+**Verworfen:** Blatt über der Liste (bis M08, D027). Plus und Minus für den Abstand, zu viele Tipps.
 
 ## F2 Liste: mehr Aufgaben auf einen Blick
 
@@ -48,7 +51,7 @@ wichtig, obwohl nur der Name Pflicht ist.
 (OnePlus-12-Größe, normale Schrift).
 
 - Kleine Kopfzeile: nur Titel und Menü. `[Q4]`
-- Karte nur mit dem Namen, rechts der Zähler (M08, D030). Das Übrige steht im Blatt. `[Regu]`
+- Karte nur mit dem Namen, rechts der Zähler (M08, D030). Das Übrige steht auf der Seite der Aufgabe. `[Regu]`
 - Symbole und Texte stehen in jeder Karte an derselben Stelle. `[Q5]`
 - Antippbares MUSS mindestens 48 dp groß sein. `[Q6]`
 - Bei großer Schrift DARF nichts abgeschnitten werden, die Karte wächst mit. `[Regu]`
@@ -56,12 +59,12 @@ wichtig, obwohl nur der Name Pflicht ist.
 
 **Verworfen:** große Überschrift, auch die beim Scrollen schrumpfende.
 
-## F3 Bearbeiten und Löschen: dasselbe Blatt
+## F3 Bearbeiten und Löschen: dieselbe Seite
 
 **Befund:** Die Detailseite ist ein Umweg. Stift und Papierkorb sind gleich auffällig und unbeschriftet.
 
-- Antippen einer Karte MUSS das ausgefüllte Blatt öffnen, die Tastatur bleibt zu. `[Regu]`
-- "Verlauf" und "Löschen" stehen beschriftet unter Speichern, Löschen abgesetzt. `[Q1]`
+- Antippen einer Karte MUSS die ausgefüllte Seite öffnen, alle Schritte offen, die Tastatur bleibt zu. `[Regu]`
+- "Verlauf" und "Löschen" stehen beschriftet unter den Angaben, Löschen abgesetzt. `[Q1]`
 - Verlauf MUSS eine eigene Seite sein, weil er lang wird. `[Q3]`
 - Löschen ohne Sicherheitsfrage, dafür mit gut sichtbarem Rückgängig. `[Q7]`
 - Wischen oder langes Drücken DARF NICHT der einzige Weg zu einer Aktion sein. `[Q7]`
@@ -103,7 +106,8 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 - Man sieht immer nur einen Tag. Überfälliges MUSS unter "Heute" stehen. `[Regu]`
 - Heute heißt "Heute (Freitag)", alle anderen nach dem Wochentag, nie "morgen". `[Regu]`
 - Jede Aufgabe MUSS über eine Karte erreichbar sein, darum steht am Ende "Später". `[Regu]`
-- Neu Angelegtes landet auf der offenen Karte, sonst verschwände es beim Speichern. `[Regu]`
+- Neu Angelegtes ist für den Tag der offenen Karte vorgeschlagen. `[Regu]`
+- Beendetes steht blass am Ende von "Später" (D036). `[Regu]`
 - Der Zähler sagt, wie oft die Aufgabe seit der letzten Erledigung fällig war. `[Regu]`
 
 ## Prüfliste für jede neue Oberfläche

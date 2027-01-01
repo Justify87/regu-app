@@ -30,7 +30,7 @@ import io.github.justify87.regu.feature.tasks.R
 @Composable
 internal fun TaskCard(item: PlannedTask, onToggle: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val colors = urgencyColors(item.urgency?.heat ?: 0f)
-    val missed = item.urgency?.missedCount ?: 0
+    val missed = item.missed
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -49,7 +49,7 @@ internal fun TaskCard(item: PlannedTask, onToggle: () -> Unit, onOpen: () -> Uni
             Text(
                 text = item.task.title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (item.mark == Mark.DONE) MaterialTheme.colorScheme.onSurfaceVariant else colors.content,
+                color = if (item.mark == Mark.DONE || item.mark == Mark.ENDED) MaterialTheme.colorScheme.onSurfaceVariant else colors.content,
                 modifier = Modifier.weight(1f).padding(vertical = 8.dp),
             )
             if (missed > 0) MissedCount(missed, colors.content)

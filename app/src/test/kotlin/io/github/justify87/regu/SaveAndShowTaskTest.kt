@@ -9,7 +9,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,15 +31,18 @@ class SaveAndShowTaskTest {
         app.waitUntilExactlyOneExists(hasText("Noch keine Aufgaben", substring = true), 10_000)
 
         app.onNodeWithContentDescription("Neue Aufgabe").performClick()
-        waitFor("Speichern")
+        waitFor("Weiter")
+        app.onNodeWithText("Weiter").performClick()
+        waitFor("Bitte einen Namen eingeben")
         app.onNode(hasSetTextAction() and hasText("Was ist zu tun?")).performTextInput("  Staub wischen ")
-        app.onNodeWithText("jede Woche").performClick()
-        waitFor("Tage")
-        app.onNode(hasSetTextAction() and hasText("Alle")).performTextReplacement("1")
-        app.onNodeWithText("Fällig: heute").performClick()
-        waitFor("Anderer Tag")
-        app.onNodeWithText("Speichern").performClick()
+        // Viermal Weiter nimmt alle Vorschläge: keine Kategorie, ab heute, jede Woche.
+        repeat(4) { app.onNodeWithText("Weiter").performClick() }
+        waitFor("Aufgabe hinzufügen")
+        app.onNodeWithText("Tag").performClick()
+        waitFor("Jeden Tag")
+        app.onNodeWithText("Aufgabe hinzufügen").performClick()
 
+        waitFor("Hinzugefügt: heute")
         waitFor("Staub wischen")
 
         app.onNodeWithContentDescription("Staub wischen erledigen").performClick()
@@ -62,21 +64,20 @@ class SaveAndShowTaskTest {
         app.onNodeWithContentDescription("Zurück").performClick()
 
         waitFor("Aufgabe bearbeiten")
-        app.onNodeWithText("Kategorie").performClick()
-        waitFor("Neu")
-        app.onNodeWithText("Neu").performClick()
+        app.onNodeWithText("+ Neu").performClick()
         waitFor("Neue Kategorie")
-        app.onNode(hasSetTextAction() and hasText("Neue Kategorie")).performTextInput("Haushalt")
+        app.onNode(hasSetTextAction() and hasText("Neue Kategorie")).performTextInput("Putzen")
         app.onNodeWithText("Speichern").performClick()
-        waitFor("Haushalt")
+        waitFor("Gespeichert")
+        waitFor("Putzen")
 
         app.onNodeWithText("Staub wischen").performClick()
         waitFor("Löschen")
         app.onNodeWithText("Löschen").performClick()
         waitFor("Staub wischen gelöscht")
         app.onNodeWithText("Rückgängig").performClick()
-        waitFor("Haushalt")
-        app.onNodeWithText("Haushalt").performClick()
+        waitFor("Putzen")
+        app.onNodeWithText("Putzen").performClick()
         waitFor("Staub wischen")
     }
 

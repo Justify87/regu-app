@@ -10,7 +10,6 @@
         <item quantity="one">missed %d time</item>
         <item quantity="other">missed %d times</item>
     </plurals>
-    <string name="tasks_due">Due: %s</string>
     <string name="tasks_history_empty">Never done yet</string>
     <string name="tasks_settings">Settings</string>
     <string name="tasks_settings_days_title">Tabs</string>
@@ -26,13 +25,66 @@
     <string name="tasks_name_label">What needs doing?</string>
     <string name="tasks_save">Save</string>
 
-    <string name="tasks_interval_title">How often?</string>
-    <string name="tasks_interval_label">Every</string>
-    <string name="tasks_unit_days">Days</string>
-    <string name="tasks_unit_weeks">Weeks</string>
-    <string name="tasks_unit_months">Months</string>
-    <string name="tasks_today">Today</string>
-    <string name="tasks_other_day">Another day</string>
+    <string name="tasks_note_label">Note</string>
+    <string name="tasks_name_missing">Please enter a name</string>
+    <string name="tasks_next">Next</string>
+    <string name="tasks_add">Add task</string>
+    <string name="tasks_suggestion">Suggestion</string>
+
+    <string name="tasks_idea_bathroom">Clean the bathroom</string>
+    <string name="tasks_idea_rubbish">Take out the rubbish</string>
+    <string name="tasks_idea_flowers">Water the plants</string>
+    <string name="tasks_idea_bedding">Change the bedding</string>
+    <string name="tasks_idea_lawn">Mow the lawn</string>
+    <string name="tasks_idea_tyres">Check tyre pressure</string>
+    <string name="tasks_idea_dentist">Dentist</string>
+    <string name="tasks_idea_taxes">Tax return</string>
+
+    <string name="tasks_category_home">Home</string>
+    <string name="tasks_category_car">Car</string>
+    <string name="tasks_category_garden">Garden</string>
+    <string name="tasks_category_health">Health</string>
+
+    <string name="tasks_from">From %s</string>
+    <string name="tasks_from_date">From date …</string>
+    <string name="tasks_unit_day">Day</string>
+    <string name="tasks_unit_week">Week</string>
+    <string name="tasks_unit_month">Month</string>
+    <string name="tasks_unit_year">Year</string>
+    <string name="tasks_unit_days">days</string>
+    <string name="tasks_unit_weeks">weeks</string>
+    <string name="tasks_unit_months">months</string>
+    <string name="tasks_unit_years">years</string>
+    <string name="tasks_each_day">every day</string>
+    <string name="tasks_each_week">every week</string>
+    <string name="tasks_each_month">every month</string>
+    <string name="tasks_each_year">every year</string>
+    <string name="tasks_every_short">every %d</string>
+    <string name="tasks_every_prefix">every</string>
+    <string name="tasks_every_other">other</string>
+    <string name="tasks_workdays">Mon to Fri</string>
+    <string name="tasks_on">On %s</string>
+    <string name="tasks_last_short">last</string>
+    <string name="tasks_only_months">+ Only in certain months</string>
+    <string name="tasks_only">Only %s</string>
+    <string name="tasks_end">+ End</string>
+    <string name="tasks_ends_on">Ends on %s</string>
+    <plurals name="tasks_ends_after">
+        <item quantity="one">Ends after %d time</item>
+        <item quantity="other">Ends after %d times</item>
+    </plurals>
+    <string name="tasks_end_never">Never ends</string>
+    <string name="tasks_end_date">On a date</string>
+    <string name="tasks_end_count">After a number</string>
+    <string name="tasks_end_count_before">after</string>
+    <string name="tasks_end_count_after">times</string>
+    <string name="tasks_next_dates">Next: %s</string>
+    <string name="tasks_no_dates">There is no date like this</string>
+    <string name="tasks_ended">Finished</string>
+    <string name="tasks_added_message">Added: %s</string>
+    <string name="tasks_saved_message">Saved: %s</string>
+    <string name="tasks_saved">Saved</string>
+
     <string name="tasks_pick">Apply</string>
     <string name="tasks_cancel">Cancel</string>
 
@@ -48,6 +100,38 @@
         <item quantity="one">every month</item>
         <item quantity="other">every %d months</item>
     </plurals>
+    <plurals name="tasks_every_years">
+        <item quantity="one">every year</item>
+        <item quantity="other">every %d years</item>
+    </plurals>
+    <string name="tasks_rule_on">%1$s on %2$s</string>
+    <string name="tasks_rule_in">%1$s in %2$s</string>
+    <string name="tasks_rule_weekday">every %s</string>
+    <string name="tasks_rule_workdays">Monday to Friday</string>
+    <string name="tasks_rule_only">%1$s, only %2$s</string>
+    <string name="tasks_rule_until">%1$s, until %2$s</string>
+    <plurals name="tasks_rule_times">
+        <item quantity="one">%1$s, %2$d time</item>
+        <item quantity="other">%1$s, %2$d times</item>
+    </plurals>
+    <string name="tasks_range">%1$s to %2$s</string>
+    <string name="tasks_month_day">day %d</string>
+    <string name="tasks_last_day">the last day</string>
+    <string name="tasks_nth_weekday">%1$s %2$s</string>
+    <string-array name="tasks_ordinals">
+        <item>the 1st</item>
+        <item>the 2nd</item>
+        <item>the 3rd</item>
+        <item>the 4th</item>
+        <item>the last</item>
+    </string-array>
+    <string-array name="tasks_ordinals_short">
+        <item>1st</item>
+        <item>2nd</item>
+        <item>3rd</item>
+        <item>4th</item>
+        <item>last</item>
+    </string-array>
 
     <string name="tasks_do">Mark %s as done</string>
     <string name="tasks_is_done">%s is done for today</string>
@@ -62,8 +146,7 @@
 
     <string name="tasks_close">Close</string>
     <string name="tasks_day_today">today</string>
-    <string name="tasks_day_yesterday">yesterday</string>
-    <string name="tasks_category_new">New</string>
+    <string name="tasks_category_new">+ New</string>
     <string name="tasks_category_name">New category</string>
     <string name="tasks_discard_title">Discard changes?</string>
     <string name="tasks_discard">Discard</string>
@@ -73,7 +156,6 @@
     <string name="tasks_edit">Edit task</string>
     <string name="tasks_delete">Delete</string>
     <string name="tasks_deleted_message">%s deleted</string>
-    <string name="tasks_category_title">Category</string>
     <string name="tasks_filter_all">All</string>
 
     <string name="tasks_more">More</string>

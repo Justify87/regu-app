@@ -3,6 +3,7 @@ package io.github.justify87.regu.core.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.Task
 import java.io.File
 import java.time.LocalDate
@@ -17,6 +18,9 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class MigrationTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    private fun task(id: Long, title: String, days: Int, lastDone: LocalDate?, dueOn: LocalDate, category: String? = null) =
+        Task(id, title, Recurrence.ofDays(days, dueOn), lastDone, dueOn, category)
 
     /** Baut die Datenbank genau so auf, wie es die eingecheckte Schemadatei beschreibt. */
     private fun createDatabase(version: Int, fill: SQLiteDatabase.() -> Unit) {
@@ -54,7 +58,7 @@ class MigrationTest {
         val today = LocalDate.now()
 
         assertEquals(
-            listOf(Task(1, "Pflanzen gießen", 7, today, today.plusDays(7)), Task(5, "Fenster putzen", 7, today, today.plusDays(7))),
+            listOf(task(1, "Pflanzen gießen", 7, today, today.plusDays(7)), task(5, "Fenster putzen", 7, today, today.plusDays(7))),
             repository.tasks.first(),
         )
         database.taskDao().insertRecord(record("Neu", 10, today))
@@ -73,7 +77,7 @@ class MigrationTest {
         val repository = RoomTaskRepository(database.taskDao())
 
         assertEquals(
-            listOf(Task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), LocalDate.ofEpochDay(20022), category = null)),
+            listOf(task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), LocalDate.ofEpochDay(20022))),
             repository.tasks.first(),
         )
         assertEquals(listOf(20012L, 20000L).map(LocalDate::ofEpochDay), repository.history(3).first())
@@ -92,7 +96,7 @@ class MigrationTest {
         val day = LocalDate::ofEpochDay
 
         assertEquals(
-            listOf(Task(3, "Bad", 10, day(20012), day(20022), "Haushalt"), Task(4, "Auto", 7, day(20005), day(20012))),
+            listOf(task(3, "Bad", 10, day(20012), day(20022), "Haushalt"), task(4, "Auto", 7, day(20005), day(20012))),
             repository.tasks.first(),
         )
         assertEquals(listOf(day(20012), day(20000)), repository.history(3).first())
@@ -111,11 +115,41 @@ class MigrationTest {
         val day = LocalDate::ofEpochDay
 
         assertEquals(
-            listOf(Task(3, "Bad", 10, day(20012), day(20022)), Task(4, "Neu", 7, null, day(20030))),
+            listOf(task(3, "Bad", 10, day(20012), day(20022)), task(4, "Neu", 7, null, day(20030))),
             repository.tasks.first(),
         )
         repository.uncomplete(3, day(20012)) // Alter Eintrag ohne gemerkten Termin.
         assertEquals(day(20012), repository.tasks.first().first().dueOn)
+        database.close()
+    }
+
+    @Test
+    fun `Aufgaben aus Version 5 behalten Termin und Verlauf und bekommen Wochen und Monate`() = runTest {
+        // Jeder Wochentag, jeder Tag im Monat und alle drei Arten von Abstand.
+        val intervals = listOf(1, 7, 10, 14, 30, 90, 210, 365)
+        val expected = (0L until 400L).map { n -> Triple(n + 1, intervals[(n % intervals.size).toInt()], 20000 + n) }
+        createDatabase(version = 5) {
+            expected.forEach { (id, days, due) ->
+                execSQL("INSERT INTO tasks (id, title, intervalDays, category, firstDue) VALUES ($id, 'Bad', $days, 'Haushalt', $due)")
+                execSQL("INSERT INTO completions (taskId, day, dueBefore) VALUES ($id, 19000, 18999), ($id, 19001, NULL)")
+            }
+        }
+
+        val database = ReguDatabase.open(context)
+        val repository = RoomTaskRepository(database.taskDao())
+        val day = LocalDate::ofEpochDay
+
+        assertEquals(
+            expected.map { (id, days, due) -> task(id, "Bad", days, day(19001), day(due), "Haushalt") },
+            repository.tasks.first(),
+        )
+        assertEquals(listOf(day(19001), day(19000)), repository.history(400).first())
+        repository.uncomplete(400, day(19000))
+        assertEquals("gemerkter Termin", day(18999), repository.tasks.first().last().dueOn)
+
+        // Der Verlauf haengt weiter an der Aufgabe.
+        repository.delete(400)
+        assertEquals(emptyList<LocalDate>(), repository.history(400).first())
         database.close()
     }
 }

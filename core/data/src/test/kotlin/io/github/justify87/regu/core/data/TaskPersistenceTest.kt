@@ -2,6 +2,8 @@ package io.github.justify87.regu.core.data
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.Recurrence
+import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.UrgencyLevel
@@ -37,7 +39,7 @@ class TaskPersistenceTest {
 
         assertEquals(before, repository.tasks.first())
         assertEquals(listOf("Pflanzen gießen", "Fenster putzen"), before.map { it.title })
-        assertEquals(listOf(3, 90), before.map { it.intervalDays })
+        assertEquals(listOf(3, 90), before.map { it.rule.averageDays })
         assertEquals(listOf(today, today.minusDays(5)), before.map { it.lastDone })
     }
 
@@ -82,7 +84,7 @@ class TaskPersistenceTest {
         repository.uncomplete(id, today)
         assertEquals(before, repository.tasks.first())
 
-        repository.add(TaskInput("Neu", 7, dueOn = today))
+        repository.add(input("Neu", 7, today))
         val fresh = repository.tasks.first().last()
         repository.complete(fresh.id, today)
         assertEquals(today.plusDays(7), repository.tasks.first().last().dueOn)
@@ -117,10 +119,10 @@ class TaskPersistenceTest {
         val id = repository.tasks.first().single().id
         repository.complete(id, today.minusDays(2))
 
-        repository.update(id, TaskInput("Bad putzen", 14, today.plusDays(5), "Haushalt"))
+        repository.update(id, input("Bad putzen", 14, today.plusDays(5), "Haushalt"))
 
         assertEquals(
-            Task(id, "Bad putzen", 14, today.minusDays(2), today.plusDays(5), "Haushalt"),
+            Task(id, "Bad putzen", Recurrence.ofDays(14, today.plusDays(5)), today.minusDays(2), today.plusDays(5), "Haushalt"),
             repository.tasks.first().single(),
         )
         assertEquals(listOf(today.minusDays(2), today.minusDays(9)), repository.history(id).first())
@@ -129,7 +131,7 @@ class TaskPersistenceTest {
     @Test
     fun `spaetes Abhaken verschiebt den Wochentag nicht, Zuruecknehmen stellt den Termin wieder her`() = runTest {
         val friday = LocalDate.of(2027, 1, 1)
-        repository.add(TaskInput("Bad", 7, dueOn = friday))
+        repository.add(input("Bad", 7, friday))
         val id = repository.tasks.first().single().id
         suspend fun due() = repository.tasks.first().single().dueOn
 
@@ -142,7 +144,7 @@ class TaskPersistenceTest {
     @Test
     fun `Nachtragen ergaenzt den Verlauf und verschiebt nur passende Termine`() = runTest {
         val friday = LocalDate.of(2027, 1, 1)
-        repository.add(TaskInput("Bad", 7, dueOn = friday))
+        repository.add(input("Bad", 7, friday))
         val id = repository.tasks.first().single().id
         suspend fun due() = repository.tasks.first().single().dueOn
 
@@ -153,6 +155,55 @@ class TaskPersistenceTest {
         repository.undo(assertNotNullId(step))
         assertEquals(friday, due())
         assertEquals(listOf(friday.minusDays(7)), repository.history(id).first())
+    }
+
+    @Test
+    fun `ohne neue Regel bleiben Termin und Takt beim Bearbeiten unveraendert`() = runTest {
+        repository.add(input("Bad", 7, today.minusDays(3)))
+        val before = repository.tasks.first().single()
+
+        repository.update(before.id, TaskInput("Bad putzen", rule = null, note = "Mit Essig"))
+
+        assertEquals(before.copy(title = "Bad putzen", note = "Mit Essig"), repository.tasks.first().single())
+    }
+
+    @Test
+    fun `ein neuer Takt ab heute zaehlt das heute schon Erledigte mit`() = runTest {
+        repository.add(input("Bad", 7, today))
+        val id = repository.tasks.first().single().id
+        suspend fun due() = repository.tasks.first().single().dueOn
+        repository.complete(id, today)
+
+        repository.update(id, input("Bad", 3, today))
+        assertEquals(today.plusDays(3), due())
+        repository.uncomplete(id, today)
+        assertEquals(today, due())
+    }
+
+    @Test
+    fun `nach dem letzten Termin ist die Aufgabe beendet, Zuruecknehmen oeffnet sie wieder`() = runTest {
+        val rule = Recurrence(today, RepeatUnit.DAY, every = 2, until = today.plusDays(3), counted = true)
+        repository.add(TaskInput("Kur", rule))
+        val id = repository.tasks.first().single().id
+        suspend fun due() = repository.tasks.first().single().dueOn
+
+        repository.complete(id, today)
+        assertEquals(today.plusDays(2), due())
+        repository.complete(id, today.plusDays(2))
+        assertNull(due())
+
+        // Auch nach Loeschen und Wiederherstellen, wo der alte Termin nicht mehr dabeisteht.
+        repository.restore(repository.delete(id)!!)
+        assertNull(due())
+        repository.uncomplete(id, today.plusDays(2))
+        assertEquals(today.plusDays(2), due())
+    }
+
+    @Test
+    fun `jede Regel kommt unveraendert aus der Datenbank zurueck`() = runTest {
+        allKindsOfRules(today).forEach { repository.add(TaskInput("a", it)) }
+
+        assertEquals(allKindsOfRules(today), repository.tasks.first().map { it.rule })
     }
 
     private fun assertNotNullId(id: Long?): Long {

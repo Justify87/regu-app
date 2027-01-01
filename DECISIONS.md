@@ -38,6 +38,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D031 | Eine Breite und zwei Stärken in der ganzen App (Nutzer, 01.01.2027) | Der breite, fette Titel wirkte wie eine andere Schrift |
 | D032 | Einstellungen in DataStore 1.3.0, nicht Teil der Sicherung | Sie gehören zum Handy, nicht zu den Aufgaben |
 | D033 | Fester Takt: Der nächste Termin bleibt auf seinem Wochentag, egal wann abgehakt wird (Nutzer, 01.01.2027). Die Aufgabe merkt sich ihren nächsten Termin | Vorher zählte der Rhythmus ab dem Erledigungstag. Aus dem Verlauf allein ließe sich der Takt nicht zuverlässig errechnen |
+| D034 | Ganze Seite zum Anlegen und Bearbeiten, Schritt für Schritt (Nutzer, 01.01.2027) | Ersetzt D027. Mit Notiz, Kategorie, Beginn und Regeln wird ein Blatt zu eng. Mehr Handgriffe, dafür ist immer nur der nächste Schritt zu überlegen |
+| D035 | Echte Wiederholungsregeln (`Recurrence`) statt einer Zahl von Tagen (Nutzer, 01.01.2027) | Ersetzt D017. "Jeden Monat am 15." und "3. Dienstag" lassen sich in Tagen nicht ausdrücken. Die Dringlichkeit misst sich am üblichen Abstand, damit die Farben wie gewohnt wandern |
+| D036 | Beendete Aufgaben stehen blass am Ende von "Später" | Sonst wären sie unauffindbar und ließen sich weder löschen noch neu starten |
 
 ## D009: Temporärer Dev-Schlüssel
 

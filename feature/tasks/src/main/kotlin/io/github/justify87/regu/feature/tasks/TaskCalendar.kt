@@ -16,7 +16,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 /**
- * Wählt einen Tag bis [latest], ohne Grenze auch in der Zukunft. Tage in [taken] sind gesperrt.
+ * Wählt einen Tag zwischen [earliest] und [latest], beide zählen mit und dürfen fehlen. Tage in [taken] sind gesperrt.
  * Der Kalender rechnet in Millisekunden ab 1970 in UTC. Hier wird daraus sofort ein Kalendertag.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -27,6 +27,7 @@ internal fun Calendar(
     onPick: (LocalDate) -> Unit,
     onClose: () -> Unit,
     taken: Set<LocalDate> = emptySet(),
+    earliest: LocalDate? = null,
 ) {
     val dayMillis = ChronoUnit.DAYS.duration.toMillis()
     val state = rememberDatePickerState(
@@ -35,10 +36,11 @@ internal fun Calendar(
         selectableDates = object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long): Boolean {
                 val day = LocalDate.ofEpochDay(utcTimeMillis / dayMillis)
-                return (latest == null || day <= latest) && day !in taken
+                return (latest == null || day <= latest) && (earliest == null || day >= earliest) && day !in taken
             }
 
-            override fun isSelectableYear(year: Int) = latest == null || year <= latest.year
+            override fun isSelectableYear(year: Int) =
+                (latest == null || year <= latest.year) && (earliest == null || year >= earliest.year)
         },
     )
     DatePickerDialog(

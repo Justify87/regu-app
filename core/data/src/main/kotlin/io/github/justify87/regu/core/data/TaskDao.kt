@@ -5,9 +5,12 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
+import androidx.room3.Update
 import io.github.justify87.regu.core.domain.DeletedTask
+import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRecord
 import io.github.justify87.regu.core.domain.countsFor
+import io.github.justify87.regu.core.domain.firstDue
 import io.github.justify87.regu.core.domain.nextDue
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
@@ -16,7 +19,7 @@ import kotlinx.coroutines.flow.Flow
 internal interface TaskDao {
     @Query(
         """
-        SELECT t.id, t.title, t.intervalDays, t.category, t.firstDue AS dueOn, MAX(c.day) AS lastDay
+        SELECT t.*, MAX(c.day) AS lastDay
         FROM tasks t LEFT JOIN completions c ON c.taskId = t.id
         GROUP BY t.id ORDER BY t.id
         """,
@@ -42,11 +45,8 @@ internal interface TaskDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(completion: CompletionEntity): Long
 
-    @Query(
-        "UPDATE tasks SET title = :title, intervalDays = :intervalDays, category = :category, firstDue = :dueOn " +
-            "WHERE id = :id",
-    )
-    suspend fun updateTask(id: Long, title: String, intervalDays: Int, category: String?, dueOn: Long)
+    @Update
+    suspend fun update(task: TaskEntity)
 
     @Query("DELETE FROM tasks WHERE id = :id")
     suspend fun deleteTask(id: Long)
@@ -54,8 +54,11 @@ internal interface TaskDao {
     @Query("DELETE FROM tasks")
     suspend fun deleteAllTasks()
 
-    @Query("UPDATE tasks SET firstDue = :dueOn WHERE id = :id")
-    suspend fun setDue(id: Long, dueOn: Long)
+    @Query("UPDATE tasks SET dueOn = :dueOn WHERE id = :id")
+    suspend fun setDue(id: Long, dueOn: Long?)
+
+    @Query("UPDATE completions SET dueBefore = :due WHERE taskId = :taskId AND day = :day")
+    suspend fun setDueBefore(taskId: Long, day: Long, due: Long?)
 
     @Query("SELECT * FROM completions WHERE id = :id")
     suspend fun completion(id: Long): CompletionEntity?
@@ -66,31 +69,49 @@ internal interface TaskDao {
     @Query("DELETE FROM completions WHERE id = :id")
     suspend fun deleteCompletion(id: Long)
 
+    /** Ohne neue Regel bleibt der Termin unangetastet, sonst beginnt der Takt neu. */
+    @Transaction
+    suspend fun update(id: Long, input: TaskInput) {
+        val task = task(id)?.copy(title = input.title, category = input.category, note = input.note) ?: return
+        val rule = input.rule ?: return update(task)
+        val last = days(id).firstOrNull()?.let(LocalDate::ofEpochDay)
+        update(task.copy(rule = rule.toColumns(), dueOn = rule.firstDue(last)?.toEpochDay()))
+        // Damit das Zurücknehmen zum neuen Takt passt und nicht zum alten.
+        if (last != null && last >= rule.start) setDueBefore(id, last.toEpochDay(), rule.previous(last.plusDays(1))?.toEpochDay())
+    }
+
     /** Mit [always] zählt der Tag immer für den nächsten Termin, sonst nur, wenn er dazu passt. */
     @Transaction
     suspend fun complete(taskId: Long, day: LocalDate, always: Boolean): Long? {
         val task = task(taskId) ?: return null
         val id = insert(CompletionEntity(taskId = taskId, day = day.toEpochDay(), dueBefore = task.dueOn))
         if (id == -1L) return null
-        val due = LocalDate.ofEpochDay(task.dueOn)
-        if (always || countsFor(due, task.intervalDays, day)) {
-            setDue(taskId, nextDue(due, task.intervalDays, day).toEpochDay())
-        }
+        val due = LocalDate.ofEpochDay(task.dueOn ?: return id)
+        val rule = task.rule.toDomain()
+        if (always || rule.countsFor(due, day)) setDue(taskId, rule.nextDue(due, day)?.toEpochDay())
         return id
     }
 
-    /** Einträge von früher kennen ihren Termin nicht. Dann gilt der vorige im Takt. */
+    /** Einträge von früher kennen ihren Termin nicht. Dann gilt der vorige im Takt, nach dem Ende der letzte. */
     @Transaction
     suspend fun takeBack(completion: CompletionEntity) {
         val task = task(completion.taskId) ?: return
-        setDue(task.id, completion.dueBefore ?: (task.dueOn - task.intervalDays))
+        val before = completion.dueBefore ?: task.dueBefore()
+        if (before != null) setDue(task.id, before)
         deleteCompletion(completion.id)
+    }
+
+    private fun TaskEntity.dueBefore(): Long? {
+        val next = dueOn ?: rule.until?.plus(1) ?: return null
+        return rule.toDomain().previous(LocalDate.ofEpochDay(next))?.toEpochDay()
     }
 
     /** Mit [id] 0 vergibt die Datenbank eine neue Kennung. */
     @Transaction
     suspend fun insertRecord(record: TaskRecord, id: Long = 0) {
-        val taskId = insert(TaskEntity(id, record.title, record.intervalDays, record.category, record.dueOn.toEpochDay()))
+        val taskId = insert(
+            TaskEntity(id, record.title, record.category, record.note, record.dueOn?.toEpochDay(), record.rule.toColumns()),
+        )
         record.history.forEach { insert(CompletionEntity(taskId = taskId, day = it.toEpochDay())) }
     }
 
@@ -110,6 +131,12 @@ internal interface TaskDao {
         records.forEach { insertRecord(it) }
     }
 
-    private suspend fun TaskEntity.toRecord() =
-        TaskRecord(title, intervalDays, category, LocalDate.ofEpochDay(dueOn), days(id).map(LocalDate::ofEpochDay))
+    private suspend fun TaskEntity.toRecord() = TaskRecord(
+        title = title,
+        rule = rule.toDomain(),
+        category = category,
+        dueOn = dueOn?.let(LocalDate::ofEpochDay),
+        history = days(id).map(LocalDate::ofEpochDay),
+        note = note,
+    )
 }

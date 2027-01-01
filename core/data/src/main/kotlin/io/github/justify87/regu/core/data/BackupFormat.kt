@@ -1,9 +1,13 @@
 package io.github.justify87.regu.core.data
 
 import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.Recurrence
+import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.TaskRecord
+import java.time.DateTimeException
+import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.format.DateTimeParseException
+import java.time.Month
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -14,7 +18,7 @@ import org.json.JSONObject
  */
 internal object BackupFormat {
     private const val FORMAT = "regu-backup"
-    private const val VERSION = 3
+    private const val VERSION = 4
 
     fun encode(tasks: List<TaskRecord>): String = JSONObject()
         .put("format", FORMAT)
@@ -25,9 +29,10 @@ internal object BackupFormat {
                 tasks.map { task ->
                     JSONObject()
                         .put("title", task.title)
-                        .put("intervalDays", task.intervalDays)
+                        .put("repeat", rule(task.rule))
                         .putOpt("category", task.category)
-                        .put("dueOn", task.dueOn.toString())
+                        .putOpt("note", task.note)
+                        .putOpt("dueOn", task.dueOn?.toString())
                         .put("completedOn", JSONArray(task.history.map(LocalDate::toString)))
                 },
             ),
@@ -44,7 +49,7 @@ internal object BackupFormat {
         }
     } catch (_: JSONException) {
         BackupContent.Unreadable
-    } catch (_: DateTimeParseException) {
+    } catch (_: DateTimeException) {
         BackupContent.Unreadable
     } catch (_: IllegalArgumentException) {
         BackupContent.Unreadable
@@ -53,20 +58,63 @@ internal object BackupFormat {
     private fun task(json: JSONObject): TaskRecord {
         val days = json.getJSONArray("completedOn")
         val history = List(days.length()) { LocalDate.parse(days.getString(it)) }
-        val intervalDays = json.getInt("intervalDays").also { require(it > 0) }
+        val (rule, dueOn) = if (json.has("repeat")) {
+            rule(json.getJSONObject("repeat")) to json.dayOrNull("dueOn")
+        } else {
+            inDays(json, history).let { it to it.start }
+        }
         return TaskRecord(
             title = json.getString("title").trim().also { require(it.isNotEmpty()) },
-            intervalDays = intervalDays,
-            category = if (json.isNull("category")) null else json.getString("category").trim().ifEmpty { null },
-            dueOn = when {
-                json.has("dueOn") -> LocalDate.parse(json.getString("dueOn"))
-                // Bis Version 2 zählte der Rhythmus ab der letzten Erledigung, ohne eine galt der erste Termin.
-                history.isNotEmpty() -> history.max().plusDays(intervalDays.toLong())
-                else -> LocalDate.parse(json.getString("firstDue"))
-            },
+            rule = rule,
+            category = json.textOrNull("category"),
+            dueOn = dueOn,
             history = history,
+            note = json.textOrNull("note"),
         )
     }
+
+    /** Bis Version 3 stand nur die Zahl der Tage in der Datei. */
+    private fun inDays(json: JSONObject, history: List<LocalDate>): Recurrence {
+        val days = json.getInt("intervalDays").also { require(it > 0) }
+        val dueOn = when {
+            json.has("dueOn") -> LocalDate.parse(json.getString("dueOn"))
+            // Bis Version 2 zählte der Rhythmus ab der letzten Erledigung, ohne eine galt der erste Termin.
+            history.isNotEmpty() -> history.max().plusDays(days.toLong())
+            else -> LocalDate.parse(json.getString("firstDue"))
+        }
+        return Recurrence.ofDays(days, dueOn)
+    }
+
+    private fun rule(rule: Recurrence) = JSONObject()
+        .put("start", rule.start.toString())
+        .put("unit", rule.unit.name)
+        .put("every", rule.every)
+        .put("weekdays", JSONArray(rule.weekdays.map { it.value }.sorted()))
+        .put("monthDays", JSONArray(rule.monthDays.sorted()))
+        .putOpt("ordinal", rule.ordinal)
+        .put("months", JSONArray(rule.months.map { it.value }.sorted()))
+        .putOpt("until", rule.until?.toString())
+        .put("counted", rule.counted)
+
+    private fun rule(json: JSONObject) = Recurrence(
+        start = LocalDate.parse(json.getString("start")),
+        unit = RepeatUnit.valueOf(json.getString("unit")),
+        every = json.getInt("every"),
+        weekdays = json.numbers("weekdays").map(DayOfWeek::of).toSet(),
+        monthDays = json.numbers("monthDays"),
+        ordinal = if (json.has("ordinal")) json.getInt("ordinal") else null,
+        months = json.numbers("months").map(Month::of).toSet(),
+        until = json.dayOrNull("until"),
+        counted = json.getBoolean("counted"),
+    )
+
+    private fun JSONObject.textOrNull(name: String) =
+        if (isNull(name)) null else getString(name).trim().ifEmpty { null }
+
+    private fun JSONObject.dayOrNull(name: String) = if (isNull(name)) null else LocalDate.parse(getString(name))
+
+    private fun JSONObject.numbers(name: String): Set<Int> =
+        getJSONArray(name).let { array -> List(array.length(), array::getInt) }.toSet()
 
     private fun JSONArray.objects() = List(length(), ::getJSONObject)
 }

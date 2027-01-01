@@ -2,7 +2,7 @@ package io.github.justify87.regu.feature.tasks
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import io.github.justify87.regu.core.designsystem.sheetMetadata
+import io.github.justify87.regu.core.designsystem.growsFromPlusButton
 import io.github.justify87.regu.feature.tasks.edit.EditTaskRoute
 import io.github.justify87.regu.feature.tasks.history.TaskHistoryRoute
 import io.github.justify87.regu.feature.tasks.list.TaskListLinks
@@ -35,7 +35,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
             ),
         )
     }
-    entry<EditTaskKey>(metadata = sheetMetadata()) { key ->
+    entry<EditTaskKey>(metadata = { if (it.taskId == null) growsFromPlusButton() else emptyMap() }) { key ->
         EditTaskRoute(
             taskId = key.taskId,
             firstDue = key.epochDay?.let(LocalDate::ofEpochDay),

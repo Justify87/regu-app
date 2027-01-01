@@ -4,14 +4,16 @@ name: Teil Sichern
 ---
 - launchApp:
     clearState: true
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Bad putzen"
-- tapOn: "Kategorie"
-- tapOn: "Neu"
-- inputText: "Haushalt"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- runFlow:
+    file: neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "\\+ Neu"
+- inputText: "Putzen"
+- tapOn: "Notiz"
+- inputText: "Mit Essig"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"
 - tapOn: "Tag nachtragen"
@@ -28,12 +30,14 @@ name: Teil Sichern
 - assertNotVisible: "Speichern"
 - assertVisible: "Bad putzen ist heute erledigt"
 
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Reifen wechseln"
-- tapOn: "jede Woche"
-- tapOn: "Monate"
-- tapOn: "Speichern"
+- runFlow:
+    file: neu.yaml
+    env:
+      NAME: "Reifen wechseln"
+- tapOn: "Monat"
+- tapOn: "andere"
+- inputText: "7"
+- tapOn: "Aufgabe hinzufügen"
 - assertVisible: "Reifen wechseln"
 
 - tapOn: "Mehr"

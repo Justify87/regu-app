@@ -7,11 +7,12 @@ env:
 ---
 - launchApp:
     clearState: true
-- tapOn: "Neue Aufgabe"
-- waitForAnimationToEnd
-- inputText: "Bad putzen"
-- tapOn: "Speichern"
-- assertNotVisible: "Speichern"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Aufgabe hinzufügen"
+- assertNotVisible: "Aufgabe hinzufügen"
 
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"
@@ -34,17 +35,26 @@ env:
 - tapOn: "Rückgängig"
 - assertNotVisible: ${ABSTAND}
 
-# Heute abhaken geht hier nicht, aber heute nachtragen. Danach im Blatt etwas anderes speichern.
+# Heute abhaken geht hier nicht, aber heute nachtragen. Danach auf der Seite etwas anderes speichern.
 - tapOn: "Tag nachtragen"
 - tapOn: "Heute.*"
 - tapOn: "Übernehmen"
 - assertVisible: ${ABSTAND}
 - tapOn: "Zurück"
-- assertVisible: "Fällig: .*"
-- tapOn: "jede Woche"
-- tapOn: "Monate"
+- assertVisible: "Jeden .*"
+- tapOn: "Monat"
 - tapOn: "Speichern"
 - assertNotVisible: "Speichern"
+# Die Liste zeigt den neuen Termin. Der Haken von heute steht weiter unter "Heute".
+- assertVisible: "Gespeichert: .*"
+- repeat:
+    while:
+      notVisible: "Heute .*"
+    times: 8
+    commands:
+      - swipe:
+          direction: RIGHT
+- tapOn: "Heute .*"
 - assertVisible: "Bad putzen ist heute erledigt"
 - tapOn: "Bad putzen"
 - tapOn: "Verlauf"
