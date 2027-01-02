@@ -9,7 +9,7 @@ ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger a
 
 - **Registerkarten:** Kopf in der Farbe des Handys (`RegisterColors`). Die gewählte Karte und die Seite
   darunter sind ein Stück Papier, mit geschwungenem Übergang.
-- **Auf der Aufgabe steht nur ihr Name**, in normaler Stärke und Lesegröße (16 sp). Rechts höchstens der
+- **Auf der Aufgabe steht ihr Name, auf Wunsch davor ein Icon** in derselben Farbe (D047), in normaler Stärke und Lesegröße (16 sp). Rechts höchstens der
   Zähler. Keine Fälligkeit, kein Rhythmus, keine Kategorie (Nutzer, 01.01.2027).
 - **Unsere Note: Die Kartenfläche selbst trägt die Dringlichkeitsfarbe.** Was nicht dringend ist, hat keine
   Fläche und steht direkt auf der Seite. Voreingestellt gibt es Farbe nur unter "Heute".
@@ -23,6 +23,8 @@ ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger a
   16 sp. Der Stand steht unter dem Namen, bei Ja oder Nein genügt der Schalter. Alles gilt sofort.
 - **Farbseite:** Vorschau im Kopf, sie bleibt auch über einem offenen Blatt sichtbar. Gestrichelt umrandet heißt: ohne Farbe.
 - **Pause:** Kalender direkt auf der Seite, die Tage als Band in der Farbe des Kopfes, erster und letzter kräftig.
+- **Icons:** einfarbig auf und bei Aufgaben, auch im Stil "Bunt". Farbe (`SoftColor`) nur an Kategorien. Trägt an einem Tag eine
+  Aufgabe ein Icon, rücken alle Namen gleich weit ein. Auswahl, Kategorie und Stil sind eigene Seiten, keine Blätter.
 - **Gewählt:** Knöpfe wie "Alle" im Filter, Listenzeilen in der Farbe des Kopfes mit Haken.
 
 ## Farbe

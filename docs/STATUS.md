@@ -1,8 +1,10 @@
-**Meilenstein:** M01 bis M14 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M16 (Pause, Tagesbeginn) ist
-abgenommen**, der Pull-Request von `m16-pause` nach `main` ist offen.
+**Meilenstein:** M01 bis M14 und M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M15 (Icons) ist gebaut** auf
+`m15-icons`, die Abnahme durch den Nutzer fehlt noch.
 
-**Als Nächstes:** Merge von M16 mit Freigabe. Danach auf Zustimmung M15 (Icons,
-`docs/milestones/M15.md`, fertig geplant), danach M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
+**Als Nächstes:** Abnahme von M15, dann Pull-Request und Merge nach Freigabe. Danach auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
+
+**Icons:** Katalog `Motifs.kt` und Suche `IconSearch.kt` (domain), Zeichnungen `MotifDrawing` und `SoftColor` (designsystem), Seiten in
+`feature/tasks/icons`. Aussehen der Kategorien steht je Name in `TaskRepository.looks`, geändert wird es nur über `TaskUndo.changeCategory`.
 
 **Pause:** Regeln in `Pause.kt` (domain), gerechnet in `planFrom`, `urgencyOn`, `missedOn` und beim Abhaken in `TaskDao.complete`.
 Gespeichert bleibt der alte Termin (D051). Wer `dueOn` zeigt, muss vorher `afterPauses` anwenden. Seite: `pause/PauseScreen.kt`.

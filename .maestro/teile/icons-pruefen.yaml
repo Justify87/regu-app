@@ -1,0 +1,23 @@
+# Von der Liste aus: Aufgabe "Gassi gehen" trägt ${MOTIV} im eigenen Stil, ihre Kategorie die violette Pfote, die App den Stil "Klar".
+appId: io.github.justify87.regu.dev
+name: Teil Icons prüfen
+---
+- tapOn: "Gassi gehen"
+- tapOn: ${MOTIV}
+- assertVisible: "Eigener Stil: Zweitonig.*"
+- tapOn: "Fertig"
+- tapOn: "Schließen"
+- assertNotVisible: "Speichern"
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- assertVisible: "Klar"
+- tapOn: "Kategorien"
+- tapOn: "Tiere"
+- assertVisible: "Pfote"
+- tapOn: "Icon und Farbe"
+- assertVisible: "Farbe: Violett"
+- tapOn: "Fertig"
+- tapOn: "Schließen"
+- tapOn: "Zurück"
+- tapOn: "Zurück"
+- assertVisible: "Gassi gehen"

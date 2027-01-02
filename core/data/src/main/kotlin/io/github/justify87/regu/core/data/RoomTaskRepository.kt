@@ -1,5 +1,6 @@
 package io.github.justify87.regu.core.data
 
+import io.github.justify87.regu.core.domain.CategoryLook
 import io.github.justify87.regu.core.domain.DeletedTask
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
@@ -20,7 +21,7 @@ internal class RoomTaskRepository(private val dao: TaskDao, private val settings
 
     override suspend fun add(input: TaskInput) {
         val rule = requireNotNull(input.rule) { "Neue Aufgabe ohne Regel" }
-        dao.insertRecord(TaskRecord(input.title, rule, input.category, rule.start, history = emptyList(), input.note))
+        dao.insertRecord(TaskRecord(input.title, rule, input.category, rule.start, history = emptyList(), input.note, input.icon))
     }
 
     override suspend fun update(taskId: Long, input: TaskInput) = dao.update(taskId, input)
@@ -29,7 +30,10 @@ internal class RoomTaskRepository(private val dao: TaskDao, private val settings
 
     override suspend fun restore(task: DeletedTask) = dao.insertRecord(task.record, task.id)
 
-    override suspend fun setCategory(taskIds: Collection<Long>, category: String?) = dao.setCategory(taskIds, category)
+    override val looks: Flow<Map<String, CategoryLook>> = dao.observeLooks().map { rows -> rows.associate { it.name to it.toDomain() } }
+
+    override suspend fun setCategory(taskIds: Collection<Long>, category: String?, looks: Map<String, CategoryLook?>) =
+        dao.setCategory(taskIds, category, looks)
 
     override suspend fun complete(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = true, pauses())
 

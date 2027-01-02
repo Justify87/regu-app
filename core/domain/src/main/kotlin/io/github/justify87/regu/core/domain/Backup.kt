@@ -16,8 +16,12 @@ interface Backup {
 }
 
 sealed interface BackupContent {
-    /** Sicherungen bis M12 enthalten keine [settings]. */
-    data class Tasks(val tasks: List<TaskRecord>, val settings: UserSettings? = null) : BackupContent
+    /** Sicherungen bis M12 enthalten keine [settings], bis M14 keine [looks], je Name einer Kategorie. */
+    data class Tasks(
+        val tasks: List<TaskRecord>,
+        val settings: UserSettings? = null,
+        val looks: Map<String, CategoryLook> = emptyMap(),
+    ) : BackupContent
 
     /** Keine oder eine beschädigte Regu-Sicherung, oder nicht lesbar. */
     data object Unreadable : BackupContent

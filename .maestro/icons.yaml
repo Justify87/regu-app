@@ -1,0 +1,102 @@
+# Icons für Aufgabe und Kategorie: suchen, wählen, ganz beenden, löschen und zurückholen, sichern und einspielen.
+# Gegenprobe (muss scheitern): scripts/ablaeufe.sh -e ERWARTET="Katze" .maestro/icons.yaml
+appId: io.github.justify87.regu.dev
+name: Icons
+env:
+  ERWARTET: ${ERWARTET || "Hund"}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Gassi gehen"
+- runFlow:
+    file: teile/neue-kategorie.yaml
+    env:
+      KATEGORIE: "Tiere"
+- tapOn: "Icon"
+- assertVisible: "Passt zum Namen"
+- takeScreenshot: 1-auswahl
+- tapOn: "Icon suchen"
+- inputText: "hunt" # mit Tippfehler
+- tapOn: "Hund"
+- assertVisible: "Wie die App: Kräftig"
+- tapOn: "Zweitonig"
+- assertVisible: "Eigener Stil: Zweitonig.*"
+- takeScreenshot: 2-gefunden
+- tapOn: "Fertig"
+- tapOn: "Hinzufügen"
+- assertVisible: "Hinzugefügt: heute"
+
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- tapOn: "Stil der Icons"
+- tapOn: "Klar"
+- takeScreenshot: 3-stile
+- tapOn: "Zurück"
+- assertVisible: "Klar"
+- tapOn: "Kategorien"
+- tapOn: "Tiere"
+- tapOn: "Icon und Farbe"
+- tapOn: "Pfote"
+- assertVisible: "Farbe: Grün"
+- tapOn: "Violett"
+- assertVisible: "Farbe: Violett"
+- takeScreenshot: 4-kategorie
+- tapOn: "Fertig"
+- tapOn: "Speichern"
+- assertVisible: "1 Aufgabe"
+
+- stopApp
+- launchApp:
+    clearState: false
+- takeScreenshot: 5-liste
+- runFlow:
+    file: teile/icons-pruefen.yaml
+    env:
+      MOTIV: ${ERWARTET}
+
+# Löschen und zurückholen
+- tapOn: "Gassi gehen"
+- tapOn: "Mehr"
+- tapOn: "Löschen"
+- tapOn: "Rückgängig"
+- tapOn: "Gassi gehen"
+- tapOn: ${ERWARTET}
+- assertVisible: "Eigener Stil: Zweitonig.*"
+- tapOn: "Fertig"
+- tapOn: "Schließen"
+- assertNotVisible: "Speichern"
+
+# Sichern, alles löschen, einspielen
+- evalScript: ${output.datei = 'regu-icons-' + Date.now() + '.json'}
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- scrollUntilVisible:
+    element: "Jetzt sichern"
+- tapOn: "Jetzt sichern"
+- tapOn:
+    id: "android:id/title"
+- eraseText: 40
+- inputText: ${output.datei}
+- tapOn:
+    id: "android:id/button1"
+- assertVisible: "1 Aufgabe gesichert"
+- launchApp:
+    clearState: true
+- assertVisible: "Noch keine Aufgaben.*"
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- scrollUntilVisible:
+    element: "Sicherung einspielen"
+- tapOn: "Sicherung einspielen"
+- scrollUntilVisible:
+    element: ${output.datei}
+- tapOn: ${output.datei}
+- assertVisible: "1 Aufgabe eingespielt"
+- tapOn: "Zurück"
+- runFlow:
+    file: teile/icons-pruefen.yaml
+    env:
+      MOTIV: ${ERWARTET}

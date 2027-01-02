@@ -7,6 +7,7 @@ import io.github.justify87.regu.core.domain.AppColor
 import io.github.justify87.regu.core.domain.Brightness
 import io.github.justify87.regu.core.domain.ColorPlace
 import io.github.justify87.regu.core.domain.Gradient
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.Shade
@@ -61,7 +62,7 @@ class StoredSettingsTest {
     fun `alle Einstellungen sind nach dem Neustart noch da`() = runTest {
         val file = File(folder.root, "settings.preferences_pb")
         val pauses = listOf(Pause(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 15)), Pause(LocalDate.of(2027, 1, 5), LocalDate.of(2027, 1, 19)))
-        val chosen = UserSettings(7, showDone = false, Brightness.DARK, AppColor.GREEN, readNames = false, ownColors, pauses, dayStartsAt = 4)
+        val chosen = UserSettings(7, showDone = false, Brightness.DARK, AppColor.GREEN, readNames = false, ownColors, pauses, dayStartsAt = 4, IconStyle.DUOTONE)
         val first = CoroutineScope(Job())
         StoredSettings(PreferenceDataStoreFactory.create(scope = first) { file }).change { chosen }
         first.coroutineContext.job.cancelAndJoin() // gibt die Datei frei, wie beim Beenden der App

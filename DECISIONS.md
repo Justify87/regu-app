@@ -60,6 +60,10 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D053 | Beginnt der Tag nach Mitternacht, hört Regu auf das Minutensignal von Android (`ACTION_TIME_TICK`), nur bei offener App (M16) | Den neuen Tag meldet Android nur um Mitternacht. Kein eigener Wecker nötig |
 | D054 | Urlaub oder Pause ist eine eigene Seite mit Kalender darin, kein Blatt (M16) (Nutzer, 02.01.2027) | Ein Blatt mit Kalenderfenster darüber stapelt Fenster. Gewählt wird der letzte freie Tag, "Weiter am" steht als Ergebnis im Kopf. Eine neue Pause gilt erst mit dem Hauptknopf, Änderungen sofort |
 | D055 | Testdaten liegen getrennt von den echten Aufgaben und Einstellungen, nicht dazwischen (M17) (Nutzer, 02.01.2027) | Ein Fehler im Testmodus kann so keine echte Aufgabe treffen |
+| D056 | Zeichnungen liegen als eine Textdatei je Stil in `assets/motifs`, gezeichnet von `MotifDrawing` (M15) | Über 700 einzelne Symboldateien wären langsam zu bauen und nur über ihren Namen erreichbar. Gelesen wird eine Datei erst, wenn ihr Stil zu sehen ist |
+| D057 | Beim Zusammenlegen gewinnt das Icon der Zielkategorie. Hat sie keins oder wurde eben eins gewählt, zieht das andere mit um (M15) | Vorschlag aus dem Plan, ergänzt: Es geht nichts verloren |
+| D058 | Gespeichert wird der deutsche Name des Motivs. Die Sicherung bleibt Version 4, Icons kommen nur dazu (M15) | Lesbar in der Datei. Ältere Versionen von Regu können sie weiter einspielen, nur ohne Icons |
+| D059 | Eine Kategorie wird auf einer eigenen Seite geändert, "Speichern" gilt für Name, Icon und Farbe zusammen (M15) | Wie bei der Aufgabe. Das Blatt von M11 hätte für die Icons ein zweites Fenster gebraucht |
 
 ## D009: Temporärer Dev-Schlüssel
 

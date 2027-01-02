@@ -122,10 +122,10 @@ class SettingsTest {
         app.tap("Kategorien")
 
         app.tap("Hof")
-        app.see("Kategorie ändern")
+        app.see("Icon und Farbe")
         app.onNode(hasSetTextAction()).performTextReplacement("garten")
         app.see("Garten gibt es schon. Die beiden werden eine.")
-        app.tap("Übernehmen")
+        app.tap("Speichern")
         app.see("Hof heißt jetzt Garten")
         app.see("2 Aufgaben")
         app.tap("Rückgängig")

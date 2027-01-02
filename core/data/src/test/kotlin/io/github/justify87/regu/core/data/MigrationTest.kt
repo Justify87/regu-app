@@ -3,9 +3,16 @@ package io.github.justify87.regu.core.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.CategoryColor
+import io.github.justify87.regu.core.domain.CategoryLook
+import io.github.justify87.regu.core.domain.IconChoice
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Recurrence
+import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.Task
+import io.github.justify87.regu.core.domain.TaskInput
 import java.io.File
+import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -150,6 +157,33 @@ class MigrationTest {
         // Der Verlauf haengt weiter an der Aufgabe.
         repository.delete(400)
         assertEquals(emptyList<LocalDate>(), repository.history(400).first())
+        database.close()
+    }
+
+    @Test
+    fun `Aufgaben aus Version 6 bleiben gleich, danach lassen sich Icons speichern`() = runTest {
+        createDatabase(version = 6) {
+            execSQL(
+                "INSERT INTO tasks (id, title, category, note, dueOn, start, unit, every, weekdays, monthDays, months, counted) VALUES " +
+                    "(3, 'Bad', 'Haushalt', 'Mit Essig', 20020, 20006, 'WEEK', 2, 1, 0, 0, 0), (4, 'Ende', NULL, NULL, NULL, 20006, 'DAY', 1, 0, 0, 0, 0)",
+            )
+            execSQL("INSERT INTO completions (taskId, day, dueBefore) VALUES (3, 20006, 20006)")
+        }
+
+        val database = ReguDatabase.open(context)
+        val repository = RoomTaskRepository(database.taskDao(), KeptSettings())
+        val day = LocalDate::ofEpochDay
+        val (bath, ended) = repository.tasks.first()
+
+        assertEquals(Task(3, "Bad", Recurrence(day(20006), RepeatUnit.WEEK, 2, setOf(DayOfWeek.MONDAY)), day(20006), day(20020), "Haushalt", "Mit Essig"), bath)
+        assertEquals(null, ended.dueOn)
+        assertEquals(emptyMap<String, CategoryLook>(), repository.looks.first())
+
+        val look = CategoryLook(IconChoice("Besen"), CategoryColor.GREEN)
+        repository.update(3, TaskInput("Bad", rule = null, category = "Haushalt", icon = IconChoice("Dusche", IconStyle.CLEAR)))
+        repository.setCategory(listOf(4), "Haushalt", mapOf("Haushalt" to look))
+        assertEquals(IconChoice("Dusche", IconStyle.CLEAR), repository.tasks.first().first().icon)
+        assertEquals(mapOf("Haushalt" to look), repository.looks.first())
         database.close()
     }
 }

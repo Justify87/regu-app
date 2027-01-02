@@ -20,16 +20,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.feature.tasks.ApplyButton
 import io.github.justify87.regu.feature.tasks.ChoiceRow
 import io.github.justify87.regu.feature.tasks.ChoiceSheet
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.dayText
+import io.github.justify87.regu.feature.tasks.icons.AppIcons
+import io.github.justify87.regu.feature.tasks.icons.CategoryDisc
 import java.time.LocalDate
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
@@ -89,7 +89,7 @@ internal fun StartSheet(
 private const val MIN_CATEGORIES = 4
 
 @Composable
-internal fun CategorySheet(known: List<String>, category: String, onPick: (String) -> Unit, onClosed: () -> Unit) {
+internal fun CategorySheet(known: List<String>, icons: AppIcons, category: String, onPick: (String) -> Unit, onClosed: () -> Unit) {
     var adding by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(if (adding) R.string.tasks_category_name else R.string.tasks_category)
     ChoiceSheet(title, onClosed) { close ->
@@ -107,7 +107,7 @@ internal fun CategorySheet(known: List<String>, category: String, onPick: (Strin
         val own = (known + category).filter { it.isNotBlank() }.distinct()
         ChoiceRow(stringResource(R.string.tasks_category_none), selected = category.isBlank(), onClick = { pick("") })
         (own + common.filter { it !in own }.take((MIN_CATEGORIES - own.size).coerceAtLeast(0))).forEach { name ->
-            ChoiceRow(name, selected = name == category, onClick = { pick(name) })
+            ChoiceRow(name, selected = name == category, onClick = { pick(name) }, start = { CategoryDisc(icons.looks[name], icons.style, 36.dp) })
         }
         ChoiceRow(
             text = stringResource(R.string.tasks_category_name),
@@ -119,12 +119,12 @@ internal fun CategorySheet(known: List<String>, category: String, onPick: (Strin
     }
 }
 
-/** [below] steht zwischen Feld und Knopf und kennt den getippten Namen. */
+/** Das Feld für einen neuen Namen. */
 @Composable
-internal fun ColumnScope.CategoryNameField(name: String = "", onDone: (String) -> Unit, below: @Composable (typed: String) -> Unit = {}) {
+private fun ColumnScope.CategoryNameField(onDone: (String) -> Unit) {
     val focus = remember { FocusRequester() }
-    var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(name, TextRange(name.length))) }
-    val done: () -> Unit = { if (typed.text.isNotBlank()) onDone(typed.text.trim()) else focus.requestFocus() }
+    var typed by rememberSaveable { mutableStateOf("") }
+    val done: () -> Unit = { if (typed.isNotBlank()) onDone(typed.trim()) else focus.requestFocus() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     OutlinedTextField(
         value = typed,
@@ -137,6 +137,5 @@ internal fun ColumnScope.CategoryNameField(name: String = "", onDone: (String) -
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { done() }),
     )
-    below(typed.text)
     ApplyButton(done)
 }

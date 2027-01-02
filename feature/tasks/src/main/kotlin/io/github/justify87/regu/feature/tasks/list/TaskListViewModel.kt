@@ -6,8 +6,8 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import io.github.justify87.regu.core.domain.PlannedDay
 import io.github.justify87.regu.core.domain.AutoBackup
+import io.github.justify87.regu.core.domain.PlannedDay
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
@@ -17,6 +17,7 @@ import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.planFrom
 import io.github.justify87.regu.feature.tasks.LastStep
 import io.github.justify87.regu.feature.tasks.TaskUndo
+import io.github.justify87.regu.feature.tasks.icons.AppIcons
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -41,6 +42,7 @@ sealed interface TaskListUiState {
         val backupFailed: Boolean = false,
         /** Nur während einer Pause: der Tag, an dem es weitergeht. */
         val pausedUntil: LocalDate? = null,
+        val icons: AppIcons = AppIcons(),
     ) : TaskListUiState
 }
 
@@ -95,9 +97,12 @@ class TaskListViewModel(
                 lastStep = lastStep,
                 colors = settings.taskColors,
                 pausedUntil = settings.pauses.find { day in it }?.until,
+                icons = AppIcons(settings.iconStyle),
             )
         }.combine(autoBackup.state) { ready, backup ->
             ready.copy(backupFailed = backup.failed && !backup.failureSeen)
+        }.combine(repository.looks) { ready, looks ->
+            ready.copy(icons = ready.icons.copy(looks = looks))
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskListUiState.Loading)
 
     fun onAction(action: TaskListAction) {

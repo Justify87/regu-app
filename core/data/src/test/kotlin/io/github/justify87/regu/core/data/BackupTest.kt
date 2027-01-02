@@ -4,6 +4,10 @@ import android.content.Context
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.CategoryColor
+import io.github.justify87.regu.core.domain.CategoryLook
+import io.github.justify87.regu.core.domain.IconChoice
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
@@ -39,7 +43,7 @@ class BackupTest {
     @After fun close() = database.close()
 
     /** Alles außer den Kennungen, die beim Import neu vergeben werden. */
-    private suspend fun everything() = database.taskDao().allRecords()
+    private suspend fun everything() = database.taskDao().everything().tasks
 
     private suspend fun fill() {
         database.taskDao().insertRecord(record("Bad \"putzen\" 🛁", 10, today.minusDays(15), "Haushalt"))
@@ -154,6 +158,38 @@ class BackupTest {
         backup.export(uri)
 
         assertEquals(before, readTasks())
+    }
+
+    @Test
+    fun `Icons und Farben kommen beim Einspielen zurueck`() = runTest {
+        val look = CategoryLook(IconChoice("Besen", IconStyle.CLEAR), CategoryColor.VIOLET)
+        repository.add(input("Bad", 7, today, "Haushalt").copy(icon = IconChoice("Dusche")))
+        repository.add(input("Hund", 7, today, "Tiere").copy(icon = IconChoice("Hund", IconStyle.DUOTONE)))
+        repository.setCategory(emptyList(), null, mapOf("Haushalt" to look, "Weg" to look))
+        settings.change { it.copy(iconStyle = IconStyle.COLORFUL) }
+        val before = database.taskDao().everything()
+        assertEquals("ohne Aufgabe keine Kategorie", mapOf("Haushalt" to look), before.looks)
+        backup.export(uri)
+
+        // Eine andere Kategorie mit eigenem Icon bleibt beim Hinzufuegen, wie sie ist.
+        val own = look.copy(color = CategoryColor.PINK)
+        repository.setCategory(emptyList(), null, mapOf("Haushalt" to own))
+        backup.import(readAll(), replace = false)
+        assertEquals(own, repository.looks.first().getValue("Haushalt"))
+
+        backup.import(readAll(), replace = true)
+        assertEquals(before, database.taskDao().everything())
+        assertEquals(mapOf("Haushalt" to look), repository.looks.first())
+        assertEquals(IconStyle.COLORFUL, settings.current.value.iconStyle)
+    }
+
+    @Test
+    fun `unbekannte Stile und Farben aus einer neueren Version stoeren nicht`() {
+        val task = """{"title":"a","intervalDays":7,"completedOn":["2026-12-31"],"icon":{"motif":"Drache","style":"NEON"}}"""
+        val look = """{"name":"Haus","icon":{"motif":"Haus","style":"NEON"},"color":"GOLD"}"""
+        val content = BackupFormat.decode("""{"format":"regu-backup","version":4,"categories":[$look],"tasks":[$task]}""") as BackupContent.Tasks
+        assertEquals(IconChoice("Drache"), content.tasks.single().icon)
+        assertEquals(mapOf("Haus" to CategoryLook(IconChoice("Haus"), CategoryColor.BLUE)), content.looks)
     }
 
     @Test

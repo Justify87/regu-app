@@ -39,9 +39,17 @@ import io.github.justify87.regu.feature.tasks.RoundButton
 import io.github.justify87.regu.feature.tasks.colors.Strip
 import io.github.justify87.regu.feature.tasks.colors.label
 import io.github.justify87.regu.feature.tasks.colors.rememberTaskPaint
+import io.github.justify87.regu.feature.tasks.icons.label
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
-internal class SettingsLinks(val onPause: () -> Unit, val onColors: () -> Unit, val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
+internal class SettingsLinks(
+    val onPause: () -> Unit,
+    val onColors: () -> Unit,
+    val onIcons: () -> Unit,
+    val onCategories: () -> Unit,
+    val onAbout: () -> Unit,
+    val onBack: () -> Unit,
+)
 
 private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP }
 
@@ -93,6 +101,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         SettingLine(DesignR.drawable.ic_palette, stringResource(R.string.tasks_settings_color), stringResource(settings.color.label)) {
             open = Open.COLOR
         }
+        SettingLine(DesignR.drawable.ic_shapes, stringResource(R.string.tasks_icon_style), stringResource(settings.iconStyle.label), onClick = links.onIcons)
     }
     Group(stringResource(R.string.tasks_title)) {
         SwitchLine(

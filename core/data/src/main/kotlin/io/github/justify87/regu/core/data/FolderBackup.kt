@@ -103,8 +103,9 @@ internal class FolderBackup(
         val now = store.data.first()
         val folder = now[Folder] ?: return
         // Eine leere App soll keine gute Sicherung verdrängen.
-        val tasks = dao.allRecords().ifEmpty { return }
-        val text = BackupFormat.encode(tasks, settings.current.first())
+        val all = dao.everything()
+        if (all.tasks.isEmpty()) return
+        val text = BackupFormat.encode(all, settings.current.first())
         val print = text.fingerprint()
         if (print == now[Print] && now[Failed] != true) return
         val day = today.observe().first().toString()

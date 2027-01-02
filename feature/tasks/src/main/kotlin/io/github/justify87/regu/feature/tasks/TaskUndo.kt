@@ -3,6 +3,7 @@ package io.github.justify87.regu.feature.tasks
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import io.github.justify87.regu.core.domain.CategoryLook
 import io.github.justify87.regu.core.domain.DeletedTask
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskRepository
@@ -31,7 +32,13 @@ sealed interface LastStep {
     }
 
     /** Eine umbenannte, zusammengelegte oder mit [to] `null` entfernte Kategorie. */
-    data class Category(val taskIds: List<Long>, override val title: String, val to: String?) : LastStep
+    data class Category(
+        val taskIds: List<Long>,
+        override val title: String,
+        val to: String?,
+        /** Icon und Farbe von vorher, je Name. */
+        val looks: Map<String, CategoryLook?> = emptyMap(),
+    ) : LastStep
 
     /** [day] ist der nächste Termin, falls er sich geändert hat. */
     data class Saved(override val title: String, val day: LocalDate?, val category: String?, val isNew: Boolean) : LastStep
@@ -67,14 +74,27 @@ class TaskUndo(private val repository: TaskRepository, private val today: Today)
         _lastStep.value = LastStep.Deletion(deleted)
     }
 
-    /** Gibt es [to] schon, auch anders groß geschrieben, kommen die Aufgaben dort dazu. Mit `null` haben sie keine mehr. */
-    suspend fun changeCategory(from: String, to: String?) = withContext(NonCancellable) {
+    /**
+     * Gibt es [to] schon, auch anders groß geschrieben, kommen die Aufgaben dort dazu. Mit `null` haben sie keine mehr.
+     * [newLook] heißt: Icon oder Farbe wurden gerade selbst geändert, auf [look].
+     */
+    suspend fun changeCategory(from: String, to: String?, look: CategoryLook? = null, newLook: Boolean = false) = withContext(NonCancellable) {
         val tasks = repository.tasks.first()
-        val target = tasks.categories().find { it != from && it.equals(to, ignoreCase = true) } ?: to
+        val looks = repository.looks.first()
+        val others = tasks.categories() - from
+        val target = others.find { it.equals(to, ignoreCase = true) } ?: to
         val ids = tasks.filter { it.category == from }.map { it.id }
-        if (target == from || ids.isEmpty()) return@withContext
-        repository.setCategory(ids, target)
-        _lastStep.value = LastStep.Category(ids, from, target)
+        if (ids.isEmpty()) return@withContext
+        if (target == from) {
+            if (newLook) repository.setCategory(emptyList(), null, mapOf(from to look))
+            return@withContext
+        }
+        // Beim Zusammenlegen behält die andere ihr Icon, außer hier wurde eben eins gewählt. Hat sie keins, zieht dieses mit um.
+        val moved = if (newLook) look else looks[from]
+        val kept = look.takeIf { newLook } ?: looks[target].takeIf { target in others } ?: moved
+        val after = if (target == null) mapOf(from to null) else mapOf(from to null, target to kept)
+        repository.setCategory(ids, target, after)
+        _lastStep.value = LastStep.Category(ids, from, target, after.mapValues { (name, _) -> looks[name] })
     }
 
     fun announce(step: LastStep.Saved) {
@@ -87,7 +107,7 @@ class TaskUndo(private val repository: TaskRepository, private val today: Today)
             is LastStep.Completion -> repository.undo(step.completionId)
             is LastStep.Backfill -> repository.undo(step.completionId)
             is LastStep.Deletion -> repository.restore(step.task)
-            is LastStep.Category -> repository.setCategory(step.taskIds, step.title)
+            is LastStep.Category -> repository.setCategory(step.taskIds, step.title, step.looks)
             is LastStep.Saved -> Unit
         }
     }

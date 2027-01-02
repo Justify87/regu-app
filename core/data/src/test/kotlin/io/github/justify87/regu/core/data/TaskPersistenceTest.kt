@@ -2,6 +2,10 @@ package io.github.justify87.regu.core.data
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.CategoryColor
+import io.github.justify87.regu.core.domain.CategoryLook
+import io.github.justify87.regu.core.domain.IconChoice
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
@@ -98,6 +102,26 @@ class TaskPersistenceTest {
         assertEquals(thursday.plusDays(7), repository.tasks.first().single().dueOn)
         repository.undo(assertNotNullId(completion))
         assertEquals(before, repository.tasks.first())
+    }
+
+    @Test
+    fun `Icon und Farbe ueberstehen Neustart, Loeschen und Rueckgaengig`() = runTest {
+        val look = CategoryLook(IconChoice("Besen", IconStyle.DUOTONE), CategoryColor.PINK)
+        repository.add(input("Bad putzen", 7, today, "Haushalt").copy(icon = IconChoice("Dusche", IconStyle.COLORFUL)))
+        repository.setCategory(emptyList(), null, mapOf("Haushalt" to look))
+        val before = repository.tasks.first()
+        assertEquals(IconChoice("Dusche", IconStyle.COLORFUL), before.single().icon)
+        database.close()
+        database = ReguDatabase.open(context)
+        assertEquals(before, repository.tasks.first())
+
+        val deleted = repository.delete(before.single().id)!!
+        repository.restore(deleted)
+        assertEquals(before, repository.tasks.first())
+        assertEquals(mapOf("Haushalt" to look), repository.looks.first())
+
+        repository.update(before.single().id, TaskInput("Bad putzen", rule = null))
+        assertNull(repository.tasks.first().single().icon)
     }
 
     @Test

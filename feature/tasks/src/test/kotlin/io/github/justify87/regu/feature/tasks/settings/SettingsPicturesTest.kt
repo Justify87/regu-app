@@ -10,7 +10,7 @@ import org.junit.Test
 class SettingsPicturesTest(look: String) : PicturesTest(look) {
     private val settings = SettingsUiState.Ready(LocalDate.of(2027, 1, 1), UserSettings(), 3, listOf("Garten", "Haushalt"))
     private val categories = CategoriesUiState.Ready(settings.today, mapOf("Garten" to 1, "Haushalt" to 2), null)
-    private val links = SettingsLinks({}, {}, {}, {}, {})
+    private val links = SettingsLinks({}, {}, {}, {}, {}, {})
 
     @Test
     fun einstellungen() = show("einstellungen") { SettingsScreen(settings, {}, links) }
@@ -45,10 +45,7 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
     fun farbe() = show("farbe", open = "Farbe der App") { SettingsScreen(settings, {}, links) }
 
     @Test
-    fun kategorien() = show("kategorien") { CategoriesScreen(categories, {}, {}) }
-
-    @Test
-    fun kategorieAendern() = show("kategorie-aendern", open = "Garten") { CategoriesScreen(categories, {}, {}) }
+    fun kategorien() = show("kategorien") { CategoriesScreen(categories, {}, {}, {}) }
 
     @Test
     fun ueberRegu() = show("ueber-regu") { AboutScreen("0.1.0 (1)", {}, {}) }

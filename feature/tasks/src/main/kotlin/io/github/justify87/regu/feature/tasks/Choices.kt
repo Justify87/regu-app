@@ -78,9 +78,18 @@ internal fun ChoiceSheet(title: String, onClosed: () -> Unit, room: Dp? = null, 
     }
 }
 
-/** Gewählt: in der Farbe des Kopfes, mit Haken. [dot] zeigt davor eine Farbe, [below] steht erklärend darunter. */
+/** Gewählt: in der Farbe des Kopfes, mit Haken. [dot] zeigt davor eine Farbe, [start] etwas Eigenes, [below] steht erklärend darunter. */
 @Composable
-internal fun ChoiceRow(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, @DrawableRes icon: Int? = null, dot: Color? = null, below: String? = null) {
+internal fun ChoiceRow(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null,
+    dot: Color? = null,
+    below: String? = null,
+    start: (@Composable () -> Unit)? = null,
+) {
     val scheme = MaterialTheme.colorScheme
     Row(
         modifier = modifier
@@ -94,6 +103,7 @@ internal fun ChoiceRow(text: String, selected: Boolean, onClick: () -> Unit, mod
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (dot != null) Box(Modifier.size(32.dp).clip(CircleShape).background(dot))
+        start?.invoke()
         Column(Modifier.weight(1f)) {
             val color = if (selected) scheme.onPrimaryContainer else scheme.onSurface
             Text(text, style = if (selected) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge, color = color)

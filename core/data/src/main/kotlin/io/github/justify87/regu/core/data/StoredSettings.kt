@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.justify87.regu.core.domain.AppColor
 import io.github.justify87.regu.core.domain.Brightness
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.core.domain.UserSettings.Companion.DAYS_AHEAD
@@ -24,6 +25,7 @@ private val ColorName = stringPreferencesKey("color")
 private val ReadNames = booleanPreferencesKey("readNames")
 private val Pauses = stringPreferencesKey("pauses")
 private val DayStartsAt = intPreferencesKey("dayStartsAt")
+private val IconStyleName = stringPreferencesKey("iconStyle")
 
 private val Default = UserSettings()
 
@@ -44,6 +46,7 @@ internal fun MutablePreferences.store(new: UserSettings) {
     store(new.taskColors)
     this[Pauses] = new.pauses.asText()
     this[DayStartsAt] = new.dayStartsAt.coerceIn(DAY_STARTS)
+    this[IconStyleName] = new.iconStyle.name
 }
 
 /** Was fehlt oder aus einer neueren Version stammt, bekommt die Voreinstellung. */
@@ -56,4 +59,5 @@ internal fun Preferences.toSettings() = UserSettings(
     taskColors = toColors(),
     pauses = this[Pauses]?.toPauses() ?: Default.pauses,
     dayStartsAt = (this[DayStartsAt] ?: Default.dayStartsAt).coerceIn(DAY_STARTS),
+    iconStyle = IconStyle.entries.find { it.name == this[IconStyleName] } ?: Default.iconStyle,
 )

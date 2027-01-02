@@ -1,12 +1,6 @@
 package io.github.justify87.regu.feature.tasks.edit
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
@@ -33,18 +27,26 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import io.github.justify87.regu.core.designsystem.RegisterColors
+import io.github.justify87.regu.core.domain.IconChoice
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.firstDue
 import io.github.justify87.regu.feature.tasks.BarIcon
 import io.github.justify87.regu.feature.tasks.Calendar
+import io.github.justify87.regu.feature.tasks.IconCircle
 import io.github.justify87.regu.feature.tasks.MainButton
+import io.github.justify87.regu.feature.tasks.PageSwitch
 import io.github.justify87.regu.feature.tasks.PaperPage
 import io.github.justify87.regu.feature.tasks.R
+import io.github.justify87.regu.feature.tasks.icons.AppIcons
+import io.github.justify87.regu.feature.tasks.icons.CategoryDisc
+import io.github.justify87.regu.feature.tasks.icons.IconPickerPage
+import io.github.justify87.regu.feature.tasks.icons.TaskIcon
+import io.github.justify87.regu.feature.tasks.icons.label
 import java.time.LocalDate
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
@@ -83,6 +85,7 @@ internal fun EditTaskScreen(
     var askDiscard by rememberSaveable { mutableStateOf(false) }
     // "Mehr Möglichkeiten" ändert erst beim Übernehmen etwas.
     var draft by rememberSaveable { mutableStateOf<ScheduleForm?>(null) }
+    var pickingIcon by rememberSaveable { mutableStateOf(false) }
     var draftPart by rememberSaveable { mutableStateOf<MorePart?>(null) }
     val focus = LocalFocusManager.current
 
@@ -108,18 +111,9 @@ internal fun EditTaskScreen(
     BackHandler(enabled = changed) { askDiscard = true }
     val scroll = rememberScrollState()
     val focusedOnce = rememberSaveable { mutableStateOf(!isNew) }
-    val motion = MaterialTheme.motionScheme
-    AnimatedContent(
-        targetState = draft != null,
-        transitionSpec = {
-            val side = if (targetState) 1 else -1
-            fadeIn(motion.defaultEffectsSpec()) + slideInHorizontally(motion.defaultSpatialSpec<IntOffset>()) { side * it / 4 } togetherWith
-                fadeOut(motion.defaultEffectsSpec()) + slideOutHorizontally(motion.defaultSpatialSpec<IntOffset>()) { -side * it / 4 }
-        },
-        label = "Seite",
-    ) { more ->
-        if (more) {
-            MorePage(
+    PageSwitch(if (pickingIcon) Page.ICON else if (draft != null) Page.MORE else Page.MAIN) { page ->
+        when (page) {
+            Page.MORE -> MorePage(
                 schedule = draft ?: form.schedule,
                 part = draftPart,
                 onPart = { draftPart = it },
@@ -130,8 +124,8 @@ internal fun EditTaskScreen(
                 },
                 onBack = { draft = null },
             )
-        } else {
-            PaperPage(
+            Page.ICON -> IconPickerPage(form.title, form.icon, state.icons.style, { form = form.copy(icon = it) }, onDone = { pickingIcon = false })
+            Page.MAIN -> PaperPage(
                 name = stringResource(if (isNew) R.string.tasks_new else R.string.tasks_edit),
                 bar = {
                     BarIcon(DesignR.drawable.ic_close, stringResource(R.string.tasks_close)) {
@@ -161,7 +155,7 @@ internal fun EditTaskScreen(
                             } else if (sameRule || plan?.next != null) {
                                 val input = form.settled()
                                 focus.clearFocus()
-                                onAction(EditTaskAction.Save(TaskInput(input.title, plan?.rule.takeIf { !sameRule }, input.category, input.note)))
+                                onAction(EditTaskAction.Save(TaskInput(input.title, plan?.rule.takeIf { !sameRule }, input.category, input.note, input.icon)))
                             }
                         },
                     )
@@ -172,6 +166,7 @@ internal fun EditTaskScreen(
                     form = form,
                     plan = plan,
                     categories = state.categories,
+                    icons = state.icons,
                     isNew = isNew,
                     onNote = { form = form.copy(note = it) },
                     choose = choose,
@@ -179,6 +174,10 @@ internal fun EditTaskScreen(
                         choose { it }
                         draftPart = part
                         draft = form.schedule
+                    },
+                    onIcon = {
+                        choose { it }
+                        pickingIcon = true
                     },
                     onOpenHistory = onOpenHistory,
                 )
@@ -195,6 +194,9 @@ internal fun EditTaskScreen(
         )
     }
 }
+
+/** In der Reihenfolge, in der sie aufgehen. */
+private enum class Page { MAIN, ICON, MORE }
 
 /** Eine Regel und ihr nächster Termin. Ohne [next] kommt keiner mehr. */
 internal data class Plan(val rule: Recurrence, val next: LocalDate?)
@@ -260,10 +262,12 @@ private fun Details(
     form: TaskForm,
     plan: Plan?,
     categories: List<String>,
+    icons: AppIcons,
     isNew: Boolean,
     onNote: (String) -> Unit,
     choose: ((TaskForm) -> TaskForm) -> Unit,
     onMore: (MorePart?) -> Unit,
+    onIcon: () -> Unit,
     onOpenHistory: () -> Unit,
 ) {
     val schedule = form.schedule
@@ -306,7 +310,9 @@ private fun Details(
         text = form.category.ifBlank { stringResource(R.string.tasks_category) },
         filled = form.category.isNotBlank(),
         onClick = { open(Sheet.CATEGORY) },
+        start = { if (form.category.isBlank()) IconCircle(DesignR.drawable.ic_label, filled = false) else CategoryDisc(icons.looks[form.category], icons.style) },
     )
+    IconLine(form.icon, icons.style, onIcon)
     NoteLine(DesignR.drawable.ic_note, form.note, stringResource(R.string.tasks_note_label), onNote)
     val extras = extrasText(schedule)
     InfoLine(
@@ -331,7 +337,7 @@ private fun Details(
             },
             onClosed = closed,
         )
-        Sheet.CATEGORY -> CategorySheet(categories, form.category, onPick = { name -> choose { it.copy(category = name) } }, closed)
+        Sheet.CATEGORY -> CategorySheet(categories, icons, form.category, onPick = { name -> choose { it.copy(category = name) } }, closed)
         null -> Unit
     }
     if (showCalendar) {
@@ -348,8 +354,21 @@ private fun Details(
     }
 }
 
+/** Zeigt das Icon so, wie es auf der Aufgabe steht. */
 @Composable
-private fun DiscardDialog(onDiscard: () -> Unit, onKeep: () -> Unit) {
+private fun IconLine(icon: IconChoice?, style: IconStyle, onClick: () -> Unit) {
+    val motif = icon?.known
+    InfoLine(
+        icon = DesignR.drawable.ic_shapes,
+        text = motif?.label ?: stringResource(R.string.tasks_icon),
+        filled = motif != null,
+        onClick = onClick,
+        start = { if (motif == null) IconCircle(DesignR.drawable.ic_shapes, filled = false) else IconCircle { TaskIcon(icon, style, it) } },
+    )
+}
+
+@Composable
+internal fun DiscardDialog(onDiscard: () -> Unit, onKeep: () -> Unit) {
     AlertDialog(
         onDismissRequest = onKeep,
         title = { Text(stringResource(R.string.tasks_discard_title), style = MaterialTheme.typography.titleLarge) },

@@ -15,13 +15,13 @@ private const val MAX_BYTES = 10 * 1024 * 1024
 
 internal class FileBackup(private val dao: TaskDao, private val settings: Settings, private val files: ContentResolver) : Backup {
     override suspend fun export(file: String): Int? = withContext(Dispatchers.IO) {
-        val tasks = dao.allRecords()
-        val text = BackupFormat.encode(tasks, settings.current.first())
+        val all = dao.everything()
+        val text = BackupFormat.encode(all, settings.current.first())
         attempt {
             // "wt" kürzt eine vorhandene, längere Datei. Sonst bliebe hinten alter Inhalt stehen.
             val stream = files.openOutputStream(Uri.parse(file), "wt") ?: throw IOException("Keine Datei")
             stream.use { it.write(text.toByteArray()) }
-            tasks.size
+            all.tasks.size
         }
     }
 
@@ -33,7 +33,7 @@ internal class FileBackup(private val dao: TaskDao, private val settings: Settin
 
     override suspend fun import(content: BackupContent.Tasks, replace: Boolean) {
         val wasEmpty = dao.allTasks().isEmpty()
-        dao.importRecords(content.tasks, replace)
+        dao.importAll(Everything(content.tasks, content.looks), replace)
         val restored = content.settings
         if (restored != null && (replace || wasEmpty)) settings.change { restored }
     }

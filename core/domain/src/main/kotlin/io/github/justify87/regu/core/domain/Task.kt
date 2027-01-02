@@ -14,6 +14,7 @@ data class Task(
     val dueOn: LocalDate?,
     val category: String? = null,
     val note: String? = null,
+    val icon: IconChoice? = null,
 ) {
     /** Liegt die Erledigung nach einem Zeitzonenwechsel "morgen", zählt sie als heute. */
     fun isDoneOn(today: LocalDate): Boolean = lastDone != null && lastDone >= today
@@ -25,6 +26,7 @@ data class TaskInput(
     val rule: Recurrence?,
     val category: String? = null,
     val note: String? = null,
+    val icon: IconChoice? = null,
 )
 
 /** Eine Aufgabe mit ihrem ganzen Verlauf, zum Wiederherstellen und für die Sicherung. */
@@ -35,6 +37,7 @@ data class TaskRecord(
     val dueOn: LocalDate?,
     val history: List<LocalDate>,
     val note: String? = null,
+    val icon: IconChoice? = null,
 )
 
 /** Eine gelöschte Aufgabe. Behält ihre Kennung, damit das Rückgängig nichts verändert. */

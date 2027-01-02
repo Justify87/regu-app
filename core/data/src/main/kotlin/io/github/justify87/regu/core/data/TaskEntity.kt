@@ -5,6 +5,10 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
+import io.github.justify87.regu.core.domain.CategoryColor
+import io.github.justify87.regu.core.domain.CategoryLook
+import io.github.justify87.regu.core.domain.IconChoice
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.Task
@@ -21,7 +25,14 @@ internal data class TaskEntity(
     /** Nächster offener Termin, Tage seit 1970. `null`, wenn die Wiederholung zu Ende ist. */
     val dueOn: Long?,
     @Embedded val rule: RuleColumns,
+    /** Siehe [icon]. */
+    val motif: String? = null,
+    val iconStyle: String? = null,
 )
+
+/** Icon und Farbe einer Kategorie, verbunden nur über den Namen. Was es heißt, wenn es fehlt, steht bei [CategoryLook]. */
+@Entity(tableName = "categories")
+internal data class CategoryEntity(@PrimaryKey val name: String, val motif: String, val iconStyle: String?, val color: String)
 
 /** Eine [Recurrence] in Spalten. In den Mengen steht je ein Bit für einen Tag oder Monat, das kleinste für den ersten. */
 internal data class RuleColumns(
@@ -67,6 +78,19 @@ internal fun TaskWithLastDay.toDomain() = Task(
     dueOn = task.dueOn?.let(LocalDate::ofEpochDay),
     category = task.category,
     note = task.note,
+    icon = task.icon(),
+)
+
+internal fun TaskEntity.icon(): IconChoice? = motif?.let { iconOf(it, iconStyle) }
+
+/** Ein Stil aus einer neueren Version wird zum Stil der App. */
+internal fun iconOf(motif: String, style: String?) = IconChoice(motif, IconStyle.entries.find { it.name == style })
+
+internal fun CategoryEntity.toDomain() = lookOf(motif, iconStyle, color)
+
+internal fun lookOf(motif: String, style: String?, color: String?) = CategoryLook(
+    icon = iconOf(motif, style),
+    color = CategoryColor.entries.find { it.name == color } ?: CategoryColor.BLUE,
 )
 
 internal fun RuleColumns.toDomain() = Recurrence(
