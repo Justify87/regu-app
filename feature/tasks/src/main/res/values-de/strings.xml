@@ -154,6 +154,14 @@
     <string name="tasks_category_removed">%s entfernt</string>
     <string name="tasks_test_mode">Testmodus</string>
     <string name="tasks_test_mode_explain">Zeigt Beispielaufgaben zum Ausprobieren. Deine eigenen Aufgaben sind so lange ausgeblendet und bleiben, wie sie sind.</string>
+    <string name="tasks_test_mode_card">Testmodus, heute ist %s</string>
+    <string name="tasks_test_today">Heute ist</string>
+    <string name="tasks_test_today_real">Echtes Datum</string>
+    <string name="tasks_test_today_day">1 Tag weiter</string>
+    <string name="tasks_test_today_week">1 Woche weiter</string>
+    <string name="tasks_test_today_month">1 Monat weiter</string>
+    <string name="tasks_test_today_back">Zurück zum echten Datum</string>
+    <string name="tasks_test_today_back_explain">Was du an späteren Tagen erledigt hast, ist dann wieder offen</string>
     <string name="tasks_about">Über Regu</string>
     <string name="tasks_about_version">Version</string>
     <string name="tasks_about_data">Deine Daten</string>

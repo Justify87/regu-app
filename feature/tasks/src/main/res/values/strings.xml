@@ -154,6 +154,14 @@
     <string name="tasks_category_removed">%s removed</string>
     <string name="tasks_test_mode">Test mode</string>
     <string name="tasks_test_mode_explain">Shows sample tasks to try things out. Your own tasks are hidden in the meantime and stay as they are.</string>
+    <string name="tasks_test_mode_card">Test mode, today is %s</string>
+    <string name="tasks_test_today">Today is</string>
+    <string name="tasks_test_today_real">Real date</string>
+    <string name="tasks_test_today_day">1 day ahead</string>
+    <string name="tasks_test_today_week">1 week ahead</string>
+    <string name="tasks_test_today_month">1 month ahead</string>
+    <string name="tasks_test_today_back">Back to the real date</string>
+    <string name="tasks_test_today_back_explain">Anything you completed on later days will be open again</string>
     <string name="tasks_about">About Regu</string>
     <string name="tasks_about_version">Version</string>
     <string name="tasks_about_data">Your data</string>

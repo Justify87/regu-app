@@ -17,6 +17,7 @@ import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.UserSettings
 import java.io.File
 import java.time.LocalDate
+import java.time.Period
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -55,16 +56,17 @@ class TestModeTest {
     /** Die App von einem Start bis zum Beenden. */
     private inner class Running(val scope: CoroutineScope) {
         private fun preferences(name: String) = PreferenceDataStoreFactory.create(scope = scope) { File(folder.root, "$name.preferences_pb") }
-        private val store = preferences("testmode")
+        private val kept = TestModeStore(preferences("testmode"))
         val stocks = Stocks(
             real = Stock(context, ReguDatabase.open(context), StoredSettings(preferences("settings"))),
             test = Stock(context, ReguDatabase.open(context, "regu-test.db"), StoredSettings(preferences("settings-test"))),
-            testMode = store.testModeOn(),
+            testMode = kept.on,
         )
         val tasks = CurrentTasks(stocks)
         val settings = CurrentSettings(stocks)
         val backup = CurrentBackup(stocks)
-        val testMode = StoredTestMode(store, stocks, autoBackup, Today { flowOf(day) }, german = { true })
+        val testMode = StoredTestMode(kept, stocks, autoBackup, Today { flowOf(day) }, german = { true })
+        val today = SystemToday(context, settings, kept.daysAhead) { day.atTime(12, 0) }
 
         suspend fun titles() = tasks.tasks.first().map { it.title }
 
@@ -107,7 +109,7 @@ class TestModeTest {
             settings.change { it.copy(brightness = Brightness.DARK, daysAhead = 9, pauses = listOf(Pause(day, day.plusDays(3)))) }
         }
         run {
-            assertTrue(testMode.on.first())
+            assertTrue(testMode.state.first().on)
             assertTrue("Im Test angelegt" in titles())
             assertEquals(9, settings.current.first().daysAhead)
             assertEquals(before, real())
@@ -152,6 +154,45 @@ class TestModeTest {
             testMode.turnOn()
             assertEquals(24, titles().size)
             assertFalse("Im Test angelegt" in titles())
+        }
+    }
+
+    @Test
+    fun `der vorgestellte Tag uebersteht den Neustart und endet mit dem Testmodus`() = runTest {
+        run {
+            testMode.skip(Period.ofDays(1)) // ohne Testmodus geschieht nichts
+            assertEquals(day, today.observe().first())
+            testMode.turnOn()
+            testMode.skip(Period.ofMonths(1))
+            testMode.skip(Period.ofDays(1))
+        }
+        run {
+            assertEquals(LocalDate.of(2027, 2, 3), today.observe().first())
+            testMode.turnOff()
+            assertEquals(day, today.observe().first())
+            testMode.turnOn()
+            assertEquals(day, today.observe().first())
+        }
+    }
+
+    @Test
+    fun `zurueck zum echten Datum ist wieder offen, was danach erledigt wurde`() = runTest {
+        run {
+            testMode.turnOn()
+            val all = tasks.tasks.first()
+            tasks.complete(all[0].id, day) // heute, das bleibt
+            suspend fun everything() = stocks.test.database.taskDao().everything()
+            val before = everything()
+
+            repeat(3) {
+                testMode.skip(Period.ofWeeks(1))
+                // Beendetes bietet die Liste nicht zum Abhaken an.
+                tasks.tasks.first().filter { it.dueOn != null }.forEach { tasks.complete(it.id, today.observe().first()) }
+            }
+            testMode.backToRealDay()
+
+            assertEquals(day, today.observe().first())
+            assertEquals(before, everything())
         }
     }
 }

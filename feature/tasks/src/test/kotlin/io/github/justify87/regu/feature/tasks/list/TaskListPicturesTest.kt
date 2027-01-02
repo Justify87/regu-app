@@ -11,6 +11,7 @@ import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.Shade
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
+import io.github.justify87.regu.core.domain.TestModeState
 import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.planFrom
 import io.github.justify87.regu.core.domain.sampleTasks
@@ -89,11 +90,18 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
     fun listeOhneFarbe() = show("liste-aus", TaskColors(place = ColorPlace.OFF))
 
     @Test
-    fun listeTestmodus() = show("liste-testmodus") {
+    fun listeTestmodus() = testMode("liste-testmodus", daysAhead = 0)
+
+    /** Die Aufgaben vom 1. Januar, angesehen eine Woche später. */
+    @Test
+    fun listeVorgestellt() = testMode("liste-vorgestellt", daysAhead = 7)
+
+    private fun testMode(name: String, daysAhead: Long) = show(name) {
+        val day = today.plusDays(daysAhead)
         val samples = sampleTasks(today, german = true)
         val tasks = samples.tasks.mapIndexed { id, it -> Task(id.toLong(), it.title, it.rule, it.history.maxOrNull(), it.dueOn, it.category, it.note, it.icon) }
         val state = TaskListUiState.Ready(
-            today, tasks.planFrom(today, daysAhead = 5), true, tasks.categories(), icons = AppIcons(looks = samples.looks), testMode = true,
+            day, tasks.planFrom(day, daysAhead = 5), true, tasks.categories(), icons = AppIcons(looks = samples.looks), testMode = TestModeState(true, daysAhead),
         )
         TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}, {}))
     }

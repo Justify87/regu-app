@@ -143,7 +143,7 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
             Column {
                 if (page == 0) {
                     val place = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal = 12.dp).padding(top = 12.dp)
-                    if (state.testMode) TestModeCard(links.onTestMode, place)
+                    if (state.testMode.on) TestModeCard(state.testMode.daysAhead, state.today, links.onTestMode, place)
                     if (state.pausedUntil != null) PauseCard(state.pausedUntil, state.today, links.onPause, place)
                 }
                 if (tasks.isEmpty()) {

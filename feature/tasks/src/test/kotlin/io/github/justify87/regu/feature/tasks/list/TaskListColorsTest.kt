@@ -8,11 +8,13 @@ import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.TestMode
+import io.github.justify87.regu.core.domain.TestModeState
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.feature.tasks.CategoryRepository
 import io.github.justify87.regu.feature.tasks.TaskUndo
 import java.time.LocalDate
+import java.time.Period
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,9 +60,11 @@ class TaskListColorsTest {
             override suspend fun failureSeen() = Unit
         }
         val noTestMode = object : TestMode {
-            override val on = flowOf(false)
+            override val state = flowOf(TestModeState())
             override suspend fun turnOn() = Unit
             override suspend fun turnOff() = Unit
+            override suspend fun skip(step: Period) = Unit
+            override suspend fun backToRealDay() = Unit
         }
         val model = TaskListViewModel(repository, today, settings, TaskUndo(repository, today), noBackup, noTestMode)
         backgroundScope.launch(dispatcher) { model.uiState.collect {} }

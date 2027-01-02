@@ -97,6 +97,9 @@ internal interface TaskDao {
     @Query("SELECT * FROM completions WHERE taskId = :taskId AND day = :day")
     suspend fun completionOn(taskId: Long, day: Long): CompletionEntity?
 
+    @Query("SELECT * FROM completions WHERE day > :day ORDER BY day DESC")
+    suspend fun completionsAfter(day: Long): List<CompletionEntity>
+
     @Query("DELETE FROM completions WHERE id = :id")
     suspend fun deleteCompletion(id: Long)
 
@@ -136,6 +139,10 @@ internal interface TaskDao {
         if (before != null) setDue(task.id, before)
         deleteCompletion(completion.id)
     }
+
+    /** Der jüngste Tag zuerst, damit am Ende der Termin vor dem ältesten gilt. */
+    @Transaction
+    suspend fun takeBackAfter(day: Long) = completionsAfter(day).forEach { takeBack(it) }
 
     private fun TaskEntity.dueBefore(): Long? {
         val next = dueOn ?: rule.until?.plus(1) ?: return null

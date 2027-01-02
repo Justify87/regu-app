@@ -2,6 +2,7 @@ package io.github.justify87.regu.feature.tasks.settings
 
 import io.github.justify87.regu.core.domain.AutoBackupState
 import io.github.justify87.regu.core.domain.Pause
+import io.github.justify87.regu.core.domain.TestModeState
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.feature.tasks.PicturesTest
 import java.time.LocalDate
@@ -52,6 +53,11 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
 
     @Test
     fun testmodus() = show("testmodus", scrollTo = "Testmodus") {
-        SettingsScreen(settings.copy(testMode = true, auto = AutoBackupState("Dokumente", settings.today)), {}, links)
+        SettingsScreen(settings.copy(testMode = TestModeState(on = true), auto = AutoBackupState("Dokumente", settings.today)), {}, links)
+    }
+
+    @Test
+    fun heuteIst() = show("heute-ist", open = "Heute ist") {
+        SettingsScreen(settings.copy(today = settings.today.plusDays(7), testMode = TestModeState(on = true, daysAhead = 7)), {}, links)
     }
 }

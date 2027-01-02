@@ -31,7 +31,7 @@ object DataBindings {
     internal fun provideStocks(context: Context, testMode: TestModeStore): Stocks = Stocks(
         real = Stock(context, ReguDatabase.open(context), StoredSettings(context.preferences("settings"))),
         test = Stock(context, ReguDatabase.open(context, "regu-test.db"), StoredSettings(context.preferences("settings-test"))),
-        testMode = testMode.store.testModeOn(),
+        testMode = testMode.on,
     )
 
     @Provides
@@ -64,7 +64,7 @@ object DataBindings {
     @Provides
     @SingleIn(AppScope::class)
     internal fun provideTestMode(testMode: TestModeStore, stocks: Stocks, autoBackup: AutoBackup, context: Context): TestMode = StoredTestMode(
-        store = testMode.store,
+        kept = testMode,
         stocks = stocks,
         autoBackup = autoBackup,
         today = SystemToday(context, stocks.real.settings),
@@ -73,5 +73,6 @@ object DataBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun provideToday(context: Context, settings: Settings): Today = SystemToday(context, settings)
+    internal fun provideToday(context: Context, settings: Settings, testMode: TestModeStore): Today =
+        SystemToday(context, settings, testMode.daysAhead)
 }

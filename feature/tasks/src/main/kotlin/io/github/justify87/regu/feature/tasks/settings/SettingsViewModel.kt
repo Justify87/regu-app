@@ -13,11 +13,13 @@ import io.github.justify87.regu.core.domain.BackupContent
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.TestMode
+import io.github.justify87.regu.core.domain.TestModeState
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.feature.tasks.TaskUndo
 import java.time.LocalDate
+import java.time.Period
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -40,7 +42,7 @@ sealed interface SettingsUiState {
         val pendingImport: BackupContent.Tasks? = null,
         val notice: BackupNotice? = null,
         val auto: AutoBackupState = AutoBackupState(),
-        val testMode: Boolean = false,
+        val testMode: TestModeState = TestModeState(),
     ) : SettingsUiState
 }
 
@@ -79,6 +81,10 @@ sealed interface SettingsAction {
     data object StopAutoBackup : SettingsAction
 
     data class UseTestMode(val on: Boolean) : SettingsAction
+
+    data class Skip(val step: Period) : SettingsAction
+
+    data object BackToRealDay : SettingsAction
 }
 
 @Inject
@@ -100,7 +106,7 @@ class SettingsViewModel(
     val uiState: StateFlow<SettingsUiState> =
         combine(repository.tasks, today.observe(), settings.current, local, autoBackup.state) { tasks, day, settings, local, auto ->
             SettingsUiState.Ready(day, settings, tasks.size, tasks.categories(), local.pendingImport, local.notice, auto)
-        }.combine(testMode.on) { ready, on -> ready.copy(testMode = on) }
+        }.combine(testMode.state) { ready, test -> ready.copy(testMode = test) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState.Loading)
 
     fun onAction(action: SettingsAction) {
@@ -115,13 +121,15 @@ class SettingsViewModel(
                 if (!autoBackup.use(action.folder)) notify(BackupNotice.FolderRefused)
             }
             SettingsAction.StopAutoBackup -> viewModelScope.launch { autoBackup.stop() }
-            is SettingsAction.UseTestMode -> viewModelScope.launch { useTestMode(action.on) }
+            is SettingsAction.UseTestMode -> viewModelScope.launch { switch { if (action.on) testMode.turnOn() else testMode.turnOff() } }
+            is SettingsAction.Skip -> viewModelScope.launch { testMode.skip(action.step) }
+            SettingsAction.BackToRealDay -> viewModelScope.launch { switch { testMode.backToRealDay() } }
         }
     }
 
-    /** Das offene Rückgängig gehörte zum anderen Bestand. Schließt sich die Seite, geht es trotzdem zu Ende. */
-    private suspend fun useTestMode(on: Boolean) = withContext(NonCancellable) {
-        if (on) testMode.turnOn() else testMode.turnOff()
+    /** Das offene Rückgängig passt danach nicht mehr. Schließt sich die Seite, geht es trotzdem zu Ende. */
+    private suspend fun switch(change: suspend () -> Unit) = withContext(NonCancellable) {
+        change()
         undo.clear()
     }
 

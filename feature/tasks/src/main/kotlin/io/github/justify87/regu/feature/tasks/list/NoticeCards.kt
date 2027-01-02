@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.core.designsystem.R as DesignR
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.label
+import io.github.justify87.regu.feature.tasks.skippedText
 import java.time.LocalDate
 
 /** Erklärt, warum gerade nichts Farbe hat. */
@@ -33,11 +34,11 @@ internal fun PauseCard(until: LocalDate, today: LocalDate, onClick: () -> Unit, 
     modifier = modifier,
 )
 
-/** Erklärt, wo die eigenen Aufgaben sind. */
+/** Erklärt, wo die eigenen Aufgaben sind, und welcher Tag gilt, wenn er vorgestellt ist. */
 @Composable
-internal fun TestModeCard(onClick: () -> Unit, modifier: Modifier = Modifier) = NoticeCard(
+internal fun TestModeCard(daysAhead: Long, today: LocalDate, onClick: () -> Unit, modifier: Modifier = Modifier) = NoticeCard(
     icon = DesignR.drawable.ic_test,
-    text = stringResource(R.string.tasks_test_mode),
+    text = if (daysAhead == 0L) stringResource(R.string.tasks_test_mode) else stringResource(R.string.tasks_test_mode_card, skippedText(today, daysAhead)),
     opens = stringResource(R.string.tasks_settings),
     onClick = onClick,
     modifier = modifier,

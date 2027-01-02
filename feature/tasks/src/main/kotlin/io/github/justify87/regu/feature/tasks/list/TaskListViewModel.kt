@@ -13,6 +13,7 @@ import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.TestMode
+import io.github.justify87.regu.core.domain.TestModeState
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.planFrom
@@ -45,7 +46,7 @@ sealed interface TaskListUiState {
         val pausedUntil: LocalDate? = null,
         val icons: AppIcons = AppIcons(),
         /** Zu sehen sind Beispielaufgaben, nicht die eigenen. */
-        val testMode: Boolean = false,
+        val testMode: TestModeState = TestModeState(),
     ) : TaskListUiState
 }
 
@@ -107,9 +108,9 @@ class TaskListViewModel(
             ready.copy(backupFailed = backup.failed && !backup.failureSeen)
         }.combine(repository.looks) { ready, looks ->
             ready.copy(icons = ready.icons.copy(looks = looks))
-        }.combine(testMode.on) { ready, on ->
+        }.combine(testMode.state) { ready, test ->
             // Die automatische Sicherung ruht so lange, ihr Fehler meldet sich danach.
-            ready.copy(testMode = on, backupFailed = ready.backupFailed && !on)
+            ready.copy(testMode = test, backupFailed = ready.backupFailed && !test.on)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskListUiState.Loading)
 
     fun onAction(action: TaskListAction) {

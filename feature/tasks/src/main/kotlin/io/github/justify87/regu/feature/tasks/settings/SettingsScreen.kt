@@ -53,7 +53,7 @@ internal class SettingsLinks(
     val onBack: () -> Unit,
 )
 
-private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP }
+private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP, TODAY }
 
 @Composable
 internal fun SettingsRoute(links: SettingsLinks, atTestMode: Boolean, viewModel: SettingsViewModel = metroViewModel()) {
@@ -120,15 +120,18 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         }
     }
     Group(stringResource(R.string.tasks_settings_backup_title)) {
-        val auto = if (state.testMode) stringResource(R.string.tasks_auto_backup_resting) else state.auto.text(state.today)
-        SettingLine(DesignR.drawable.ic_folder, stringResource(R.string.tasks_auto_backup), auto, enabled = !state.testMode) { open = Open.AUTO_BACKUP }
-        val backup = rememberBackupFiles(if (state.testMode) "regu-test-${state.today}" else "regu-${state.today}", onAction)
+        val auto = if (state.testMode.on) stringResource(R.string.tasks_auto_backup_resting) else state.auto.text(state.today)
+        SettingLine(DesignR.drawable.ic_folder, stringResource(R.string.tasks_auto_backup), auto, enabled = !state.testMode.on) { open = Open.AUTO_BACKUP }
+        val backup = rememberBackupFiles(if (state.testMode.on) "regu-test-${state.today}" else "regu-${state.today}", onAction)
         SettingLine(DesignR.drawable.ic_save, stringResource(R.string.tasks_backup_create), enabled = state.taskCount > 0, onClick = backup.create)
         SettingLine(DesignR.drawable.ic_restore, stringResource(R.string.tasks_backup_restore), onClick = backup.restore)
     }
     Group {
-        SwitchLine(DesignR.drawable.ic_test, stringResource(R.string.tasks_test_mode), state.testMode, stringResource(R.string.tasks_test_mode_explain)) {
+        SwitchLine(DesignR.drawable.ic_test, stringResource(R.string.tasks_test_mode), state.testMode.on, stringResource(R.string.tasks_test_mode_explain)) {
             onAction(SettingsAction.UseTestMode(it))
+        }
+        if (state.testMode.on) {
+            SettingLine(DesignR.drawable.ic_calendar, stringResource(R.string.tasks_test_today), todayText(state.today, state.testMode.daysAhead)) { open = Open.TODAY }
         }
     }
     Group { SettingLine(DesignR.drawable.ic_info, stringResource(R.string.tasks_about), onClick = links.onAbout) }
@@ -137,6 +140,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         Open.BRIGHTNESS -> BrightnessSheet(settings.brightness, { new -> change { it.copy(brightness = new) } }, onClosed = { open = null })
         Open.COLOR -> ColorSheet(settings.color, { new -> change { it.copy(color = new) } }, onClosed = { open = null })
         Open.AUTO_BACKUP -> AutoBackupSheet(state.auto, onAction, onClosed = { open = null })
+        Open.TODAY -> TodaySheet(state.today, state.testMode.daysAhead, onAction, onClosed = { open = null })
         null -> Unit
     }
 }

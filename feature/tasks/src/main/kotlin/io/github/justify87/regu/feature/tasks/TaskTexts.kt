@@ -37,6 +37,10 @@ internal fun dayText(day: LocalDate, today: LocalDate): String = when (day) {
     else -> day.label("EEEEdMMMM", today)
 }
 
+/** Ein vorgestellter Tag. Das Jahr steht dabei, wenn es nicht mehr das echte ist. */
+@Composable
+internal fun skippedText(day: LocalDate, daysAhead: Long): String = day.label("EEEEdMMMM", today = day.minusDays(daysAhead))
+
 /** Kurz für die nächsten Termine: "heute", "Mo 1. Feb". */
 @Composable
 internal fun nextDateText(day: LocalDate, today: LocalDate): String =
