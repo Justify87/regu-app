@@ -23,7 +23,8 @@ Android-App für wiederkehrende Aufgaben ohne festen Termin. Aktueller Stand und
 - `scripts/probe.sh` mit den betroffenen Tests, Bilder geänderter Seiten ansehen (auch dunkel), Datei aus
   `build/probe` mit `SendUserFile` schicken. Dazu sagen, was neu ist und was noch nicht abgesichert ist.
 - Sofort getestet wird nur, was man beim Ausprobieren nicht sieht: Terminregeln und drohender Datenverlust.
-- Kein voller Testlauf, kein Lint, kein Emulator, keine Unterlagen. Zwischenstände committen, nicht pushen.
+- Kein voller Testlauf, kein Lint, kein Emulator, keine Unterlagen. Zwischenstände committen
+  und mit `git push origin HEAD:refs/heads/werkstatt/<Zweig>` aufbewahren, das löst keine Prüfung aus.
 
 **2. Absichern**, wenn der Nutzer "passt so" sagt: Skill `absichern`. Der Nutzer wartet nicht darauf.
 

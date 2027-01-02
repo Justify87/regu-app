@@ -60,5 +60,8 @@ Bildschirm direkt lesen kann. Werkzeuge und Daten liegen unter `E:\Android`.
 
 ## CI
 
-`.github/workflows/build.yml`: Regeln, Tests, Lint, APK bauen, APK prüfen (Signatur, kein
-Internet), Vorab-Release `dev` ersetzen. Läuft bei jedem Push auf jeden Zweig.
+`.github/workflows/build.yml`, bei jedem Push außer auf `werkstatt/...`:
+
+- **Arbeitszweig:** Regeln, dann nebeneinander Tests mit Lint und der Bau der APK samt Prüfung (Signatur, kein Internet).
+  Nur Texte geändert: nur die Regeln.
+- **`main`:** War derselbe Inhalt schon grün, wird nicht noch einmal getestet. Dann "Regu Dev" bauen und das Vorab-Release `dev` ersetzen.

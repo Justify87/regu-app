@@ -47,6 +47,11 @@ if ! gh run watch "$run" --exit-status --interval 15 > /dev/null 2>&1; then
 fi
 echo "CI: grün (Lauf $run)."
 
+# Die Sicherheitskopie der Werkstatt ist überflüssig, sobald alles daraus im geprüften Stand steckt.
+if git fetch -q origin "werkstatt/$branch" 2> /dev/null && git merge-base --is-ancestor FETCH_HEAD "$sha"; then
+  git push -q origin --delete "werkstatt/$branch" 2> /dev/null || true
+fi
+
 # --- Pull-Request
 if [[ -z "$title" ]]; then echo "GRÜN: $branch, $sha. Kein Pull-Request gewünscht."; exit 0; fi
 pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')

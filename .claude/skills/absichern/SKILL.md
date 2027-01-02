@@ -32,5 +32,6 @@ Nichts lesen, reparieren, ändern oder wiederholen. Keine Dateien bearbeiten, ke
 
 ## Am Ende des Arbeitstags
 
-Einmal der Emulator-Lauf für alles Neue (`scripts/ablaeufe.sh`), ebenfalls durch Haiku. Sofort nach dem Absichern nur, wenn
+Einmal der Emulator-Lauf für alles Neue (`scripts/ablaeufe.sh`), ebenfalls durch Haiku. Dabei auch
+nachsehen, ob der letzte Lauf auf `main` grün ist (`gh run list --branch main --limit 1`), denn darauf wartet sonst niemand. Sofort nach dem Absichern nur, wenn
 Speicher, Sicherung oder Start der App geändert wurden.
