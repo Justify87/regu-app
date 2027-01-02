@@ -1,8 +1,8 @@
-**Meilenstein:** M01 bis M12 und M14 sind in `main` (M05 ohne Handy-Messung). M13 (automatische Sicherung) ist auf `m13-pause`
-gebaut und geprüft, **wartet auf Abnahme und Freigabe zum Zusammenführen**.
+**Meilenstein:** M01 bis M14 sind abgenommen (M05 ohne Handy-Messung). M13 (automatische Sicherung) kommt mit dem
+Pull-Request von `m13-pause` nach `main`, Freigabe erteilt am 02.01.2027.
 
-**Als Nächstes:** nach der Abnahme M13 in `SPEC.md` auf VERIFIED setzen und zusammenführen. Danach auf Zustimmung
-M16 (Pause, Tagesbeginn, neu geplant) oder M15 (Icons, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
+**Als Nächstes:** auf Zustimmung M16 (Pause, Tagesbeginn, `docs/milestones/M16.md`, neu geplant) oder M15 (Icons,
+`docs/milestones/M15.md`, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
 
 **Sicherung:** `FolderBackup` (automatisch), `FileBackup` (von Hand), Aufbau in `BackupFormat` und `SettingsFormat`.
 
