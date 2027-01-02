@@ -35,6 +35,9 @@ forbid "Versionen fest angeben, ohne +" '= *"[^"]*\+"' gradle/libs.versions.toml
 grep -rq 'android.permission.INTERNET' --include=AndroidManifest.xml app core feature \
   && fail "Keine Internet-Berechtigung (SPEC.md)"
 [[ -n "$(git ls-files '*.p12' '*.jks' '*.keystore' 2>/dev/null)" ]] && fail "Signierschlüssel im Repo"
+# Windows kennt die Markierung nicht, unter Linux startet die CI das Skript sonst nicht (L047).
+plain=$(git ls-files -s 'scripts/*.sh' 2>/dev/null | grep -v '^100755' | cut -f2)
+[[ -n "$plain" ]] && fail "Skript nicht ausführbar, Abhilfe: git update-index --chmod=+x <Datei>"$'\n'"$plain"
 
 while read -r module; do
   grep -qF "\`$module\`" ARCHITECTURE.md || fail "Modul $module fehlt in ARCHITECTURE.md"
