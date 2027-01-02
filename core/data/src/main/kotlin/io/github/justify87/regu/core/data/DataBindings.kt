@@ -10,10 +10,13 @@ import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
+import io.github.justify87.regu.core.domain.AutoBackup
 import io.github.justify87.regu.core.domain.Backup
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 
 /** Meldet Datenbank, Sicherung, Einstellungen und Kalendertag an. Nach außen sichtbar sind nur die Schnittstellen. */
 @BindingContainer
@@ -30,8 +33,18 @@ object DataBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    internal fun provideBackup(database: ReguDatabase, context: Context): Backup =
-        FileBackup(database.taskDao(), context.contentResolver)
+    internal fun provideBackup(database: ReguDatabase, settings: Settings, context: Context): Backup =
+        FileBackup(database.taskDao(), settings, context.contentResolver)
+
+    /** Eigener Scope: Die Sicherung läuft weiter, wenn die Seite schon geschlossen ist. */
+    @Provides
+    @SingleIn(AppScope::class)
+    internal fun provideAutoBackup(
+        database: ReguDatabase,
+        settings: StoredSettings,
+        today: Today,
+        context: Context,
+    ): AutoBackup = FolderBackup(database.taskDao(), settings, settings.store, today, context.contentResolver, CoroutineScope(SupervisorJob()))
 
     @Provides
     @SingleIn(AppScope::class)
@@ -40,9 +53,12 @@ object DataBindings {
     /** Eine beschädigte Datei kostet nur die Einstellungen, nicht den Start der App. */
     @Provides
     @SingleIn(AppScope::class)
-    fun provideSettings(context: Context): Settings = StoredSettings(
+    internal fun provideStoredSettings(context: Context): StoredSettings = StoredSettings(
         PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { emptyPreferences() }) {
             context.preferencesDataStoreFile("settings")
         },
     )
+
+    @Provides
+    internal fun provideSettings(stored: StoredSettings): Settings = stored
 }

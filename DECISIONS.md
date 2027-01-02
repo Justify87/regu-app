@@ -36,7 +36,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D029 | Haken erneut antippen nimmt ihn zurück, "Tag nachtragen" im Verlauf (Nutzer, 31.12.2026) | Rückgängig war nach 10 Sekunden weg, Nachtragen überschrieb Einträge, siehe F4 |
 | D030 | Liste nach Tagen mit Registerkarten und "Später", neue Aufgaben haben einen ersten Termin statt einer erfundenen Erledigung (Nutzer, 01.01.2027) | Nur der heutige Tag zählt. Ohne echten Termin stünde im Verlauf etwas, das nie geschehen ist. Ersetzt den zweizeiligen Teil von D028 |
 | D031 | Eine Breite und zwei Stärken in der ganzen App (Nutzer, 01.01.2027) | Der breite, fette Titel wirkte wie eine andere Schrift |
-| D032 | Einstellungen in DataStore 1.3.0, nicht Teil der Sicherung | Sie gehören zum Handy, nicht zu den Aufgaben |
+| D032 | Einstellungen in DataStore 1.3.0. Anfangs nicht Teil der Sicherung, seit M13 doch (D048) | Sie gehören zum Handy, nicht zu den Aufgaben |
 | D033 | Fester Takt: Der nächste Termin bleibt auf seinem Wochentag, egal wann abgehakt wird (Nutzer, 01.01.2027). Die Aufgabe merkt sich ihren nächsten Termin | Vorher zählte der Rhythmus ab dem Erledigungstag. Aus dem Verlauf allein ließe sich der Takt nicht zuverlässig errechnen |
 | D034 | Ganze Seite zum Anlegen und Bearbeiten, Schritt für Schritt (Nutzer, 01.01.2027) | Ersetzt D027. Mit Notiz, Kategorie, Beginn und Regeln wird ein Blatt zu eng. Mehr Handgriffe, dafür ist immer nur der nächste Schritt zu überlegen |
 | D035 | Echte Wiederholungsregeln (`Recurrence`) statt einer Zahl von Tagen (Nutzer, 01.01.2027) | Ersetzt D017. "Jeden Monat am 15." und "3. Dienstag" lassen sich in Tagen nicht ausdrücken. Die Dringlichkeit misst sich am üblichen Abstand, damit die Farben wie gewohnt wandern |
@@ -52,6 +52,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D045 | Eigene Farben in Oklch gespeichert (`Shade`), fertige Vorlagen im Designsystem (`SignalSets`), Schrift und Hell oder Dunkel rechnet `signal()` | Regler verlieren beim Schieben nichts, und unlesbare Farben sind unmöglich |
 | D046 | Vier Icon-Sets als vier Stile eines gemeinsamen Katalogs, gespeichert wird das Motiv (M15) (Nutzer, 02.01.2027) | Gesucht wird die Sache, nicht das Set. Frei gemischt stünde jedes Motiv bis zu viermal in der Suche und die Liste wirkte unruhig |
 | D047 | Icon auf der Aufgabe erlaubt, freiwillig und einfarbig (M15) (Nutzer, 02.01.2027) | Ändert "nur ihr Name". Farbe bleibt der Dringlichkeit vorbehalten |
+| D048 | Einstellungen stehen in der Sicherung und gelten beim Ersetzen oder in der leeren App (Nutzer, 02.01.2027). Die Dateiversion bleibt 4 | Selbst gemischte Farben (M12) wären sonst weg. Ältere Versionen lesen über den Zusatz hinweg |
+| D049 | Automatisch sichern ohne Hintergrunddienst: beim Pausieren der App, Verpasstes beim nächsten Start (`FolderBackup`) | Daten ändern sich nur in der App. Spart WorkManager und dessen Berechtigungen |
+| D050 | Die Datei von heute wird nie überschrieben: neue anlegen, fertig schreiben, dann die alte löschen | Wird die App beim Wegwischen beendet, war die gute Datei sonst leer |
 
 ## D009: Temporärer Dev-Schlüssel
 

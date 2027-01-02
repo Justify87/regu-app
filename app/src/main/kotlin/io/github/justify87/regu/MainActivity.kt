@@ -19,6 +19,7 @@ import dev.zacsweers.metrox.android.ActivityKey
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
 import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 import io.github.justify87.regu.core.designsystem.ReguTheme
+import io.github.justify87.regu.core.domain.AutoBackup
 import io.github.justify87.regu.core.domain.Brightness
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.feature.tasks.settings.tint
@@ -29,10 +30,12 @@ import io.github.justify87.regu.feature.tasks.settings.tint
 class MainActivity(
     private val viewModelFactory: MetroViewModelFactory,
     private val settings: Settings,
+    private val autoBackup: AutoBackup,
 ) : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) autoBackup.saveIfChanged() // falls es beim letzten Mal nicht mehr gereicht hat
         setContent {
             // Hell und dunkel wechseln ohne Neustart der Seite. Die Symbole der Statusleiste brauchen dafür einen Anstoß.
             val dark = isSystemInDarkTheme()
@@ -46,6 +49,12 @@ class MainActivity(
                 }
             }
         }
+    }
+
+    /** Nicht erst in `onStop`: Wer die App gleich wegwischt, beendet sie vorher. */
+    override fun onPause() {
+        super.onPause()
+        if (!isChangingConfigurations) autoBackup.saveIfChanged()
     }
 
     /** Android merkt sich das für die App, auch für den Startbildschirm. */

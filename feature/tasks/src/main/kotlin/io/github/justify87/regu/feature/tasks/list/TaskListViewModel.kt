@@ -7,6 +7,7 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import io.github.justify87.regu.core.domain.PlannedDay
+import io.github.justify87.regu.core.domain.AutoBackup
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
@@ -36,6 +37,8 @@ sealed interface TaskListUiState {
         val category: String? = null,
         val lastStep: LastStep? = null,
         val colors: TaskColors = TaskColors(),
+        /** Die automatische Sicherung ging schief, und der Nutzer weiß es noch nicht. */
+        val backupFailed: Boolean = false,
     ) : TaskListUiState
 }
 
@@ -51,6 +54,8 @@ sealed interface TaskListAction {
 
     /** `null` zeigt alle. */
     data class Filter(val category: String?) : TaskListAction
+
+    data object BackupFailureSeen : TaskListAction
 }
 
 @Inject
@@ -61,6 +66,7 @@ class TaskListViewModel(
     today: Today,
     settings: Settings,
     private val undo: TaskUndo,
+    private val autoBackup: AutoBackup,
 ) : ViewModel() {
     private val chosenCategory = MutableStateFlow<String?>(null)
 
@@ -87,6 +93,8 @@ class TaskListViewModel(
                 lastStep = lastStep,
                 colors = settings.taskColors,
             )
+        }.combine(autoBackup.state) { ready, backup ->
+            ready.copy(backupFailed = backup.failed && !backup.failureSeen)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TaskListUiState.Loading)
 
     fun onAction(action: TaskListAction) {
@@ -96,6 +104,7 @@ class TaskListViewModel(
             is TaskListAction.Undo -> viewModelScope.launch { undo.undo(action.step) }
             is TaskListAction.UndoExpired -> undo.expire(action.step)
             is TaskListAction.Filter -> chosenCategory.value = action.category
+            TaskListAction.BackupFailureSeen -> viewModelScope.launch { autoBackup.failureSeen() }
         }
     }
 }

@@ -2,7 +2,7 @@ package io.github.justify87.regu.core.domain
 
 import kotlinx.coroutines.flow.Flow
 
-/** Einstellungen der App. Sie gehören zum Handy und nicht in die Sicherung. */
+/** Einstellungen der App. Sie stehen auch in der Sicherung. */
 interface Settings {
     val current: Flow<UserSettings>
 

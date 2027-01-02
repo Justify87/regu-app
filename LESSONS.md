@@ -43,3 +43,6 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L035 | test | Bild vom PC zeigt die Seite, aber nicht das offene Blatt | `captureToImage` nimmt auch beim Blatt das Hauptfenster auf | Fenster mit `ShadowDialog` holen und mit `PixelCopy` aufnehmen, siehe `PicturesTest` |
 | L036 | test | Test bleibt grün, obwohl "Rückgängig" fälschlich stehen bleibt | Beim Warten läuft die Testuhr weiter, der Hinweis verschwindet nach 10 s von selbst | Nur kurz warten (2 s), siehe `TasksTest` |
 | L037 | ui | Blatt von unten schwebt in der Mitte und verdeckt die Vorschau | Eine Höchsthöhe am `ModalBottomSheet` selbst verschiebt auch seine Endlage | Den Inhalt begrenzen, nicht das Blatt, siehe `ChoiceSheet` |
+| L038 | android | Beim Wegwischen der App ging die letzte Änderung verloren, `onStop` kam zu spät | Android beendet den Prozess unter einer Sekunde nach dem Wegwischen | Wichtiges schon in `onPause` beginnen und beim Start nachholen |
+| L039 | test | Ordner-Erlaubnis war nach dem Neustart des Emulators weg | Android schreibt dauerhafte Erlaubnisse erst nach rund 10 s auf | Im Test 20 s warten, dann `adb reboot` |
+| L040 | build | Metro: "error processing type Provider<out <error>>" in `:app` | Ein Typ aus einer Bibliothek, die nur `:core:data` kennt, war einzeln angemeldet | Eine eigene Klasse darum anmelden, siehe `StoredSettings` |

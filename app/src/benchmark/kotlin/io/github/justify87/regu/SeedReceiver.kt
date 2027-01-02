@@ -6,6 +6,7 @@ import android.content.Intent
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import io.github.justify87.regu.core.domain.Backup
+import io.github.justify87.regu.core.domain.BackupContent
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.TaskRecord
 import java.time.LocalDate
@@ -25,7 +26,7 @@ class SeedReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             val tasks = tasks(LocalDate.now())
-            (app.appComponentProviders as SeedAccess).backup.import(tasks, replace = true)
+            (app.appComponentProviders as SeedAccess).backup.import(BackupContent.Tasks(tasks), replace = true)
             pending.resultCode = tasks.size
             pending.finish()
         }

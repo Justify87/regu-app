@@ -1,0 +1,50 @@
+# Ordner in der echten Auswahl von Android erlauben, etwas ändern, App verlassen, in die geleerte App einspielen: alles wieder da.
+# Regeln, Fehler und die Grenze von fünf Dateien prüfen FolderBackupTest und BackupTest am PC.
+# Gegenprobe (muss scheitern): scripts/ablaeufe.sh -e ERWARTET="Gibt es nicht" .maestro/automatisch-sichern.yaml
+appId: io.github.justify87.regu.dev
+name: Automatisch sichern
+env:
+  ERWARTET: ${ERWARTET || "Zweite Aufgabe"}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Erste Aufgabe"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- tapOn: "Automatisch sichern"
+- tapOn: "Ordner wählen"
+- tapOn: "(?i)Diesen Ordner verwenden"
+- tapOn: "(?i)Zulassen"
+- assertVisible: "Zuletzt heute"
+- tapOn: "Tage im Namen erkennen"
+- tapOn: "Zurück"
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Zweite Aufgabe"
+- tapOn: "Hinzufügen"
+- assertNotVisible: "Hinzufügen"
+- pressKey: Home
+
+- launchApp:
+    clearState: true
+- assertVisible: "Noch keine Aufgaben.*"
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- assertVisible: "Aus"
+- tapOn: "Sicherung einspielen"
+- tapOn:
+    text: "regu-auto-.*"
+    index: 0
+- assertVisible: "2 Aufgaben eingespielt"
+- assertVisible:
+    text: "Tage im Namen erkennen.*"
+    checked: false
+- tapOn: "Zurück"
+- assertVisible: "Erste Aufgabe"
+- assertVisible: ${ERWARTET}

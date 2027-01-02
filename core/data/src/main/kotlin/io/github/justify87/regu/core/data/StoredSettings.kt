@@ -1,6 +1,7 @@
 package io.github.justify87.regu.core.data
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -23,24 +24,25 @@ private val ReadNames = booleanPreferencesKey("readNames")
 
 private val Default = UserSettings()
 
-internal class StoredSettings(private val store: DataStore<Preferences>) : Settings {
+internal class StoredSettings(val store: DataStore<Preferences>) : Settings {
     override val current: Flow<UserSettings> = store.data.map { it.toSettings() }.distinctUntilChanged()
 
     override suspend fun change(change: (UserSettings) -> UserSettings) {
-        store.edit {
-            val new = change(it.toSettings())
-            it[DaysAhead] = new.daysAhead.coerceIn(DAYS_AHEAD)
-            it[ShowDone] = new.showDone
-            it[BrightnessName] = new.brightness.name
-            it[ColorName] = new.color.name
-            it[ReadNames] = new.readNames
-            it.store(new.taskColors)
-        }
+        store.edit { it.store(change(it.toSettings())) }
     }
 }
 
+internal fun MutablePreferences.store(new: UserSettings) {
+    this[DaysAhead] = new.daysAhead.coerceIn(DAYS_AHEAD)
+    this[ShowDone] = new.showDone
+    this[BrightnessName] = new.brightness.name
+    this[ColorName] = new.color.name
+    this[ReadNames] = new.readNames
+    store(new.taskColors)
+}
+
 /** Was fehlt oder aus einer neueren Version stammt, bekommt die Voreinstellung. */
-private fun Preferences.toSettings() = UserSettings(
+internal fun Preferences.toSettings() = UserSettings(
     daysAhead = (this[DaysAhead] ?: Default.daysAhead).coerceIn(DAYS_AHEAD),
     showDone = this[ShowDone] ?: Default.showDone,
     brightness = Brightness.entries.find { it.name == this[BrightnessName] } ?: Default.brightness,

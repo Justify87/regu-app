@@ -284,6 +284,18 @@
     <string name="tasks_filter_all">All</string>
 
     <string name="tasks_more">More</string>
+    <string name="tasks_auto_backup">Automatic backup</string>
+    <string name="tasks_auto_backup_off">Off</string>
+    <string name="tasks_auto_backup_on">On</string>
+    <string name="tasks_auto_backup_last">Last backup %1$s</string>
+    <string name="tasks_auto_backup_failed">Did not work</string>
+    <string name="tasks_auto_backup_explain">Regu backs up when you leave the app and something has changed. The last five files are kept.</string>
+    <string name="tasks_auto_backup_problem">The folder cannot be reached or is full. Choose it again or pick another one.</string>
+    <string name="tasks_auto_backup_pick">Choose folder</string>
+    <string name="tasks_auto_backup_stop">Turn off</string>
+    <string name="tasks_auto_backup_refused">This folder cannot be used. Please choose another one.</string>
+    <string name="tasks_auto_backup_failed_message">The automatic backup did not work.</string>
+    <string name="tasks_auto_backup_look">View</string>
     <string name="tasks_backup_create">Back up now</string>
     <string name="tasks_backup_restore">Restore backup</string>
     <plurals name="tasks_backup_exported">
@@ -307,6 +319,7 @@
         <item quantity="other">The app already has %d tasks.</item>
     </plurals>
     <string name="tasks_import_explain">Replace deletes all existing tasks and their history. Add keeps them.</string>
+    <string name="tasks_import_explain_settings">Replace deletes all existing tasks and their history and also takes the settings from the backup. Add keeps both.</string>
     <string name="tasks_import_add">Add</string>
     <string name="tasks_import_replace">Replace</string>
 </resources>

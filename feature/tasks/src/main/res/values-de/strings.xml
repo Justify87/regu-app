@@ -284,6 +284,18 @@
     <string name="tasks_filter_all">Alle</string>
 
     <string name="tasks_more">Mehr</string>
+    <string name="tasks_auto_backup">Automatisch sichern</string>
+    <string name="tasks_auto_backup_off">Aus</string>
+    <string name="tasks_auto_backup_on">An</string>
+    <string name="tasks_auto_backup_last">Zuletzt %1$s</string>
+    <string name="tasks_auto_backup_failed">Hat nicht geklappt</string>
+    <string name="tasks_auto_backup_explain">Regu sichert beim Verlassen der App, wenn sich etwas geändert hat. Die letzten fünf Dateien bleiben.</string>
+    <string name="tasks_auto_backup_problem">Der Ordner ist nicht erreichbar oder voll. Wähle ihn noch einmal oder nimm einen anderen.</string>
+    <string name="tasks_auto_backup_pick">Ordner wählen</string>
+    <string name="tasks_auto_backup_stop">Ausschalten</string>
+    <string name="tasks_auto_backup_refused">Dieser Ordner lässt sich nicht verwenden. Bitte einen anderen wählen.</string>
+    <string name="tasks_auto_backup_failed_message">Automatisch sichern hat nicht geklappt.</string>
+    <string name="tasks_auto_backup_look">Ansehen</string>
     <string name="tasks_backup_create">Jetzt sichern</string>
     <string name="tasks_backup_restore">Sicherung einspielen</string>
     <plurals name="tasks_backup_exported">
@@ -307,6 +319,7 @@
         <item quantity="other">In der App sind schon %d Aufgaben.</item>
     </plurals>
     <string name="tasks_import_explain">Ersetzen löscht alle vorhandenen Aufgaben samt Verlauf. Hinzufügen behält sie.</string>
+    <string name="tasks_import_explain_settings">Ersetzen löscht alle vorhandenen Aufgaben samt Verlauf und übernimmt auch die Einstellungen aus der Sicherung. Hinzufügen behält beides.</string>
     <string name="tasks_import_add">Hinzufügen</string>
     <string name="tasks_import_replace">Ersetzen</string>
 </resources>

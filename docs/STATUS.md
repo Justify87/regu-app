@@ -1,8 +1,10 @@
-**Meilenstein:** M01 bis M12 und M14 sind abgenommen (M05 ohne Handy-Messung). M12 (Farben der Aufgaben) kommt mit dem
-Pull-Request von `m12-farben` nach `main`, Freigabe erteilt am 02.01.2027.
+**Meilenstein:** M01 bis M14 sind abgenommen (M05 ohne Handy-Messung). M13 (automatische Sicherung) kommt mit dem
+Pull-Request von `m13-pause` nach `main`, Freigabe erteilt am 02.01.2027.
 
-**Als Nächstes:** auf Zustimmung M13 (Pause, Tagesbeginn, automatische Sicherung, `docs/milestones/M13.md`) oder M15
-(Icons, `docs/milestones/M15.md`, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
+**Als Nächstes:** auf Zustimmung M16 (Pause, Tagesbeginn, `docs/milestones/M16.md`, neu geplant) oder M15 (Icons,
+`docs/milestones/M15.md`, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
+
+**Sicherung:** `FolderBackup` (automatisch), `FileBackup` (von Hand), Aufbau in `BackupFormat` und `SettingsFormat`.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
 in `StoredSettings` speichern, in `SettingsScreen` zeigen.
