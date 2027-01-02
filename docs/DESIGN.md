@@ -22,6 +22,7 @@ ohne Rahmen, viel Luft, runde Symbolflächen, gewählt = eckiger, ein einziger a
 - **Einstellungen:** Zusammengehöriges liegt auf einer ruhigen Fläche (`GroupShape`, `RegisterColors.group`) mit Überschrift in
   16 sp. Der Stand steht unter dem Namen, bei Ja oder Nein genügt der Schalter. Alles gilt sofort.
 - **Farbseite:** Vorschau im Kopf, sie bleibt auch über einem offenen Blatt sichtbar. Gestrichelt umrandet heißt: ohne Farbe.
+- **Pause:** Kalender direkt auf der Seite, die Tage als Band in der Farbe des Kopfes, erster und letzter kräftig.
 - **Gewählt:** Knöpfe wie "Alle" im Filter, Listenzeilen in der Farbe des Kopfes mit Haken.
 
 ## Farbe

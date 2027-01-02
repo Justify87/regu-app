@@ -32,7 +32,7 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
     private fun show(name: String, colors: TaskColors, open: LocalDate = today) = show(name) {
         // Ein anderer Tag als heute steht so auf der ersten Karte, ohne zu blättern.
         val days = tasks.planFrom(today, daysAhead = 5).dropWhile { it.day != open }
-        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}))
+        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}, {}))
     }
 
     @Test
@@ -54,7 +54,7 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
         val days = tasks.planFrom(today, daysAhead = 5, pauses = listOf(pause))
         show("liste-pause") {
             val state = TaskListUiState.Ready(today, days, hasTasks = true, colors = TaskColors(Palette.TRAFFIC), pausedUntil = pause.until)
-            TaskListScreen(state, {}, TaskListLinks({}, {}, {}))
+            TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}))
         }
     }
 

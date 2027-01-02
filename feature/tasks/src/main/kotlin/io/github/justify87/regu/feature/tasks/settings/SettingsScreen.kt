@@ -29,7 +29,6 @@ import io.github.justify87.regu.core.domain.ColorPlace
 import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.core.domain.openPause
-import io.github.justify87.regu.core.domain.withPause
 import io.github.justify87.regu.feature.tasks.BarIcon
 import io.github.justify87.regu.feature.tasks.ChoiceRow
 import io.github.justify87.regu.feature.tasks.ChoiceSheet
@@ -42,9 +41,9 @@ import io.github.justify87.regu.feature.tasks.colors.label
 import io.github.justify87.regu.feature.tasks.colors.rememberTaskPaint
 import io.github.justify87.regu.core.designsystem.R as DesignR
 
-internal class SettingsLinks(val onColors: () -> Unit, val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
+internal class SettingsLinks(val onPause: () -> Unit, val onColors: () -> Unit, val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
 
-private enum class Open { PAUSE, DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP }
+private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP }
 
 @Composable
 internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = metroViewModel()) {
@@ -78,7 +77,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
     val settings = state.settings
     val change: ((UserSettings) -> UserSettings) -> Unit = { onAction(SettingsAction.Change(it)) }
     val pause = settings.openPause(state.today)
-    Group { SettingLine(DesignR.drawable.ic_pause, stringResource(R.string.tasks_pause), pause.text(state.today)) { open = Open.PAUSE } }
+    Group { SettingLine(DesignR.drawable.ic_pause, stringResource(R.string.tasks_pause), pause.text(state.today), onClick = links.onPause) }
     Group(stringResource(R.string.tasks_settings_list)) {
         DaysAhead(settings.daysAhead) { by -> change { it.copy(daysAhead = it.daysAhead + by) } }
         SettingLine(DesignR.drawable.ic_clock, stringResource(R.string.tasks_day_start), dayStartText(settings.dayStartsAt)) { open = Open.DAY_START }
@@ -115,7 +114,6 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
     }
     Group { SettingLine(DesignR.drawable.ic_info, stringResource(R.string.tasks_about), onClick = links.onAbout) }
     when (open) {
-        Open.PAUSE -> PauseSheet(pause, state.today, { new -> change { it.withPause(new, state.today) } }, onClosed = { open = null })
         Open.DAY_START -> DayStartSheet(settings.dayStartsAt, { new -> change { it.copy(dayStartsAt = new) } }, onClosed = { open = null })
         Open.BRIGHTNESS -> BrightnessSheet(settings.brightness, { new -> change { it.copy(brightness = new) } }, onClosed = { open = null })
         Open.COLOR -> ColorSheet(settings.color, { new -> change { it.copy(color = new) } }, onClosed = { open = null })

@@ -58,6 +58,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D051 | Eine Pause verschiebt nur die Anzeige (`dueAfter`), gespeichert bleibt der alte Termin (M16) | Früher beenden, Ändern und Rückgängig wirken sofort richtig, keine Aufgabe wird umgeschrieben. Abhaken muss die Pausen deshalb kennen (`TaskDao.complete`) |
 | D052 | "Wöchentlich oder öfter" heißt: üblicher Abstand höchstens 7 Tage (M16) | Solche Termine kommen nach der Pause bald von selbst, Selteneres fiele sonst für Wochen aus |
 | D053 | Beginnt der Tag nach Mitternacht, hört Regu auf das Minutensignal von Android (`ACTION_TIME_TICK`), nur bei offener App (M16) | Den neuen Tag meldet Android nur um Mitternacht. Kein eigener Wecker nötig |
+| D054 | Urlaub oder Pause ist eine eigene Seite mit Kalender darin, kein Blatt (M16) (Nutzer, 02.01.2027) | Ein Blatt mit Kalenderfenster darüber stapelt Fenster. Gewählt wird der letzte freie Tag, "Weiter am" steht als Ergebnis im Kopf. Eine neue Pause gilt erst mit dem Hauptknopf, Änderungen sofort |
 | D055 | Testdaten liegen getrennt von den echten Aufgaben und Einstellungen, nicht dazwischen (M17) (Nutzer, 02.01.2027) | Ein Fehler im Testmodus kann so keine echte Aufgabe treffen |
 
 ## D009: Temporärer Dev-Schlüssel

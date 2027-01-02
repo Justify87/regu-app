@@ -28,7 +28,7 @@ internal fun PauseCard(until: LocalDate, today: LocalDate, onClick: () -> Unit, 
     Surface(modifier.fillMaxWidth(), MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
         Row(
             modifier = Modifier
-                .clickable(onClickLabel = stringResource(R.string.tasks_settings), role = Role.Button, onClick = onClick)
+                .clickable(onClickLabel = stringResource(R.string.tasks_pause), role = Role.Button, onClick = onClick)
                 .heightIn(min = 52.dp)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,

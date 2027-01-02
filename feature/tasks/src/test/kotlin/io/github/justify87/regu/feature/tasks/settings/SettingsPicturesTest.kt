@@ -10,7 +10,7 @@ import org.junit.Test
 class SettingsPicturesTest(look: String) : PicturesTest(look) {
     private val settings = SettingsUiState.Ready(LocalDate.of(2027, 1, 1), UserSettings(), 3, listOf("Garten", "Haushalt"))
     private val categories = CategoriesUiState.Ready(settings.today, mapOf("Garten" to 1, "Haushalt" to 2), null)
-    private val links = SettingsLinks({}, {}, {}, {})
+    private val links = SettingsLinks({}, {}, {}, {}, {})
 
     @Test
     fun einstellungen() = show("einstellungen") { SettingsScreen(settings, {}, links) }
@@ -34,15 +34,7 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
     private fun paused(vararg pauses: Pause) = settings.copy(settings = UserSettings(pauses = pauses.toList()))
 
     @Test
-    fun pauseNeu() = show("pause-neu", open = "Urlaub oder Pause") { SettingsScreen(settings, {}, links) }
-
-    @Test
-    fun pauseLaeuft() = show("pause-laeuft", open = "Urlaub oder Pause") {
-        SettingsScreen(paused(Pause(settings.today.minusDays(3), settings.today.plusDays(12))), {}, links)
-    }
-
-    @Test
-    fun pauseGeplant() = show("pause-geplant") {
+    fun pauseGeplant() = show("einstellungen-pause") {
         SettingsScreen(paused(Pause(settings.today.plusDays(8), settings.today.plusDays(22))), {}, links)
     }
 

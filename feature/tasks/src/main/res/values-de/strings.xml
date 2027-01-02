@@ -19,12 +19,28 @@
     <string name="tasks_pause_none">Keine</string>
     <string name="tasks_pause_back">Weiter am %s</string>
     <string name="tasks_pause_planned">Ab %1$s\n%2$s</string>
-    <string name="tasks_pause_explain">Diese Tage zählen nicht als Verspätung. Was wöchentlich oder öfter dran ist, geht danach am nächsten Termin weiter. Alles andere ist am ersten Tag dran.</string>
-    <string name="tasks_pause_until">Weiter am</string>
-    <plurals name="tasks_pause_weeks">
-        <item quantity="one">Nach %d Woche</item>
-        <item quantity="other">Nach %d Wochen</item>
+    <string name="tasks_pause_last">Bis %s</string>
+    <plurals name="tasks_pause_days">
+        <item quantity="one">%d Tag Pause</item>
+        <item quantity="other">%d Tage Pause</item>
     </plurals>
+    <plurals name="tasks_pause_days_left">
+        <item quantity="one">Noch %d Tag Pause</item>
+        <item quantity="other">Noch %d Tage Pause</item>
+    </plurals>
+    <plurals name="tasks_pause_weeks">
+        <item quantity="one">%d Woche</item>
+        <item quantity="other">%d Wochen</item>
+    </plurals>
+    <string name="tasks_pause_month_before">Vorheriger Monat</string>
+    <string name="tasks_pause_month_after">Nächster Monat</string>
+    <string name="tasks_pause_start">Pause starten</string>
+    <string name="tasks_pause_plan">Pause planen</string>
+    <string name="tasks_pause_after">Danach</string>
+    <string name="tasks_pause_often">Wöchentlich oder öfter</string>
+    <string name="tasks_pause_often_explain">Weiter am nächsten normalen Termin</string>
+    <string name="tasks_pause_rare">Seltener</string>
+    <string name="tasks_pause_rare_explain">Was in die Pause fiel, ist am ersten Tag dran</string>
     <string name="tasks_pause_end">Pause jetzt beenden</string>
     <string name="tasks_pause_cancel">Pause absagen</string>
     <string name="tasks_pause_card">Pause, weiter am %s</string>

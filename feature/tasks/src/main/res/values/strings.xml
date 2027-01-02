@@ -19,12 +19,28 @@
     <string name="tasks_pause_none">None</string>
     <string name="tasks_pause_back">Back on %s</string>
     <string name="tasks_pause_planned">From %1$s\n%2$s</string>
-    <string name="tasks_pause_explain">Days off do not count as late. What is due weekly or more often continues on its next day, everything else is due on the first day back.</string>
-    <string name="tasks_pause_until">Back on</string>
-    <plurals name="tasks_pause_weeks">
-        <item quantity="one">After %d week</item>
-        <item quantity="other">After %d weeks</item>
+    <string name="tasks_pause_last">Until %s</string>
+    <plurals name="tasks_pause_days">
+        <item quantity="one">%d day off</item>
+        <item quantity="other">%d days off</item>
     </plurals>
+    <plurals name="tasks_pause_days_left">
+        <item quantity="one">%d day off left</item>
+        <item quantity="other">%d days off left</item>
+    </plurals>
+    <plurals name="tasks_pause_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <string name="tasks_pause_month_before">Previous month</string>
+    <string name="tasks_pause_month_after">Next month</string>
+    <string name="tasks_pause_start">Start break</string>
+    <string name="tasks_pause_plan">Plan break</string>
+    <string name="tasks_pause_after">Afterwards</string>
+    <string name="tasks_pause_often">Weekly or more often</string>
+    <string name="tasks_pause_often_explain">Continues on the next regular date</string>
+    <string name="tasks_pause_rare">Less often</string>
+    <string name="tasks_pause_rare_explain">What fell into the break is due on the first day back</string>
     <string name="tasks_pause_end">End break now</string>
     <string name="tasks_pause_cancel">Cancel break</string>
     <string name="tasks_pause_card">Break, back on %s</string>

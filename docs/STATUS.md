@@ -5,7 +5,7 @@ dem Zweig `m16-pause`, die Abnahme durch den Nutzer fehlt.
 `docs/milestones/M15.md`, fertig geplant), danach M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
 
 **Pause:** Regeln in `Pause.kt` (domain), gerechnet in `planFrom`, `urgencyOn`, `missedOn` und beim Abhaken in `TaskDao.complete`.
-Gespeichert bleibt der alte Termin (D051). Wer `dueOn` zeigt, muss vorher `afterPauses` anwenden. Blatt: `PauseParts.kt`.
+Gespeichert bleibt der alte Termin (D051). Wer `dueOn` zeigt, muss vorher `afterPauses` anwenden. Seite: `pause/PauseScreen.kt`.
 
 **Tagesbeginn:** `SystemToday` (data). Alle Seiten fragen `Today`.
 
