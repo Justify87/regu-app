@@ -47,6 +47,9 @@ internal data class RuleColumns(
     val counted: Boolean,
 )
 
+/** Statt eines Termins: Die Aufgabe war vor der Erledigung schon beendet. */
+internal const val ENDED = Long.MIN_VALUE
+
 /** Eine Erledigung. [day] ist ein Kalendertag (Tage seit 1970), bewusst kein Zeitstempel. */
 @Entity(
     tableName = "completions",
@@ -64,7 +67,7 @@ internal data class CompletionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val taskId: Long,
     val day: Long,
-    /** Der offene Termin vor dieser Erledigung, damit sie sich genau zurücknehmen lässt. */
+    /** Der offene Termin vor dieser Erledigung, damit sie sich genau zurücknehmen lässt, oder [ENDED]. `null` nur bei Einträgen von früher. */
     val dueBefore: Long? = null,
 )
 

@@ -123,7 +123,7 @@ internal interface TaskDao {
     @Transaction
     suspend fun complete(taskId: Long, day: LocalDate, always: Boolean, pauses: List<Pause>): Long? {
         val task = task(taskId) ?: return null
-        val id = insert(CompletionEntity(taskId = taskId, day = day.toEpochDay(), dueBefore = task.dueOn))
+        val id = insert(CompletionEntity(taskId = taskId, day = day.toEpochDay(), dueBefore = task.dueOn ?: ENDED))
         if (id == -1L) return null
         val rule = task.rule.toDomain()
         val due = rule.dueAfter(pauses, LocalDate.ofEpochDay(task.dueOn ?: return id), today = day)
@@ -131,11 +131,11 @@ internal interface TaskDao {
         return id
     }
 
-    /** Einträge von früher kennen ihren Termin nicht. Dann gilt der vorige im Takt, nach dem Ende der letzte. */
+    /** War die Aufgabe schon beendet, bleibt sie es. Einträge von früher kennen ihren Termin nicht. Dann gilt der vorige im Takt, nach dem Ende der letzte. */
     @Transaction
     suspend fun takeBack(completion: CompletionEntity) {
         val task = task(completion.taskId) ?: return
-        val before = completion.dueBefore ?: task.dueBefore()
+        val before = if (completion.dueBefore == ENDED) task.dueOn else completion.dueBefore ?: task.dueBefore()
         if (before != null) setDue(task.id, before)
         deleteCompletion(completion.id)
     }

@@ -284,4 +284,23 @@ class TaskPersistenceTest {
         assertNotNull(id)
         return id!!
     }
+
+    @Test
+    fun `einen Nachtrag zuruecknehmen laesst eine beendete Aufgabe beendet`() = runTest {
+        val start = LocalDate.of(2026, 12, 1)
+        val rule = Recurrence(start, RepeatUnit.DAY, until = start.plusDays(1))
+        repository.add(TaskInput("Medikament", rule))
+        val id = repository.tasks.first().single().id
+        suspend fun due() = repository.tasks.first().single().dueOn
+        val first = repository.complete(id, start.plusDays(1))!!
+        assertNull(due())
+
+        val extra = repository.backfill(id, start)!!
+        repository.undo(extra)
+        assertNull(due())
+        assertEquals(listOf(start.plusDays(1)), repository.history(id).first())
+
+        repository.undo(first) // die Erledigung, mit der sie zu Ende ging
+        assertEquals(start, due())
+    }
 }
