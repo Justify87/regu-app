@@ -46,6 +46,8 @@ name: Teil Sichern
 
 - tapOn: "Mehr"
 - tapOn: "Einstellungen"
+- scrollUntilVisible:
+    element: "Jetzt sichern"
 - tapOn: "Jetzt sichern"
 - tapOn:
     id: "android:id/title"

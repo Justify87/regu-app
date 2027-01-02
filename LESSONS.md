@@ -46,3 +46,4 @@ Bereiche: build, data, ui, test, ci, cloud, pc.
 | L038 | android | Beim Wegwischen der App ging die letzte Änderung verloren, `onStop` kam zu spät | Android beendet den Prozess unter einer Sekunde nach dem Wegwischen | Wichtiges schon in `onPause` beginnen und beim Start nachholen |
 | L039 | test | Ordner-Erlaubnis war nach dem Neustart des Emulators weg | Android schreibt dauerhafte Erlaubnisse erst nach rund 10 s auf | Im Test 20 s warten, dann `adb reboot` |
 | L040 | build | Metro: "error processing type Provider<out <error>>" in `:app` | Ein Typ aus einer Bibliothek, die nur `:core:data` kennt, war einzeln angemeldet | Eine eigene Klasse darum anmelden, siehe `StoredSettings` |
+| L041 | test | Zwei Maestro-Abläufe fanden "Sicherung einspielen" nicht mehr | Neue Zeilen machten die Einstellungsseite länger, der Knopf lag unterhalb des Bildes | In Einstellungen vor dem Antippen `scrollUntilVisible` |
