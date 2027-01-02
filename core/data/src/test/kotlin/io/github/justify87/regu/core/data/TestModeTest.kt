@@ -12,6 +12,7 @@ import io.github.justify87.regu.core.domain.CategoryLook
 import io.github.justify87.regu.core.domain.IconChoice
 import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Pause
+import io.github.justify87.regu.core.domain.SampleSet
 import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.UserSettings
@@ -186,13 +187,35 @@ class TestModeTest {
 
             repeat(3) {
                 testMode.skip(Period.ofWeeks(1))
-                // Beendetes bietet die Liste nicht zum Abhaken an.
-                tasks.tasks.first().filter { it.dueOn != null }.forEach { tasks.complete(it.id, today.observe().first()) }
+                all.forEach { tasks.complete(it.id, today.observe().first()) }
             }
             testMode.backToRealDay()
 
             assertEquals(day, today.observe().first())
             assertEquals(before, everything())
+        }
+    }
+
+    @Test
+    fun `Neu befuellen verwirft nur die Aenderungen im Testmodus`() = runTest {
+        run {
+            fill()
+            val before = real()
+            testMode.refill(SampleSet.MANY) // ohne Testmodus geschieht nichts
+            assertEquals(listOf("Eigene Aufgabe"), titles())
+            testMode.turnOn()
+            settings.change { it.copy(daysAhead = 14) }
+            testMode.skip(Period.ofWeeks(1))
+
+            testMode.refill(SampleSet.MANY)
+            assertEquals(500, titles().size)
+            assertEquals(3, settings.current.first().daysAhead)
+            assertEquals(day, today.observe().first())
+
+            tasks.delete(tasks.tasks.first().first().id)
+            testMode.refill(SampleSet.EVERYDAY)
+            assertEquals(24, titles().size)
+            assertEquals(before, real())
         }
     }
 }

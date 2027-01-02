@@ -4,6 +4,7 @@ import io.github.justify87.regu.core.domain.AutoBackup
 import io.github.justify87.regu.core.domain.AutoBackupState
 import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Recurrence
+import io.github.justify87.regu.core.domain.SampleSet
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
@@ -63,6 +64,7 @@ class TaskListColorsTest {
             override val state = flowOf(TestModeState())
             override suspend fun turnOn() = Unit
             override suspend fun turnOff() = Unit
+            override suspend fun refill(set: SampleSet) = Unit
             override suspend fun skip(step: Period) = Unit
             override suspend fun backToRealDay() = Unit
         }

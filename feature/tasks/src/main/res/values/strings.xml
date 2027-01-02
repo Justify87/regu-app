@@ -162,6 +162,10 @@
     <string name="tasks_test_today_month">1 month ahead</string>
     <string name="tasks_test_today_back">Back to the real date</string>
     <string name="tasks_test_today_back_explain">Anything you completed on later days will be open again</string>
+    <string name="tasks_test_refill">Refill</string>
+    <string name="tasks_test_refill_explain">Starts fresh and discards everything you changed in test mode. Your own tasks stay as they are.</string>
+    <string name="tasks_test_refill_everyday">Everyday</string>
+    <string name="tasks_test_refill_many">A great many</string>
     <string name="tasks_about">About Regu</string>
     <string name="tasks_about_version">Version</string>
     <string name="tasks_about_data">Your data</string>

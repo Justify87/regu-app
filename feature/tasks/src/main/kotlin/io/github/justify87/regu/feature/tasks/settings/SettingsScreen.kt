@@ -53,7 +53,7 @@ internal class SettingsLinks(
     val onBack: () -> Unit,
 )
 
-private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP, TODAY }
+private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP, TODAY, REFILL }
 
 @Composable
 internal fun SettingsRoute(links: SettingsLinks, atTestMode: Boolean, viewModel: SettingsViewModel = metroViewModel()) {
@@ -132,6 +132,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         }
         if (state.testMode.on) {
             SettingLine(DesignR.drawable.ic_calendar, stringResource(R.string.tasks_test_today), todayText(state.today, state.testMode.daysAhead)) { open = Open.TODAY }
+            SettingLine(DesignR.drawable.ic_repeat, stringResource(R.string.tasks_test_refill), countText(state.taskCount)) { open = Open.REFILL }
         }
     }
     Group { SettingLine(DesignR.drawable.ic_info, stringResource(R.string.tasks_about), onClick = links.onAbout) }
@@ -141,6 +142,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         Open.COLOR -> ColorSheet(settings.color, { new -> change { it.copy(color = new) } }, onClosed = { open = null })
         Open.AUTO_BACKUP -> AutoBackupSheet(state.auto, onAction, onClosed = { open = null })
         Open.TODAY -> TodaySheet(state.today, state.testMode.daysAhead, onAction, onClosed = { open = null })
+        Open.REFILL -> RefillSheet(onAction, onClosed = { open = null })
         null -> Unit
     }
 }

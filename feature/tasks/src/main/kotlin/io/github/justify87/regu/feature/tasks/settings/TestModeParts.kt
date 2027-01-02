@@ -5,8 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.justify87.regu.core.domain.SampleSet
 import io.github.justify87.regu.feature.tasks.ChoiceRow
 import io.github.justify87.regu.feature.tasks.ChoiceSheet
 import io.github.justify87.regu.feature.tasks.R
@@ -45,5 +47,29 @@ internal fun TodaySheet(today: LocalDate, daysAhead: Long, onAction: (SettingsAc
                     close()
                 },
             )
+        }
+    }
+
+@Composable
+internal fun countText(count: Int): String = pluralStringResource(R.plurals.tasks_categories_count, count, count)
+
+@Composable
+internal fun RefillSheet(onAction: (SettingsAction) -> Unit, onClosed: () -> Unit) =
+    ChoiceSheet(stringResource(R.string.tasks_test_refill), onClosed) { close ->
+        Text(
+            text = stringResource(R.string.tasks_test_refill_explain),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        )
+        SampleSet.entries.forEach { set ->
+            val (name, count) = when (set) {
+                SampleSet.EVERYDAY -> R.string.tasks_test_refill_everyday to 24
+                SampleSet.MANY -> R.string.tasks_test_refill_many to 500
+            }
+            ChoiceRow(stringResource(name), selected = false, below = countText(count), onClick = {
+                onAction(SettingsAction.Refill(set))
+                close()
+            })
         }
     }

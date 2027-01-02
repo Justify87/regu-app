@@ -52,12 +52,17 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
     fun ueberRegu() = show("ueber-regu") { AboutScreen("0.1.0 (1)", {}, {}) }
 
     @Test
-    fun testmodus() = show("testmodus", scrollTo = "Testmodus") {
+    fun testmodus() = show("testmodus", scrollTo = "Neu befüllen") {
         SettingsScreen(settings.copy(testMode = TestModeState(on = true), auto = AutoBackupState("Dokumente", settings.today)), {}, links)
     }
 
     @Test
     fun heuteIst() = show("heute-ist", open = "Heute ist") {
         SettingsScreen(settings.copy(today = settings.today.plusDays(7), testMode = TestModeState(on = true, daysAhead = 7)), {}, links)
+    }
+
+    @Test
+    fun neuBefuellen() = show("neu-befuellen", open = "Neu befüllen") {
+        SettingsScreen(settings.copy(taskCount = 24, testMode = TestModeState(on = true)), {}, links)
     }
 }

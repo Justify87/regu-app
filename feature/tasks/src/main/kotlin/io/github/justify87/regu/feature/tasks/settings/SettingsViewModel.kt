@@ -10,6 +10,7 @@ import io.github.justify87.regu.core.domain.AutoBackup
 import io.github.justify87.regu.core.domain.AutoBackupState
 import io.github.justify87.regu.core.domain.Backup
 import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.SampleSet
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.TestMode
@@ -85,6 +86,8 @@ sealed interface SettingsAction {
     data class Skip(val step: Period) : SettingsAction
 
     data object BackToRealDay : SettingsAction
+
+    data class Refill(val set: SampleSet) : SettingsAction
 }
 
 @Inject
@@ -124,6 +127,7 @@ class SettingsViewModel(
             is SettingsAction.UseTestMode -> viewModelScope.launch { switch { if (action.on) testMode.turnOn() else testMode.turnOff() } }
             is SettingsAction.Skip -> viewModelScope.launch { testMode.skip(action.step) }
             SettingsAction.BackToRealDay -> viewModelScope.launch { switch { testMode.backToRealDay() } }
+            is SettingsAction.Refill -> viewModelScope.launch { switch { testMode.refill(action.set) } }
         }
     }
 

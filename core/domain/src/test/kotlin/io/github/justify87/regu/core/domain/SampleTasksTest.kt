@@ -65,4 +65,17 @@ class SampleTasksTest {
         fun BackupContent.Tasks.withoutText() = tasks.map { it.copy(title = "", category = null, note = null) }
         assertEquals(german.withoutText(), english.withoutText())
     }
+
+    @Test
+    fun `sehr viele sind 500 verschiedene mit allen Farben, auf Deutsch und Englisch`() {
+        val today = days.first()
+        listOf(true, false).forEach { german ->
+            val many = manyTasks(today, german).tasks
+            assertEquals(500, many.map { it.title }.distinct().size)
+            assertTrue(many.all { it.rule.isOn(it.dueOn!!) && it.history.size == 10 && it.history.max() <= today })
+            val late = many.mapIndexed { id, it -> Task(id.toLong(), it.title, it.rule, it.history.max(), it.dueOn) }
+                .filter { it.dueOn!! <= today }.map { TaskColors().lateness(it.urgencyOn(today)) }
+            assertTrue(late.any { it < 1f } && late.any { it in 2f..<3f } && late.any { it >= 4f })
+        }
+    }
 }

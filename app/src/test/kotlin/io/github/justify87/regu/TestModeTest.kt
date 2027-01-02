@@ -63,4 +63,16 @@ class TestModeTest {
         app.tap("Zurück")
         app.see("Testmodus")
     }
+
+    @Test
+    fun `mit sehr vielen neu befuellen`() {
+        app.openSettings()
+        app.see("Testmodus")
+        app.onNodeWithText("Testmodus").performScrollTo().performClick()
+        app.see("24 Aufgaben")
+        app.onNodeWithText("Neu befüllen").performScrollTo().performClick()
+        app.tap("Sehr viele")
+        app.dontSee("Schließen")
+        app.see("500 Aufgaben")
+    }
 }

@@ -6,9 +6,11 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import io.github.justify87.regu.core.domain.AutoBackup
+import io.github.justify87.regu.core.domain.SampleSet
 import io.github.justify87.regu.core.domain.TestMode
 import io.github.justify87.regu.core.domain.TestModeState
 import io.github.justify87.regu.core.domain.Today
+import io.github.justify87.regu.core.domain.manyTasks
 import io.github.justify87.regu.core.domain.sampleTasks
 import java.time.Period
 import java.time.temporal.ChronoUnit
@@ -46,14 +48,26 @@ internal class StoredTestMode(
     override suspend fun turnOn() = oneAtATime.withLock {
         if (state.first().on) return@withLock
         autoBackup.saveIfChanged()
-        stocks.test.backup.import(sampleTasks(today.observe().first(), german()), replace = true)
+        fill(SampleSet.EVERYDAY)
+    }
+
+    override suspend fun refill(set: SampleSet) = oneAtATime.withLock {
+        if (state.first().on) fill(set)
+    }
+
+    private suspend fun fill(set: SampleSet) {
+        val day = today.observe().first()
+        val samples = when (set) {
+            SampleSet.EVERYDAY -> sampleTasks(day, german())
+            SampleSet.MANY -> manyTasks(day, german())
+        }
+        stocks.test.backup.import(samples, replace = true)
         val own = stocks.real.settings.current.first()
         stocks.test.settings.change { own.copy(pauses = emptyList()) }
         kept.store.edit {
             it[On] = true
             it.remove(DaysAhead)
         }
-        Unit
     }
 
     override suspend fun turnOff() = oneAtATime.withLock {
