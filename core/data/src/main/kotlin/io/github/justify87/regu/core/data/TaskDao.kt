@@ -7,9 +7,11 @@ import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Update
 import io.github.justify87.regu.core.domain.DeletedTask
+import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRecord
 import io.github.justify87.regu.core.domain.countsFor
+import io.github.justify87.regu.core.domain.dueAfter
 import io.github.justify87.regu.core.domain.firstDue
 import io.github.justify87.regu.core.domain.nextDue
 import java.time.LocalDate
@@ -86,14 +88,17 @@ internal interface TaskDao {
         if (last != null && last >= rule.start) setDueBefore(id, last.toEpochDay(), rule.previous(last.plusDays(1))?.toEpochDay())
     }
 
-    /** Mit [always] zählt der Tag immer für den nächsten Termin, sonst nur, wenn er dazu passt. */
+    /**
+     * Mit [always] zählt der Tag immer für den nächsten Termin, sonst nur, wenn er dazu passt.
+     * Nach einer Pause ist das der verschobene. Gemerkt wird trotzdem der gespeicherte, damit das Zurücknehmen stimmt.
+     */
     @Transaction
-    suspend fun complete(taskId: Long, day: LocalDate, always: Boolean): Long? {
+    suspend fun complete(taskId: Long, day: LocalDate, always: Boolean, pauses: List<Pause>): Long? {
         val task = task(taskId) ?: return null
         val id = insert(CompletionEntity(taskId = taskId, day = day.toEpochDay(), dueBefore = task.dueOn))
         if (id == -1L) return null
-        val due = LocalDate.ofEpochDay(task.dueOn ?: return id)
         val rule = task.rule.toDomain()
+        val due = rule.dueAfter(pauses, LocalDate.ofEpochDay(task.dueOn ?: return id), today = day)
         if (always || rule.countsFor(due, day)) setDue(taskId, rule.nextDue(due, day)?.toEpochDay())
         return id
     }

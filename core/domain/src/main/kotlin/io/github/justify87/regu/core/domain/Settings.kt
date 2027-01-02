@@ -20,9 +20,14 @@ data class UserSettings(
     /** Darf der Name einer neuen Aufgabe ihren Rhythmus vorschlagen? */
     val readNames: Boolean = true,
     val taskColors: TaskColors = TaskColors(),
+    /** Vergangene und höchstens eine offene, siehe [openPause]. */
+    val pauses: List<Pause> = emptyList(),
+    /** Um diese Uhrzeit beginnt der neue Tag. Immer in [DAY_STARTS]. */
+    val dayStartsAt: Int = 0,
 ) {
     companion object {
         val DAYS_AHEAD = 1..14
+        val DAY_STARTS = 0..4
     }
 }
 

@@ -54,7 +54,7 @@ class MigrationTest {
 
         // Room prüft beim Öffnen selbst, ob der Aufbau nach der Migration stimmt.
         val database = ReguDatabase.open(context)
-        val repository = RoomTaskRepository(database.taskDao())
+        val repository = RoomTaskRepository(database.taskDao(), KeptSettings())
         val today = LocalDate.now()
 
         assertEquals(
@@ -74,7 +74,7 @@ class MigrationTest {
         }
 
         val database = ReguDatabase.open(context)
-        val repository = RoomTaskRepository(database.taskDao())
+        val repository = RoomTaskRepository(database.taskDao(), KeptSettings())
 
         assertEquals(
             listOf(task(3, "Bad putzen", 10, LocalDate.ofEpochDay(20012), LocalDate.ofEpochDay(20022))),
@@ -92,7 +92,7 @@ class MigrationTest {
         }
 
         val database = ReguDatabase.open(context)
-        val repository = RoomTaskRepository(database.taskDao())
+        val repository = RoomTaskRepository(database.taskDao(), KeptSettings())
         val day = LocalDate::ofEpochDay
 
         assertEquals(
@@ -111,7 +111,7 @@ class MigrationTest {
         }
 
         val database = ReguDatabase.open(context)
-        val repository = RoomTaskRepository(database.taskDao())
+        val repository = RoomTaskRepository(database.taskDao(), KeptSettings())
         val day = LocalDate::ofEpochDay
 
         assertEquals(
@@ -136,7 +136,7 @@ class MigrationTest {
         }
 
         val database = ReguDatabase.open(context)
-        val repository = RoomTaskRepository(database.taskDao())
+        val repository = RoomTaskRepository(database.taskDao(), KeptSettings())
         val day = LocalDate::ofEpochDay
 
         assertEquals(

@@ -6,7 +6,7 @@ description: Schließt ein Arbeitspaket oder einen Meilenstein in Regu ab. Verwe
 
 1. **Prüfen:** `scripts/check-rules.sh`, dann Tests und Lint (Befehle in `CLAUDE.md`). Hat sich die
    Oberfläche geändert, die Bilder in `feature/tasks/build/bilder` ansehen. Am Ende eines Meilensteins
-   auch die vier Maestro-Abläufe (`scripts/ablaeufe.sh`). Bei Fehlern: beheben oder ehrlich melden.
+   auch die fünf Maestro-Abläufe (`scripts/ablaeufe.sh`). Bei Fehlern: beheben oder ehrlich melden.
 2. **Gelerntes sichern:** Hat etwas nicht funktioniert und Zeit gekostet? Eine Zeile in `LESSONS.md`.
    Gilt es dauerhaft für einen Teil des Codes, zusätzlich als Regel in `.claude/rules/`.
 3. **Entscheidungen sichern:** Neue Weichenstellung? Eine Zeile in `DECISIONS.md`.
@@ -16,8 +16,8 @@ description: Schließt ein Arbeitspaket oder einen Meilenstein in Regu ab. Verwe
 6. **Commit und Push** auf den Arbeitszweig. Kein Merge.
 7. **Dem Nutzer zeigen:** Ergebnis in Alltagssprache, Screenshots, was er prüfen soll, offene Fragen.
    Dann stoppen.
-8. **Übergabe:** Steht nur noch Merge oder CI-Prüfung an, diesen Text für eine frische Haiku-Sitzung
-   ausgeben:
+8. **Übergabe:** Steht nur noch Merge oder CI-Prüfung an, nach Freigabe
+   selbst eine frische Haiku-Sitzung mit diesem Auftrag starten, nie den Nutzer darum bitten:
 
    ```
    Repo: Justify87/regu-app, PR Nr. <n>, Zweig <name>, letzter Commit <sha>.

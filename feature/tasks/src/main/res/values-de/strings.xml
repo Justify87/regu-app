@@ -15,6 +15,39 @@
     <string name="tasks_settings_days">Tage im Voraus</string>
     <string name="tasks_settings_days_less">Weniger Tage</string>
     <string name="tasks_settings_days_more">Mehr Tage</string>
+    <string name="tasks_pause">Urlaub oder Pause</string>
+    <string name="tasks_pause_none">Keine</string>
+    <string name="tasks_pause_back">Weiter am %s</string>
+    <string name="tasks_pause_planned">Ab %1$s\n%2$s</string>
+    <string name="tasks_pause_last">Bis %s</string>
+    <plurals name="tasks_pause_days">
+        <item quantity="one">%d Tag Pause</item>
+        <item quantity="other">%d Tage Pause</item>
+    </plurals>
+    <plurals name="tasks_pause_days_left">
+        <item quantity="one">Noch %d Tag Pause</item>
+        <item quantity="other">Noch %d Tage Pause</item>
+    </plurals>
+    <plurals name="tasks_pause_weeks">
+        <item quantity="one">%d Woche</item>
+        <item quantity="other">%d Wochen</item>
+    </plurals>
+    <string name="tasks_pause_month_before">Vorheriger Monat</string>
+    <string name="tasks_pause_month_after">Nächster Monat</string>
+    <string name="tasks_pause_start">Pause starten</string>
+    <string name="tasks_pause_plan">Pause planen</string>
+    <string name="tasks_pause_after">Danach</string>
+    <string name="tasks_pause_often">Wöchentlich oder öfter</string>
+    <string name="tasks_pause_often_explain">Weiter am nächsten normalen Termin</string>
+    <string name="tasks_pause_rare">Seltener</string>
+    <string name="tasks_pause_rare_explain">Was in die Pause fiel, ist am ersten Tag dran</string>
+    <string name="tasks_pause_end">Pause jetzt beenden</string>
+    <string name="tasks_pause_cancel">Pause absagen</string>
+    <string name="tasks_pause_card">Pause, weiter am %s</string>
+    <string name="tasks_day_start">Neuer Tag beginnt</string>
+    <string name="tasks_day_start_midnight">Um Mitternacht</string>
+    <string name="tasks_day_start_hour">Um %d Uhr</string>
+    <string name="tasks_day_start_explain">Was du davor abhakst, zählt noch für gestern.</string>
     <string name="tasks_settings_list">Aufgabenliste</string>
     <string name="tasks_settings_done">Heute Erledigtes zeigen</string>
     <string name="tasks_settings_look">Aussehen</string>

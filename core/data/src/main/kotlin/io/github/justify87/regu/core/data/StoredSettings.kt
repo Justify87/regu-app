@@ -12,6 +12,7 @@ import io.github.justify87.regu.core.domain.Brightness
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.core.domain.UserSettings.Companion.DAYS_AHEAD
+import io.github.justify87.regu.core.domain.UserSettings.Companion.DAY_STARTS
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -21,6 +22,8 @@ private val ShowDone = booleanPreferencesKey("showDone")
 private val BrightnessName = stringPreferencesKey("brightness")
 private val ColorName = stringPreferencesKey("color")
 private val ReadNames = booleanPreferencesKey("readNames")
+private val Pauses = stringPreferencesKey("pauses")
+private val DayStartsAt = intPreferencesKey("dayStartsAt")
 
 private val Default = UserSettings()
 
@@ -39,6 +42,8 @@ internal fun MutablePreferences.store(new: UserSettings) {
     this[ColorName] = new.color.name
     this[ReadNames] = new.readNames
     store(new.taskColors)
+    this[Pauses] = new.pauses.asText()
+    this[DayStartsAt] = new.dayStartsAt.coerceIn(DAY_STARTS)
 }
 
 /** Was fehlt oder aus einer neueren Version stammt, bekommt die Voreinstellung. */
@@ -49,4 +54,6 @@ internal fun Preferences.toSettings() = UserSettings(
     color = AppColor.entries.find { it.name == this[ColorName] } ?: Default.color,
     readNames = this[ReadNames] ?: Default.readNames,
     taskColors = toColors(),
+    pauses = this[Pauses]?.toPauses() ?: Default.pauses,
+    dayStartsAt = (this[DayStartsAt] ?: Default.dayStartsAt).coerceIn(DAY_STARTS),
 )

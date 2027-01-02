@@ -7,7 +7,11 @@ name: Teil Einspielen
 - assertVisible: "Noch keine Aufgaben.*"
 - tapOn: "Mehr"
 - tapOn: "Einstellungen"
+- scrollUntilVisible:
+    element: "Sicherung einspielen"
 - tapOn: "Sicherung einspielen"
+- scrollUntilVisible: # ältere Testdateien können davor liegen
+    element: ${DATEI}
 - tapOn: ${DATEI}
 - assertVisible: "2 Aufgaben eingespielt"
 - tapOn: "Zurück"

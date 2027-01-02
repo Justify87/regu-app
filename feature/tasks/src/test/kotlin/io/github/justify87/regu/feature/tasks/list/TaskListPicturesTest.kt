@@ -2,6 +2,7 @@ package io.github.justify87.regu.feature.tasks.list
 
 import io.github.justify87.regu.core.domain.ColorPlace
 import io.github.justify87.regu.core.domain.Palette
+import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.Shade
 import io.github.justify87.regu.core.domain.Task
@@ -31,7 +32,7 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
     private fun show(name: String, colors: TaskColors, open: LocalDate = today) = show(name) {
         // Ein anderer Tag als heute steht so auf der ersten Karte, ohne zu blättern.
         val days = tasks.planFrom(today, daysAhead = 5).dropWhile { it.day != open }
-        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}))
+        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}, {}))
     }
 
     @Test
@@ -45,6 +46,17 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
 
     @Test
     fun listeMorgen() = show("liste-morgen", TaskColors(Palette.TRAFFIC), open = today.plusDays(1))
+
+    @Test
+    fun listePause() {
+        val pause = Pause(today.minusDays(3), today.plusDays(11))
+        // Auch eine Farbe für "Noch nicht dran" darf in der Pause nicht erscheinen.
+        val days = tasks.planFrom(today, daysAhead = 5, pauses = listOf(pause))
+        show("liste-pause") {
+            val state = TaskListUiState.Ready(today, days, hasTasks = true, colors = TaskColors(Palette.TRAFFIC), pausedUntil = pause.until)
+            TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}))
+        }
+    }
 
     @Test
     fun listeOhneFarbe() = show("liste-aus", TaskColors(place = ColorPlace.OFF))

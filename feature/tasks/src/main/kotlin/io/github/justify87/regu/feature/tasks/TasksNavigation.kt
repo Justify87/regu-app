@@ -8,6 +8,7 @@ import io.github.justify87.regu.feature.tasks.edit.EditTaskRoute
 import io.github.justify87.regu.feature.tasks.history.TaskHistoryRoute
 import io.github.justify87.regu.feature.tasks.list.TaskListLinks
 import io.github.justify87.regu.feature.tasks.list.TaskListRoute
+import io.github.justify87.regu.feature.tasks.pause.PauseRoute
 import io.github.justify87.regu.feature.tasks.settings.AboutRoute
 import io.github.justify87.regu.feature.tasks.settings.CategoriesRoute
 import io.github.justify87.regu.feature.tasks.settings.License
@@ -31,6 +32,9 @@ data class TaskHistoryKey(val taskId: Long) : NavKey
 data object SettingsKey : NavKey
 
 @Serializable
+data object PauseKey : NavKey
+
+@Serializable
 data object TaskColorsKey : NavKey
 
 @Serializable
@@ -50,6 +54,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
                 onNewTask = { onOpen(EditTaskKey(epochDay = it.toEpochDay())) },
                 onEditTask = { onOpen(EditTaskKey(it)) },
                 onSettings = { onOpen(SettingsKey) },
+                onPause = { onOpen(PauseKey) },
             ),
         )
     }
@@ -63,8 +68,17 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
     }
     entry<TaskHistoryKey> { key -> TaskHistoryRoute(taskId = key.taskId, onBack = onBack) }
     entry<SettingsKey> {
-        SettingsRoute(SettingsLinks(onColors = { onOpen(TaskColorsKey) }, onCategories = { onOpen(CategoriesKey) }, onAbout = { onOpen(AboutKey) }, onBack = onBack))
+        SettingsRoute(
+            SettingsLinks(
+                onPause = { onOpen(PauseKey) },
+                onColors = { onOpen(TaskColorsKey) },
+                onCategories = { onOpen(CategoriesKey) },
+                onAbout = { onOpen(AboutKey) },
+                onBack = onBack,
+            ),
+        )
     }
+    entry<PauseKey> { PauseRoute(onBack) }
     entry<TaskColorsKey> { TaskColorsRoute(onBack) }
     entry<CategoriesKey> { CategoriesRoute(onBack) }
     entry<AboutKey> { AboutRoute(onLicense = { onOpen(LicenseKey(it)) }, onBack = onBack) }

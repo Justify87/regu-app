@@ -37,6 +37,8 @@ env:
 - tapOn: "Mehr"
 - tapOn: "Einstellungen"
 - assertVisible: "Aus"
+- scrollUntilVisible:
+    element: "Sicherung einspielen"
 - tapOn: "Sicherung einspielen"
 - tapOn:
     text: "regu-auto-.*"
