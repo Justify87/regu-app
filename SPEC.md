@@ -75,7 +75,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M15](docs/milestones/M15.md) | Icons für Aufgaben und Kategorien: ein Katalog, vier Stile, Suche | Icons suchen, wählen und behalten, auch nach Neustart, Rückgängig und Sicherung, 95 % der Testanfragen treffen, vom Nutzer abgenommen | VERIFIED (02.01.2027, vom Nutzer abgenommen) |
 | [M16](docs/milestones/M16.md) | Pause und Tagesbeginn | Nach einer Pause ist nichts zusätzlich überfällig, der Tag wechselt zur gewählten Stunde, vom Nutzer abgenommen | VERIFIED (02.01.2027, vom Nutzer abgenommen) |
 | [M17](docs/milestones/M17.md) | Testmodus: Beispielaufgaben auf Knopfdruck, getrennt von den echten, Tag vorstellen (nach M18) | Nach dem Ausschalten ist alles wie vorher, keine Sicherung wird berührt, an jedem Tag sind alle Farben zu sehen, vom Nutzer abgenommen | TODO |
-| [M18](docs/milestones/M18.md) | Schneller ausprobieren: Werkstatt, Absichern, Version | Vom fertigen Code bis zur Datei im Chat höchstens 2 Minuten, Gerätetests höchstens 3, vom Nutzer abgenommen | DOING |
+| [M18](docs/milestones/M18.md) | Schneller ausprobieren: Werkstatt, Absichern, Version | Vom fertigen Code bis zur Datei im Chat höchstens 2 Minuten, Gerätetests höchstens 3, vom Nutzer abgenommen | VERIFIED (02.01.2027, vom Nutzer abgenommen) |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

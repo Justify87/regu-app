@@ -1,7 +1,7 @@
-**Meilenstein:** M01 bis M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M18 läuft** (`docs/milestones/M18.md`),
-Zweig `m18-werkstatt`. Alle vier Schritte fertig, Abnahme offen. Ungeprüft: der Teil `regu-dev` der CI, er läuft erst beim nächsten Merge.
+**Meilenstein:** M01 bis M16 und M18 sind abgenommen (M05 ohne Handy-Messung). Gearbeitet wird in drei Stufen, siehe `CLAUDE.md`.
+Noch zu prüfen: ob nach dem Merge von M18 der Teil `regu-dev` der CI auf `main` grün war, er lief dort zum ersten Mal.
 
-**Als Nächstes:** Abnahme von M18 ("passt so"), dann das nächste Feature. Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
+**Als Nächstes:** Der Nutzer nennt das nächste Feature. Fertig geplant ist M17 (Testmodus, `docs/milestones/M17.md`), nur auf seine Zustimmung.
 
 **Icons:** Katalog `Motifs.kt` und Suche `IconSearch.kt` (domain), Zeichnungen `MotifDrawing` und `SoftColor` (designsystem), Seiten in
 `feature/tasks/icons`. Aussehen der Kategorien steht je Name in `TaskRepository.looks`, geändert wird es nur über `TaskUndo.changeCategory`.
