@@ -55,6 +55,7 @@ expect_failure "Versionen fest angeben" "echo 'x = \"1.+\"' >> gradle/libs.versi
 expect_failure "Keine Internet-Berechtigung" \
   "echo '<!-- android.permission.INTERNET -->' >> app/src/main/AndroidManifest.xml"
 expect_failure "Signierschlüssel im Repo" "touch a.p12 && git add -f a.p12"
+expect_failure "Skript nicht ausführbar" "chmod -x scripts/probe.sh"
 expect_failure "fehlt in ARCHITECTURE.md" "echo 'include(\":feature:neu\")' >> settings.gradle.kts"
 expect_failure "CLAUDE.md hat" "seq 100 >> CLAUDE.md"
 expect_failure "docs/STATUS.md hat" "seq 40 >> docs/STATUS.md"

@@ -39,8 +39,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           texte=nein gruen=nein
+          schon=$(scripts/schon-gruen.sh) # läuft überall, zählt nur auf main: So fällt ein Fehler darin vor dem Merge auf
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            if [[ "$GITHUB_REF_NAME" == main ]]; then gruen=$(scripts/schon-gruen.sh); else texte=$(scripts/nur-texte.sh); fi
+            if [[ "$GITHUB_REF_NAME" == main ]]; then gruen=$schon; else texte=$(scripts/nur-texte.sh); fi
           fi
           echo "Nur Texte geändert: $texte, derselbe Inhalt war schon grün: $gruen"
           echo "texte=$texte" >> "$GITHUB_OUTPUT"
