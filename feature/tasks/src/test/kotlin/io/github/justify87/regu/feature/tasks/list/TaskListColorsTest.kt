@@ -7,6 +7,7 @@ import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
+import io.github.justify87.regu.core.domain.TestMode
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.feature.tasks.CategoryRepository
@@ -56,7 +57,12 @@ class TaskListColorsTest {
             override fun saveIfChanged() = Unit
             override suspend fun failureSeen() = Unit
         }
-        val model = TaskListViewModel(repository, today, settings, TaskUndo(repository, today), noBackup)
+        val noTestMode = object : TestMode {
+            override val on = flowOf(false)
+            override suspend fun turnOn() = Unit
+            override suspend fun turnOff() = Unit
+        }
+        val model = TaskListViewModel(repository, today, settings, TaskUndo(repository, today), noBackup, noTestMode)
         backgroundScope.launch(dispatcher) { model.uiState.collect {} }
         fun ready() = model.uiState.value as TaskListUiState.Ready
         fun names() = ready().days.first().tasks.map { it.task.title }

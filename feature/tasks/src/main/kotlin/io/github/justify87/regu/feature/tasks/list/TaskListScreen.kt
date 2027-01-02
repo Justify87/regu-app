@@ -80,6 +80,7 @@ internal class TaskListLinks(
     val onEditTask: (Long) -> Unit,
     val onSettings: () -> Unit,
     val onPause: () -> Unit,
+    val onTestMode: () -> Unit,
 )
 
 @Composable
@@ -140,9 +141,10 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
         ) { page ->
             val tasks = state.days.getOrNull(page)?.tasks.orEmpty()
             Column {
-                if (page == 0 && state.pausedUntil != null) {
-                    val sides = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                    PauseCard(state.pausedUntil, state.today, links.onPause, sides.padding(horizontal = 12.dp).padding(top = 12.dp))
+                if (page == 0) {
+                    val place = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal = 12.dp).padding(top = 12.dp)
+                    if (state.testMode) TestModeCard(links.onTestMode, place)
+                    if (state.pausedUntil != null) PauseCard(state.pausedUntil, state.today, links.onPause, place)
                 }
                 if (tasks.isEmpty()) {
                     EmptyDay(stringResource(if (state.hasTasks) R.string.tasks_empty_day else R.string.tasks_empty))

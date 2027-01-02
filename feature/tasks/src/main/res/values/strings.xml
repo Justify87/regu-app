@@ -152,6 +152,8 @@
     <string name="tasks_category_remove">Remove, keep the tasks</string>
     <string name="tasks_category_renamed">%1$s is now %2$s</string>
     <string name="tasks_category_removed">%s removed</string>
+    <string name="tasks_test_mode">Test mode</string>
+    <string name="tasks_test_mode_explain">Shows sample tasks to try things out. Your own tasks are hidden in the meantime and stay as they are.</string>
     <string name="tasks_about">About Regu</string>
     <string name="tasks_about_version">Version</string>
     <string name="tasks_about_data">Your data</string>
@@ -320,6 +322,7 @@
     <string name="tasks_auto_backup">Automatic backup</string>
     <string name="tasks_auto_backup_off">Off</string>
     <string name="tasks_auto_backup_on">On</string>
+    <string name="tasks_auto_backup_resting">Paused in test mode</string>
     <string name="tasks_auto_backup_last">Last backup %1$s</string>
     <string name="tasks_auto_backup_failed">Did not work</string>
     <string name="tasks_auto_backup_explain">Regu backs up when you leave the app and something has changed. The last five files are kept.</string>

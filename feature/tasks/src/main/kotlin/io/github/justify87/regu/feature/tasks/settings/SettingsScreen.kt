@@ -1,5 +1,6 @@
 package io.github.justify87.regu.feature.tasks.settings
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -10,6 +11,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,24 +56,26 @@ internal class SettingsLinks(
 private enum class Open { DAY_START, BRIGHTNESS, COLOR, AUTO_BACKUP }
 
 @Composable
-internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = metroViewModel()) {
+internal fun SettingsRoute(links: SettingsLinks, atTestMode: Boolean, viewModel: SettingsViewModel = metroViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    SettingsScreen(state, viewModel::onAction, links)
+    SettingsScreen(state, viewModel::onAction, links, atTestMode)
 }
 
 /** Alles gilt sofort. Der Stand steht unter dem Namen, damit man zum Nachsehen nichts öffnen muss. */
 @Composable
-internal fun SettingsScreen(state: SettingsUiState, onAction: (SettingsAction) -> Unit, links: SettingsLinks) {
+internal fun SettingsScreen(state: SettingsUiState, onAction: (SettingsAction) -> Unit, links: SettingsLinks, atTestMode: Boolean = false) {
     val host = remember { SnackbarHostState() }
     val title = stringResource(R.string.tasks_settings)
+    val scroll = rememberScrollState()
     PaperPage(
         name = title,
         bar = { BarIcon(DesignR.drawable.ic_back, stringResource(R.string.tasks_back), links.onBack) },
         title = { PageTitle(title) },
-        scroll = rememberScrollState(),
+        scroll = scroll,
         snackbar = { SnackbarHost(host) },
     ) {
         if (state is SettingsUiState.Ready) {
+            if (atTestMode) ScrollToEndOnce(scroll)
             Groups(state, onAction, links)
             BackupNoticeEffect(state.notice, host, onShown = { onAction(SettingsAction.NoticeShown) })
             if (state.pendingImport != null) ImportDialog(state.pendingImport, state.taskCount, onAction)
@@ -116,10 +120,16 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         }
     }
     Group(stringResource(R.string.tasks_settings_backup_title)) {
-        SettingLine(DesignR.drawable.ic_folder, stringResource(R.string.tasks_auto_backup), state.auto.text(state.today)) { open = Open.AUTO_BACKUP }
-        val backup = rememberBackupFiles(state.today, onAction)
+        val auto = if (state.testMode) stringResource(R.string.tasks_auto_backup_resting) else state.auto.text(state.today)
+        SettingLine(DesignR.drawable.ic_folder, stringResource(R.string.tasks_auto_backup), auto, enabled = !state.testMode) { open = Open.AUTO_BACKUP }
+        val backup = rememberBackupFiles(if (state.testMode) "regu-test-${state.today}" else "regu-${state.today}", onAction)
         SettingLine(DesignR.drawable.ic_save, stringResource(R.string.tasks_backup_create), enabled = state.taskCount > 0, onClick = backup.create)
         SettingLine(DesignR.drawable.ic_restore, stringResource(R.string.tasks_backup_restore), onClick = backup.restore)
+    }
+    Group {
+        SwitchLine(DesignR.drawable.ic_test, stringResource(R.string.tasks_test_mode), state.testMode, stringResource(R.string.tasks_test_mode_explain)) {
+            onAction(SettingsAction.UseTestMode(it))
+        }
     }
     Group { SettingLine(DesignR.drawable.ic_info, stringResource(R.string.tasks_about), onClick = links.onAbout) }
     when (open) {
@@ -194,3 +204,14 @@ private fun ColorSheet(now: AppColor, onPick: (AppColor) -> Unit, onClosed: () -
             })
         }
     }
+
+/** Der Testmodus steht fast ganz unten. Nach dem Zurückkommen von einer anderen Seite bleibt die Stelle, wie sie war. */
+@Composable
+private fun ScrollToEndOnce(scroll: ScrollState) {
+    var done by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (done) return@LaunchedEffect
+        done = true
+        scroll.scrollTo(scroll.maxValue)
+    }
+}

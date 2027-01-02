@@ -152,6 +152,8 @@
     <string name="tasks_category_remove">Entfernen, Aufgaben bleiben</string>
     <string name="tasks_category_renamed">%1$s heißt jetzt %2$s</string>
     <string name="tasks_category_removed">%s entfernt</string>
+    <string name="tasks_test_mode">Testmodus</string>
+    <string name="tasks_test_mode_explain">Zeigt Beispielaufgaben zum Ausprobieren. Deine eigenen Aufgaben sind so lange ausgeblendet und bleiben, wie sie sind.</string>
     <string name="tasks_about">Über Regu</string>
     <string name="tasks_about_version">Version</string>
     <string name="tasks_about_data">Deine Daten</string>
@@ -320,6 +322,7 @@
     <string name="tasks_auto_backup">Automatisch sichern</string>
     <string name="tasks_auto_backup_off">Aus</string>
     <string name="tasks_auto_backup_on">An</string>
+    <string name="tasks_auto_backup_resting">Ruht im Testmodus</string>
     <string name="tasks_auto_backup_last">Zuletzt %1$s</string>
     <string name="tasks_auto_backup_failed">Hat nicht geklappt</string>
     <string name="tasks_auto_backup_explain">Regu sichert beim Verlassen der App, wenn sich etwas geändert hat. Die letzten fünf Dateien bleiben.</string>

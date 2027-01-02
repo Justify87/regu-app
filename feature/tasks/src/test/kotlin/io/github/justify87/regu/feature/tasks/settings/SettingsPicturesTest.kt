@@ -49,4 +49,9 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
 
     @Test
     fun ueberRegu() = show("ueber-regu") { AboutScreen("0.1.0 (1)", {}, {}) }
+
+    @Test
+    fun testmodus() = show("testmodus", scrollTo = "Testmodus") {
+        SettingsScreen(settings.copy(testMode = true, auto = AutoBackupState("Dokumente", settings.today)), {}, links)
+    }
 }

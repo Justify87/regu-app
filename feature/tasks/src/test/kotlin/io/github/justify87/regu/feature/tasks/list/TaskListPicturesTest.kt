@@ -11,7 +11,9 @@ import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.Shade
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
+import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.planFrom
+import io.github.justify87.regu.core.domain.sampleTasks
 import io.github.justify87.regu.feature.tasks.PicturesTest
 import io.github.justify87.regu.feature.tasks.icons.AppIcons
 import java.time.LocalDate
@@ -37,7 +39,7 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
     private fun show(name: String, colors: TaskColors, open: LocalDate = today) = show(name) {
         // Ein anderer Tag als heute steht so auf der ersten Karte, ohne zu blättern.
         val days = tasks.planFrom(today, daysAhead = 5).dropWhile { it.day != open }
-        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}, {}))
+        TaskListScreen(TaskListUiState.Ready(today, days, hasTasks = true, colors = colors), {}, TaskListLinks({}, {}, {}, {}, {}))
     }
 
     @Test
@@ -59,7 +61,7 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
         val days = tasks.planFrom(today, daysAhead = 5, pauses = listOf(pause))
         show("liste-pause") {
             val state = TaskListUiState.Ready(today, days, hasTasks = true, colors = TaskColors(Palette.TRAFFIC), pausedUntil = pause.until)
-            TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}))
+            TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}, {}))
         }
     }
 
@@ -71,7 +73,7 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
             "Haushalt" to CategoryLook(IconChoice("Besen"), CategoryColor.BLUE),
         )
         val state = TaskListUiState.Ready(today, days, true, listOf("Auto", "Garten", "Haushalt"), "Haushalt", icons = AppIcons(style, looks))
-        TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}))
+        TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}, {}))
     }
 
     @Test
@@ -85,4 +87,14 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
 
     @Test
     fun listeOhneFarbe() = show("liste-aus", TaskColors(place = ColorPlace.OFF))
+
+    @Test
+    fun listeTestmodus() = show("liste-testmodus") {
+        val samples = sampleTasks(today, german = true)
+        val tasks = samples.tasks.mapIndexed { id, it -> Task(id.toLong(), it.title, it.rule, it.history.maxOrNull(), it.dueOn, it.category, it.note, it.icon) }
+        val state = TaskListUiState.Ready(
+            today, tasks.planFrom(today, daysAhead = 5), true, tasks.categories(), icons = AppIcons(looks = samples.looks), testMode = true,
+        )
+        TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}, {}))
+    }
 }

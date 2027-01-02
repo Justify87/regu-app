@@ -30,8 +30,9 @@ data class EditTaskKey(val taskId: Long? = null, val epochDay: Long? = null) : N
 @Serializable
 data class TaskHistoryKey(val taskId: Long) : NavKey
 
+/** Mit [atTestMode] steht die Seite gleich beim Testmodus. */
 @Serializable
-data object SettingsKey : NavKey
+data class SettingsKey(val atTestMode: Boolean = false) : NavKey
 
 @Serializable
 data object PauseKey : NavKey
@@ -61,8 +62,9 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
             TaskListLinks(
                 onNewTask = { onOpen(EditTaskKey(epochDay = it.toEpochDay())) },
                 onEditTask = { onOpen(EditTaskKey(it)) },
-                onSettings = { onOpen(SettingsKey) },
+                onSettings = { onOpen(SettingsKey()) },
                 onPause = { onOpen(PauseKey) },
+                onTestMode = { onOpen(SettingsKey(atTestMode = true)) },
             ),
         )
     }
@@ -75,7 +77,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
         )
     }
     entry<TaskHistoryKey> { key -> TaskHistoryRoute(taskId = key.taskId, onBack = onBack) }
-    entry<SettingsKey> {
+    entry<SettingsKey> { key ->
         SettingsRoute(
             SettingsLinks(
                 onPause = { onOpen(PauseKey) },
@@ -85,6 +87,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
                 onAbout = { onOpen(AboutKey) },
                 onBack = onBack,
             ),
+            atTestMode = key.atTestMode,
         )
     }
     entry<PauseKey> { PauseRoute(onBack) }

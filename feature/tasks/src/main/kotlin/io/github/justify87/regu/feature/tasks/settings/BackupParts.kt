@@ -15,13 +15,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.justify87.regu.core.domain.BackupContent
 import io.github.justify87.regu.feature.tasks.R
-import java.time.LocalDate
 
 internal class BackupFiles(val create: () -> Unit, val restore: () -> Unit)
 
 /** Wohin gesichert und woher gelesen wird, bestimmt die Dateiauswahl von Android. */
 @Composable
-internal fun rememberBackupFiles(today: LocalDate, onAction: (SettingsAction) -> Unit): BackupFiles {
+internal fun rememberBackupFiles(name: String, onAction: (SettingsAction) -> Unit): BackupFiles {
     val create = rememberLauncherForActivityResult(CreateDocument("application/json")) { file ->
         if (file != null) onAction(SettingsAction.Export(file.toString()))
     }
@@ -30,7 +29,7 @@ internal fun rememberBackupFiles(today: LocalDate, onAction: (SettingsAction) ->
         if (file != null) onAction(SettingsAction.ReadBackup(file.toString()))
     }
     return BackupFiles(
-        create = { create.launchIfPossible("regu-$today.json") },
+        create = { create.launchIfPossible("$name.json") },
         restore = { pick.launchIfPossible(arrayOf("*/*")) },
     )
 }
