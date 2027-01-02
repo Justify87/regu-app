@@ -1,7 +1,7 @@
 **Meilenstein:** M01 bis M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M18 läuft** (`docs/milestones/M18.md`),
-Zweig `m18-werkstatt`. Fertig: Schritt 1 bis 3. Ungeprüft: der Teil `regu-dev` der CI, er läuft erst beim nächsten Merge.
+Zweig `m18-werkstatt`. Alle vier Schritte fertig, Abnahme offen. Ungeprüft: der Teil `regu-dev` der CI, er läuft erst beim nächsten Merge.
 
-**Als Nächstes:** M18 Schritt 4 (Gerätetests statt Maestro). Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
+**Als Nächstes:** Abnahme von M18 ("passt so"), dann das nächste Feature. Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
 
 **Icons:** Katalog `Motifs.kt` und Suche `IconSearch.kt` (domain), Zeichnungen `MotifDrawing` und `SoftColor` (designsystem), Seiten in
 `feature/tasks/icons`. Aussehen der Kategorien steht je Name in `TaskRepository.looks`, geändert wird es nur über `TaskUndo.changeCategory`.

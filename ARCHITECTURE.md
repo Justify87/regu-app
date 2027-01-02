@@ -10,6 +10,7 @@
 | `:core:designsystem` | Theme, eigene Bausteine und die Zeichnungen der Icons | nichts |
 | `:feature:tasks` | Bildschirme rund um Aufgaben, samt Einstellungen und Sicherung | `:core:domain`, `:core:designsystem` |
 | `:benchmark` | Misst Start und Scrollen, erzeugt das Startprofil. Nicht Teil der App | `:app` (nur von außen) |
+| `:devicetest` | Bedient die fertige App im Emulator von außen: Dateiauswahl, Neuinstallation, Neustart. Nicht Teil der App | `:app` (nur von außen) |
 
 `build-logic` enthält die gemeinsamen Build-Regeln (`regu.*`-Plugins). `scripts/check-rules.sh`
 prüft die Spalte "Darf kennen" automatisch.
@@ -54,7 +55,8 @@ Module für spätere Ideen (Widget, Erinnerungen) nicht vorab leer anlegen.
 ## Emulator und Maestro
 
 Laufen nur am PC, nicht in der CI. Der Emulator `regu` ist x86_64 mit Android 16 (API 36) in der
-Auflösung des OnePlus 12 (1440 x 3168). Maestro bedient darin die Variante `dev` wie ein Nutzer, die
+Auflösung des OnePlus 12 (1440 x 3168). `:devicetest` (UI Automator von Google) bedient darin die Variante
+`dev` rund um Dateiauswahl, Neuinstallation und Neustart, Maestro die übrigen Wege (D064). Maestro bedient darin die Variante `dev` wie ein Nutzer, die
 Abläufe liegen in `.maestro/`. `.mcp.json` bindet den MCP-Server von Maestro an, damit Claude den
 Bildschirm direkt lesen kann. Werkzeuge und Daten liegen unter `E:\Android`.
 

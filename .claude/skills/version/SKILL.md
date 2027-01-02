@@ -8,7 +8,7 @@ Jeder Schritt mit dem Nutzer, Veröffentlichen nur nach eigener Freigabe. "Passt
 
 1. **Klären:** Was ist seit der letzten Version neu, wer bekommt sie, auf welchem Weg?
 2. **Signierschlüssel:** Ohne endgültigen Schlüssel keine echte Version (D009). Er entscheidet für immer, ob Updates möglich sind.
-3. **Voller Emulator-Lauf**, dazu Neuinstallation mit Einspielen der Sicherung (`scripts/neuinstallation.sh`).
+3. **Voller Emulator-Lauf** (`scripts/geraetetest.sh`, `scripts/ablaeufe.sh`), samt Neuinstallation mit Einspielen der Sicherung.
 4. **Auf dem echten Handy, durch den Nutzer:** Update über die vorige Version mit echten alten Daten, Sichern und Einspielen,
    Alltag, TalkBack. Eine kurze Liste zum Abhaken geben.
 5. **Tempo:** Startprofil neu aufzeichnen (`scripts/startprofil.sh`). Die Messung am Handy nur, wenn der Nutzer sie will (M05).

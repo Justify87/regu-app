@@ -62,11 +62,11 @@ scripts/probe.sh :feature:tasks:testDebugUnitTest --tests '*.list.*'  # Werkstat
 scripts/absichern.sh <Zweig> "<PR-Titel>"                    # Absichern: alles prüfen, in eigener Kopie (Haiku)
 scripts/check-rules.sh                                       # Architektur- und Harness-Regeln
 
-emulator -avd regu -no-snapshot -no-metrics -crash-report-mode never  # Emulator starten (im Hintergrund)
+emulator -avd regu -no-window -no-snapshot -no-metrics -crash-report-mode never  # Emulator im Hintergrund, mit Fenster viel langsamer
+scripts/geraetetest.sh                                       # Ende des Arbeitstags: Gerätetests, baut und installiert selbst
 ./gradlew :app:assembleDev                                   # vor den Abläufen: "Regu Dev" bauen und installieren
 adb -s emulator-5554 install -r app/build/outputs/apk/dev/app-dev.apk
 scripts/ablaeufe.sh                                          # Ende des Arbeitstags: Abläufe im Emulator ("Regu Dev")
-scripts/neuinstallation.sh                                   # Version: sichern, neu installieren, einspielen
 scripts/startprofil.sh                                       # Version: Startprofil neu aufzeichnen (Emulator)
 scripts/tempo.sh <Gerät> <APK> <Name>                        # Start und Scrollen messen (echtes Handy)
 adb -s emulator-5554 emu kill                                # Emulator beenden

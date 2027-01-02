@@ -4,6 +4,8 @@ paths:
 ---
 # Regeln für Maestro-Abläufe
 
+Die vier Abläufe bleiben (D064). Dateiauswahl, Neuinstallation und Neustart mit Sicherung prüft `devicetest/`.
+
 - Verhalten und Aussehen prüft der PC (`app/src/test`, D042). Ein neuer Ablauf nur für das, was dort nicht geht:
   echter Neustart, verkleinerte App, Dateiauswahl, Tastatur.
 - `appId` ist immer `io.github.justify87.regu.dev`. Vorher die aktuelle APK installieren, sonst

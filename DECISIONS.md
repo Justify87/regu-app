@@ -68,6 +68,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D061 | "Regu Probe" als eigene App, am PC gebaut und als Datei im Chat verschickt, kein ADB-Zugriff aufs Handy. Ihre Daten dürfen gelöscht werden (M18) (Nutzer, 02.01.2027) | Der lokale Schlüssel passt nicht zu "Regu Dev" (L009). Kein Warten auf GitHub, keine Umstellung alter Daten bei jedem Versuch |
 | D062 | Reine Befehle (Prüflauf, CI, Merge) laufen in einer kleinen Haiku-Sitzung, alles mit Nachdenken in der Hauptsitzung (M18) (Nutzer, 02.01.2027) | Ein Schritt in der großen Sitzung liest rund dreimal so viel mit, auf dem teureren Modell |
 | D063 | "Regu Dev" entsteht nur noch aus `main`, Zwischenstände der Werkstatt prüft die CI nicht (M18) (Nutzer, 02.01.2027) | Bisher landete auch Halbfertiges in "Regu Dev". Nach dem Merge wird derselbe Inhalt nicht ein zweites Mal getestet |
+| D064 | Dateiauswahl, Neuinstallation und Neustart prüft UI Automator (`:devicetest`), die vier übrigen Abläufe bleiben bei Maestro (M18) (Nutzer, 02.01.2027) | Der Ersatz fand einen Fehler, den Maestro übersah. Alles umzubauen kostet Stunden und bringt dem Nutzer nichts, weil er auf die Abläufe nicht wartet |
 
 ## D009: Temporärer Dev-Schlüssel
 
