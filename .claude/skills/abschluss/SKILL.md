@@ -16,8 +16,8 @@ description: Schließt ein Arbeitspaket oder einen Meilenstein in Regu ab. Verwe
 6. **Commit und Push** auf den Arbeitszweig. Kein Merge.
 7. **Dem Nutzer zeigen:** Ergebnis in Alltagssprache, Screenshots, was er prüfen soll, offene Fragen.
    Dann stoppen.
-8. **Übergabe:** Steht nur noch Merge oder CI-Prüfung an, diesen Text für eine frische Haiku-Sitzung
-   ausgeben:
+8. **Übergabe:** Steht nur noch Merge oder CI-Prüfung an, nach Freigabe
+   selbst eine frische Haiku-Sitzung mit diesem Auftrag starten, nie den Nutzer darum bitten:
 
    ```
    Repo: Justify87/regu-app, PR Nr. <n>, Zweig <name>, letzter Commit <sha>.
