@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -96,7 +97,8 @@ class SettingsTest {
         app.tap("Aus")
         app.tap("Zurück")
         app.see("Aussehen")
-        app.see("Aus")
+        // einmal bei den Farben, einmal beim automatischen Sichern
+        app.waitUntil(10_000) { app.onAllNodesWithText("Aus").fetchSemanticsNodes().size == 2 }
     }
 
     @Test

@@ -4,12 +4,19 @@ import android.content.Context
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
+import io.github.justify87.regu.core.domain.Settings
+import io.github.justify87.regu.core.domain.Shade
+import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.TaskInput
+import io.github.justify87.regu.core.domain.UserSettings
 import java.io.File
 import java.time.LocalDate
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -24,7 +31,8 @@ class BackupTest {
     private val today = LocalDate.of(2026, 12, 31)
     private val database = ReguDatabase.open(context)
     private val repository = RoomTaskRepository(database.taskDao())
-    private val backup = FileBackup(database.taskDao(), context.contentResolver)
+    private val settings = KeptSettings()
+    private val backup = FileBackup(database.taskDao(), settings, context.contentResolver)
     private val file = File(context.cacheDir, "regu.json")
     private val uri = Uri.fromFile(file).toString()
 
@@ -42,7 +50,9 @@ class BackupTest {
         repository.complete(id, today)
     }
 
-    private suspend fun readTasks() = (backup.read(uri) as BackupContent.Tasks).tasks
+    private suspend fun readAll() = backup.read(uri) as BackupContent.Tasks
+
+    private suspend fun readTasks() = readAll().tasks
 
     @Test
     fun `Export und Import in eine leere App bringt alles samt Verlauf zurueck`() = runTest {
@@ -53,7 +63,7 @@ class BackupTest {
         repository.tasks.first().forEach { repository.delete(it.id) }
         assertEquals(0, everything().size)
 
-        backup.import(readTasks(), replace = false)
+        backup.import(readAll(), replace = false)
         assertEquals(before, everything())
         assertEquals(3, before.first().history.size)
     }
@@ -65,11 +75,38 @@ class BackupTest {
         val saved = everything()
         database.taskDao().insertRecord(record("Neu", 3, today))
 
-        backup.import(readTasks(), replace = true)
+        backup.import(readAll(), replace = true)
         assertEquals(saved, everything())
 
-        backup.import(readTasks(), replace = false)
+        backup.import(readAll(), replace = false)
         assertEquals(saved + saved, everything())
+    }
+
+    @Test
+    fun `Einstellungen kommen beim Ersetzen und in die leere App zurueck, beim Hinzufuegen nicht`() = runTest {
+        val chosen = UserSettings(daysAhead = 9, showDone = false, taskColors = TaskColors(Palette.TRAFFIC, lastAfter = 8, done = Shade(0.8f, 0.1f, 200f)))
+        fill()
+        settings.change { chosen }
+        backup.export(uri)
+        settings.change { UserSettings() }
+
+        backup.import(readAll(), replace = false)
+        assertEquals(UserSettings(), settings.current.value)
+        backup.import(readAll(), replace = true)
+        assertEquals(chosen, settings.current.value)
+
+        settings.change { UserSettings() }
+        repository.tasks.first().forEach { repository.delete(it.id) }
+        backup.import(readAll(), replace = false)
+        assertEquals(chosen, settings.current.value)
+    }
+
+    @Test
+    fun `ohne oder mit unlesbaren Einstellungen bleiben die Aufgaben lesbar`() {
+        fun decode(settings: String) = BackupFormat.decode("""{"format":"regu-backup","version":4,$settings"tasks":[]}""") as BackupContent.Tasks
+        assertNull(decode("").settings)
+        assertNull(decode("\"settings\":{\"daysAhead\":\"viele\"},").settings)
+        assertEquals(UserSettings(daysAhead = 3), decode("\"settings\":{\"daysAhead\":3,\"neu\":1.5},").settings)
     }
 
     @Test
@@ -142,4 +179,10 @@ class BackupTest {
         assertEquals(BackupContent.Unreadable, backup.read(missing))
         assertNull(backup.export(missing))
     }
+}
+
+internal class KeptSettings : Settings {
+    override val current = MutableStateFlow(UserSettings())
+
+    override suspend fun change(change: (UserSettings) -> UserSettings) = current.update(change)
 }

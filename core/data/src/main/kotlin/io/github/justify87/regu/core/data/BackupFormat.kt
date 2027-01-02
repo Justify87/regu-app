@@ -4,6 +4,7 @@ import io.github.justify87.regu.core.domain.BackupContent
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.TaskRecord
+import io.github.justify87.regu.core.domain.UserSettings
 import java.time.DateTimeException
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -20,9 +21,10 @@ internal object BackupFormat {
     private const val FORMAT = "regu-backup"
     private const val VERSION = 4
 
-    fun encode(tasks: List<TaskRecord>): String = JSONObject()
+    fun encode(tasks: List<TaskRecord>, settings: UserSettings): String = JSONObject()
         .put("format", FORMAT)
         .put("version", VERSION)
+        .put("settings", SettingsFormat.encode(settings)) // Ältere Versionen lesen darüber hinweg.
         .put(
             "tasks",
             JSONArray(
@@ -45,7 +47,7 @@ internal object BackupFormat {
         when {
             json.optString("format") != FORMAT -> BackupContent.Unreadable
             json.getInt("version") > VERSION -> BackupContent.TooNew
-            else -> BackupContent.Tasks(json.getJSONArray("tasks").objects().map(::task))
+            else -> BackupContent.Tasks(json.getJSONArray("tasks").objects().map(::task), SettingsFormat.decode(json.optJSONObject("settings")))
         }
     } catch (_: JSONException) {
         BackupContent.Unreadable

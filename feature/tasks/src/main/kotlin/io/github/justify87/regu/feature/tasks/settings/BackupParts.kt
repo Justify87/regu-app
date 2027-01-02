@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import io.github.justify87.regu.core.domain.BackupContent
 import io.github.justify87.regu.feature.tasks.R
 import java.time.LocalDate
 
@@ -35,14 +36,15 @@ internal fun rememberBackupFiles(today: LocalDate, onAction: (SettingsAction) ->
 }
 
 /** Auf seltenen Geräten fehlt die Dateiauswahl. Dann passiert nichts, statt dass die App abstürzt. */
-private fun <T> ActivityResultLauncher<T>.launchIfPossible(input: T) = try {
+internal fun <T> ActivityResultLauncher<T>.launchIfPossible(input: T) = try {
     launch(input)
 } catch (_: ActivityNotFoundException) {
     Unit
 }
 
 @Composable
-internal fun ImportDialog(inFile: Int, inApp: Int, onAction: (SettingsAction) -> Unit) {
+internal fun ImportDialog(content: BackupContent.Tasks, inApp: Int, onAction: (SettingsAction) -> Unit) {
+    val inFile = content.tasks.size
     AlertDialog(
         onDismissRequest = { onAction(SettingsAction.CancelImport) },
         title = { Text(stringResource(R.string.tasks_backup_restore)) },
@@ -50,7 +52,7 @@ internal fun ImportDialog(inFile: Int, inApp: Int, onAction: (SettingsAction) ->
             Text(
                 pluralStringResource(R.plurals.tasks_import_in_file, inFile, inFile) + " " +
                     pluralStringResource(R.plurals.tasks_import_in_app, inApp, inApp) + "\n\n" +
-                    stringResource(R.string.tasks_import_explain),
+                    stringResource(if (content.settings == null) R.string.tasks_import_explain else R.string.tasks_import_explain_settings),
             )
         },
         confirmButton = {
@@ -81,6 +83,7 @@ internal fun BackupNoticeEffect(notice: BackupNotice?, host: SnackbarHostState, 
         BackupNotice.Unreadable -> stringResource(R.string.tasks_backup_unreadable)
         BackupNotice.TooNew -> stringResource(R.string.tasks_backup_too_new)
         BackupNotice.NoTasks -> stringResource(R.string.tasks_backup_no_tasks)
+        BackupNotice.FolderRefused -> stringResource(R.string.tasks_auto_backup_refused)
     }
     LaunchedEffect(notice) {
         host.showSnackbar(message)

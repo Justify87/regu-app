@@ -6,10 +6,11 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import io.github.justify87.regu.core.domain.AutoBackup
+import io.github.justify87.regu.core.domain.AutoBackupState
 import io.github.justify87.regu.core.domain.Backup
 import io.github.justify87.regu.core.domain.BackupContent
 import io.github.justify87.regu.core.domain.Settings
-import io.github.justify87.regu.core.domain.TaskRecord
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
 import io.github.justify87.regu.core.domain.UserSettings
@@ -33,8 +34,9 @@ sealed interface SettingsUiState {
         val settings: UserSettings,
         val taskCount: Int,
         val categories: List<String>,
-        val pendingImport: List<TaskRecord>? = null,
+        val pendingImport: BackupContent.Tasks? = null,
         val notice: BackupNotice? = null,
+        val auto: AutoBackupState = AutoBackupState(),
     ) : SettingsUiState
 }
 
@@ -51,6 +53,8 @@ sealed interface BackupNotice {
     data object TooNew : BackupNotice
 
     data object NoTasks : BackupNotice
+
+    data object FolderRefused : BackupNotice
 }
 
 sealed interface SettingsAction {
@@ -65,6 +69,10 @@ sealed interface SettingsAction {
     data object CancelImport : SettingsAction
 
     data object NoticeShown : SettingsAction
+
+    data class BackUpTo(val folder: String) : SettingsAction
+
+    data object StopAutoBackup : SettingsAction
 }
 
 @Inject
@@ -76,14 +84,15 @@ class SettingsViewModel(
     private val settings: Settings,
     private val undo: TaskUndo,
     private val backup: Backup,
+    private val autoBackup: AutoBackup,
 ) : ViewModel() {
-    private data class Local(val pendingImport: List<TaskRecord>? = null, val notice: BackupNotice? = null)
+    private data class Local(val pendingImport: BackupContent.Tasks? = null, val notice: BackupNotice? = null)
 
     private val local = MutableStateFlow(Local())
 
     val uiState: StateFlow<SettingsUiState> =
-        combine(repository.tasks, today.observe(), settings.current, local) { tasks, day, settings, local ->
-            SettingsUiState.Ready(day, settings, tasks.size, tasks.categories(), local.pendingImport, local.notice)
+        combine(repository.tasks, today.observe(), settings.current, local, autoBackup.state) { tasks, day, settings, local, auto ->
+            SettingsUiState.Ready(day, settings, tasks.size, tasks.categories(), local.pendingImport, local.notice, auto)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState.Loading)
 
     fun onAction(action: SettingsAction) {
@@ -94,6 +103,10 @@ class SettingsViewModel(
             is SettingsAction.Import -> confirmImport(action.replace)
             SettingsAction.CancelImport -> local.update { it.copy(pendingImport = null) }
             SettingsAction.NoticeShown -> notify(null)
+            is SettingsAction.BackUpTo -> viewModelScope.launch {
+                if (!autoBackup.use(action.folder)) notify(BackupNotice.FolderRefused)
+            }
+            SettingsAction.StopAutoBackup -> viewModelScope.launch { autoBackup.stop() }
         }
     }
 
@@ -111,21 +124,21 @@ class SettingsViewModel(
             is BackupContent.Tasks -> when {
                 content.tasks.isEmpty() -> notify(BackupNotice.NoTasks)
                 // In der leeren App machen Ersetzen und Hinzufügen keinen Unterschied.
-                repository.tasks.first().isEmpty() -> import(content.tasks, replace = false)
-                else -> local.update { it.copy(pendingImport = content.tasks) }
+                repository.tasks.first().isEmpty() -> import(content, replace = false)
+                else -> local.update { it.copy(pendingImport = content) }
             }
         }
     }
 
     private fun confirmImport(replace: Boolean) {
-        val tasks = local.value.pendingImport ?: return
+        val content = local.value.pendingImport ?: return
         local.update { it.copy(pendingImport = null) } // Doppeltes Antippen importiert nur einmal.
-        viewModelScope.launch { import(tasks, replace) }
+        viewModelScope.launch { import(content, replace) }
     }
 
-    private suspend fun import(tasks: List<TaskRecord>, replace: Boolean) {
-        backup.import(tasks, replace)
+    private suspend fun import(content: BackupContent.Tasks, replace: Boolean) {
+        backup.import(content, replace)
         undo.clear()
-        notify(BackupNotice.Imported(tasks.size))
+        notify(BackupNotice.Imported(content.tasks.size))
     }
 }

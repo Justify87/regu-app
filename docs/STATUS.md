@@ -1,8 +1,10 @@
-**Meilenstein:** M01 bis M12 und M14 sind in `main` (M05 ohne Handy-Messung). M13 ist auf Wunsch des Nutzers neu geplant und geteilt,
-Zweig `m13-pause`, noch kein Code.
+**Meilenstein:** M01 bis M12 und M14 sind in `main` (M05 ohne Handy-Messung). M13 (automatische Sicherung) ist auf `m13-pause`
+gebaut und geprüft, **wartet auf Abnahme und Freigabe zum Zusammenführen**.
 
-**Als Nächstes:** Freigabe für M13 (automatische Sicherung, `docs/milestones/M13.md`) abwarten, dann bauen. Danach auf Zustimmung
-M16 (Pause, Tagesbeginn) oder M15 (Icons). Die Reihenfolge entscheidet der Nutzer.
+**Als Nächstes:** nach der Abnahme M13 in `SPEC.md` auf VERIFIED setzen und zusammenführen. Danach auf Zustimmung
+M16 (Pause, Tagesbeginn, neu geplant) oder M15 (Icons, fertig geplant). Die Reihenfolge entscheidet der Nutzer.
+
+**Sicherung:** `FolderBackup` (automatisch), `FileBackup` (von Hand), Aufbau in `BackupFormat` und `SettingsFormat`.
 
 **Einstellungen:** `UserSettings` im Modul `:core:domain`, geändert nur über `Settings.change`. Neue Zeile: dort ergänzen,
 in `StoredSettings` speichern, in `SettingsScreen` zeigen.

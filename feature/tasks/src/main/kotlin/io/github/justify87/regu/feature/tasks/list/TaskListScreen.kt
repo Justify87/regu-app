@@ -34,6 +34,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -87,6 +90,8 @@ internal fun TaskListRoute(links: TaskListLinks, viewModel: TaskListViewModel = 
 internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAction) -> Unit, links: TaskListLinks) {
     val pager = rememberPagerState { state.days.size }
     val paint = rememberTaskPaint(state.colors)
+    val host = remember { SnackbarHostState() }
+    if (state.backupFailed) BackupFailedNotice(host, onSeen = { onAction(TaskListAction.BackupFailureSeen) }, links.onSettings)
     // Nach dem Speichern steht die Aufgabe vielleicht an einem anderen Tag. Dann geht es dorthin.
     LaunchedEffect(state.lastStep) {
         val day = (state.lastStep as? LastStep.Saved)?.day ?: return@LaunchedEffect
@@ -120,6 +125,7 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
                 onUndo = { onAction(TaskListAction.Undo(it)) },
                 onExpired = { onAction(TaskListAction.UndoExpired(it)) },
                 today = state.today,
+                host = host,
             )
         },
     ) { insets ->
@@ -136,6 +142,18 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
                 TaskList(tasks, paint, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
             }
         }
+    }
+}
+
+/** Einmal. Danach steht es nur noch in den Einstellungen. */
+@Composable
+private fun BackupFailedNotice(host: SnackbarHostState, onSeen: () -> Unit, onLook: () -> Unit) {
+    val message = stringResource(R.string.tasks_auto_backup_failed_message)
+    val look = stringResource(R.string.tasks_auto_backup_look)
+    LaunchedEffect(Unit) {
+        val result = host.showSnackbar(message, look, duration = SnackbarDuration.Long)
+        onSeen()
+        if (result == SnackbarResult.ActionPerformed) onLook()
     }
 }
 

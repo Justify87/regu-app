@@ -1,5 +1,6 @@
 package io.github.justify87.regu.feature.tasks.settings
 
+import io.github.justify87.regu.core.domain.AutoBackupState
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.feature.tasks.PicturesTest
 import java.time.LocalDate
@@ -17,6 +18,16 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
     fun einstellungenEnde() {
         if (look != "gross") return // sonst passt die Seite ganz auf das Bild
         show("einstellungen-ende", scrollTo = "Über Regu") { SettingsScreen(settings, {}, links) }
+    }
+
+    @Test
+    fun automatischSichern() = show("automatisch-sichern", open = "Automatisch sichern") {
+        SettingsScreen(settings.copy(auto = AutoBackupState("Dokumente", settings.today)), {}, links)
+    }
+
+    @Test
+    fun automatischSichernFehler() = show("automatisch-fehler", open = "Automatisch sichern") {
+        SettingsScreen(settings.copy(auto = AutoBackupState("Dokumente", settings.today, failed = true)), {}, links)
     }
 
     @Test

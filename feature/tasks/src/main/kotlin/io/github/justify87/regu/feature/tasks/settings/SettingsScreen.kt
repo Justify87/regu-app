@@ -42,7 +42,7 @@ import io.github.justify87.regu.core.designsystem.R as DesignR
 
 internal class SettingsLinks(val onColors: () -> Unit, val onCategories: () -> Unit, val onAbout: () -> Unit, val onBack: () -> Unit)
 
-private enum class Open { BRIGHTNESS, COLOR }
+private enum class Open { BRIGHTNESS, COLOR, AUTO_BACKUP }
 
 @Composable
 internal fun SettingsRoute(links: SettingsLinks, viewModel: SettingsViewModel = metroViewModel()) {
@@ -65,7 +65,7 @@ internal fun SettingsScreen(state: SettingsUiState, onAction: (SettingsAction) -
         if (state is SettingsUiState.Ready) {
             Groups(state, onAction, links)
             BackupNoticeEffect(state.notice, host, onShown = { onAction(SettingsAction.NoticeShown) })
-            if (state.pendingImport != null) ImportDialog(state.pendingImport.size, state.taskCount, onAction)
+            if (state.pendingImport != null) ImportDialog(state.pendingImport, state.taskCount, onAction)
         }
     }
 }
@@ -103,6 +103,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
         }
     }
     Group(stringResource(R.string.tasks_settings_backup_title)) {
+        SettingLine(DesignR.drawable.ic_folder, stringResource(R.string.tasks_auto_backup), state.auto.text(state.today)) { open = Open.AUTO_BACKUP }
         val backup = rememberBackupFiles(state.today, onAction)
         SettingLine(DesignR.drawable.ic_save, stringResource(R.string.tasks_backup_create), enabled = state.taskCount > 0, onClick = backup.create)
         SettingLine(DesignR.drawable.ic_restore, stringResource(R.string.tasks_backup_restore), onClick = backup.restore)
@@ -111,6 +112,7 @@ private fun Groups(state: SettingsUiState.Ready, onAction: (SettingsAction) -> U
     when (open) {
         Open.BRIGHTNESS -> BrightnessSheet(settings.brightness, { new -> change { it.copy(brightness = new) } }, onClosed = { open = null })
         Open.COLOR -> ColorSheet(settings.color, { new -> change { it.copy(color = new) } }, onClosed = { open = null })
+        Open.AUTO_BACKUP -> AutoBackupSheet(state.auto, onAction, onClosed = { open = null })
         null -> Unit
     }
 }

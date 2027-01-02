@@ -46,13 +46,38 @@ class BackupTest {
         assertEquals(1, app.onAllNodes(hasText("Fenster putzen")).fetchSemanticsNodes().size)
     }
 
-    private fun App.tapAndChoose(name: String, file: File) {
+    @Test
+    fun `ein unerreichbarer Ordner wird in der Liste einmal gemeldet und steht in den Einstellungen`() {
+        app.addTask("Bad putzen")
+        app.openSettings()
+        app.tap("Automatisch sichern")
+        app.tapAndChoose("Ordner wählen", Uri.parse("content://gibt.es.nicht/tree/weg"))
+        app.see("Hat nicht geklappt")
+        app.tap("Zurück")
+        app.see("Automatisch sichern hat nicht geklappt.")
+        app.tap("Ansehen")
+        app.see("Hat nicht geklappt")
+        app.tap("Zurück")
+        app.see("Neue Aufgabe")
+        app.mainClock.advanceTimeBy(2_000) // länger nicht: Nach 10 s verschwindet sie ohnehin (L036)
+        assertEquals(0, app.onAllNodesWithText("Automatisch sichern hat nicht geklappt.").fetchSemanticsNodes().size)
+        app.openSettings()
+        app.tap("Automatisch sichern")
+        app.seePart("Der Ordner ist nicht erreichbar")
+        app.tap("Ausschalten")
+        app.dontSee("Ausschalten")
+        app.see("Aus")
+    }
+
+    private fun App.tapAndChoose(name: String, file: File) = tapAndChoose(name, Uri.fromFile(file))
+
+    private fun App.tapAndChoose(name: String, file: Uri) {
         tap(name)
         waitForIdle()
         runOnUiThread {
             val shadow = shadowOf(activity)
             val asked = shadow.nextStartedActivityForResult.intent
-            shadow.receiveResult(asked, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file)))
+            shadow.receiveResult(asked, Activity.RESULT_OK, Intent().setData(file))
         }
     }
 }

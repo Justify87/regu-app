@@ -1,5 +1,7 @@
 package io.github.justify87.regu.feature.tasks.list
 
+import io.github.justify87.regu.core.domain.AutoBackup
+import io.github.justify87.regu.core.domain.AutoBackupState
 import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.Settings
@@ -47,7 +49,14 @@ class TaskListColorsTest {
             override val current = MutableStateFlow(UserSettings())
             override suspend fun change(change: (UserSettings) -> UserSettings) = current.update(change)
         }
-        val model = TaskListViewModel(repository, today, settings, TaskUndo(repository, today))
+        val noBackup = object : AutoBackup {
+            override val state = flowOf(AutoBackupState())
+            override suspend fun use(folder: String) = false
+            override suspend fun stop() = Unit
+            override fun saveIfChanged() = Unit
+            override suspend fun failureSeen() = Unit
+        }
+        val model = TaskListViewModel(repository, today, settings, TaskUndo(repository, today), noBackup)
         backgroundScope.launch(dispatcher) { model.uiState.collect {} }
         fun ready() = model.uiState.value as TaskListUiState.Ready
         fun names() = ready().days.first().tasks.map { it.task.title }
