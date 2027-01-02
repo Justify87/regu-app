@@ -1,5 +1,5 @@
 **Meilenstein:** M01 bis M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M18 läuft** (`docs/milestones/M18.md`),
-Zweig `m18-werkstatt`. Schritt 1 ("Regu Probe", `scripts/probe.sh`) ist gebaut, das Handy muss noch gekoppelt werden.
+Zweig `m18-werkstatt`. Schritt 1 ("Regu Probe", `scripts/probe.sh`) ist gebaut. Die App geht als Datei im Chat an den Nutzer (`SendUserFile`), nie per ADB aufs Handy.
 
 **Als Nächstes:** M18 Schritt 2 (Arbeitsregeln). Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
 

@@ -65,7 +65,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D058 | Gespeichert wird der deutsche Name des Motivs. Die Sicherung bleibt Version 4, Icons kommen nur dazu (M15) | Lesbar in der Datei. Ältere Versionen von Regu können sie weiter einspielen, nur ohne Icons |
 | D059 | Eine Kategorie wird auf einer eigenen Seite geändert, "Speichern" gilt für Name, Icon und Farbe zusammen (M15) | Wie bei der Aufgabe. Das Blatt von M11 hätte für die Icons ein zweites Fenster gebraucht |
 | D060 | Drei Stufen: Werkstatt, Absichern, Version (M18). "Passt so" gibt auch den Merge frei (Nutzer, 02.01.2027) | Gründlich geprüft wird, was bleibt. Vorher lag ein Feature erst nach 21 bis 41 Minuten auf dem Handy |
-| D061 | "Regu Probe" als eigene App, vom PC per WLAN aufs Handy. Ihre Daten dürfen gelöscht werden (M18) (Nutzer, 02.01.2027) | Der lokale Schlüssel passt nicht zu "Regu Dev" (L009). Kein Warten auf GitHub, keine Umstellung alter Daten bei jedem Versuch |
+| D061 | "Regu Probe" als eigene App, am PC gebaut und als Datei im Chat verschickt, kein ADB-Zugriff aufs Handy. Ihre Daten dürfen gelöscht werden (M18) (Nutzer, 02.01.2027) | Der lokale Schlüssel passt nicht zu "Regu Dev" (L009). Kein Warten auf GitHub, keine Umstellung alter Daten bei jedem Versuch |
 | D062 | Reine Befehle (Prüflauf, CI, Merge) laufen in einer kleinen Haiku-Sitzung, alles mit Nachdenken in der Hauptsitzung (M18) (Nutzer, 02.01.2027) | Ein Schritt in der großen Sitzung liest rund dreimal so viel mit, auf dem teureren Modell |
 
 ## D009: Temporärer Dev-Schlüssel

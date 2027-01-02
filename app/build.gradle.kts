@@ -44,7 +44,7 @@ android {
             versionNameSuffix = "-dev"
             signingConfig = signingConfigs.getByName(if (devKeystore != null) "dev" else "debug")
         }
-        // Zum schnellen Ausprobieren direkt vom PC (scripts/probe.sh, D061): immer mit dem lokalen Schlüssel,
+        // Zum schnellen Ausprobieren, am PC gebaut (scripts/probe.sh, D061): immer mit dem lokalen Schlüssel,
         // deshalb eine eigene App neben "Regu Dev". Ihre Daten dürfen jederzeit gelöscht werden.
         create("probe") {
             initWith(getByName("dev"))
