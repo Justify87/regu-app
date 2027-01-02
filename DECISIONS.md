@@ -18,7 +18,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D011 | Gebaut wird gegen Android 37.1 statt 37.0 | Compose 1.13.1 verlangt es. `targetSdk 37` und `minSdk 33` bleiben |
 | D012 | APK als fortlaufendes Vorab-Release `dev` statt als Actions-Artefakt | Der Actions-Speicher des Kontos war voll. Fester Link fürs Handy, vom Nutzer freigegeben am 31.12.2026. Gilt nicht für echte Releases |
 | D013 | Google-Skills einzeln lesen statt als Plugin installieren (Vorschlag) | Das Plugin lädt in jeder Sitzung rund 30.000 Zeichen Beschreibungen, auch für Auto, TV und Brillen. Die passende Datei steht im jeweiligen Meilenstein |
-| D014 | Tests im Emulator mit Maestro, OnePlus 12 erst wieder in M05 | Wiederholbar und ohne Handarbeit. Nur Tempo und Haptik brauchen das echte Gerät |
+| D014 | Tests im Emulator mit Maestro, OnePlus 12 erst wieder in M05 | Wiederholbar und ohne Handarbeit. Nur Tempo und Haptik brauchen das echte Gerät. Seit D060 probiert der Nutzer jeden Schritt auf seinem Handy |
 | D015 | Regeln laden nach Pfad (`.claude/rules/`), Lehren und Entscheidungen werden durchsucht statt gelesen | Der Kontext bleibt klein, auch wenn das Projekt wächst |
 | D016 | Aufgaben aus M01 bekommen beim Update alle 7 Tage, zuletzt erledigt heute | Vom Nutzer gewählt am 31.12.2026. Ändern lässt es sich ab M04 |
 | D017 | Rhythmus in Tagen, Wochen oder Monaten eingeben, gespeichert in Tagen (Monat = 30) | Vom Nutzer gewählt am 31.12.2026. Hält die Rechnung einfach, 12 Monate sind dadurch 360 Tage |
@@ -46,7 +46,7 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D039 | Mehr Einstellungen in drei Schritten: Seite (M11), Farben der Aufgaben (M12), Pause, Tagesbeginn und automatische Sicherung (M13) (Nutzer, 01.01.2027) | Jeder Schritt ist für sich nützlich. Pause und Tagesbeginn greifen in die Terminrechnung ein und kommen deshalb zuletzt |
 | D040 | Vier feste Farben für die App, errechnet aus dem Violett von Material: nur der Farbton wird gedreht (`Tint.kt`) | Helligkeit und damit Lesbarkeit bleiben, ohne weitere Bibliothek. Gelb, Orange und Rot gehören den Aufgaben |
 | D041 | Hell und Dunkel stellt `UiModeManager.setApplicationNightMode`, die Seite bleibt dabei stehen (`configChanges="uiMode"`) | So passt auch der Startbildschirm von Android. Nachteil: Statusleiste muss selbst angestoßen werden |
-| D042 | Testen in Stufen: Verhalten und Aussehen am PC, im Emulator nur drei Abläufe (M14) (Nutzer, 01.01.2027) | 70 % der Maestro-Zeit ist Warten beim Antippen, vieles wird doppelt geprüft. Ergänzt D014 |
+| D042 | Testen in Stufen: Verhalten und Aussehen am PC, im Emulator nur drei Abläufe (M14) (Nutzer, 01.01.2027) | 70 % der Maestro-Zeit ist Warten beim Antippen, vieles wird doppelt geprüft. Ergänzt D014. Wann was läuft, regelt seither D060 |
 | D043 | Farbschwellen sind einstellbar und liegen auf ganzen Tagen, gerechnet auf eine wöchentliche Aufgabe: Gelb am Termin, Orange nach 2, Rot nach 4 Tagen (M12). Ersetzt D007 | Wöchentlich wie bisher, in Tagen verständlicher als in Prozent. Alle 10 Tage wird es einen Tag später rot |
 | D044 | Mit "In festen Tagen" ordnet sich auch "Heute" nach Tagen zu spät statt nach Anteil am Rhythmus | Sonst stünde Gelb über Rot |
 | D045 | Eigene Farben in Oklch gespeichert (`Shade`), fertige Vorlagen im Designsystem (`SignalSets`), Schrift und Hell oder Dunkel rechnet `signal()` | Regler verlieren beim Schieben nichts, und unlesbare Farben sind unmöglich |
@@ -64,6 +64,11 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D057 | Beim Zusammenlegen gewinnt das Icon der Zielkategorie. Hat sie keins oder wurde eben eins gewählt, zieht das andere mit um (M15) | Vorschlag aus dem Plan, ergänzt: Es geht nichts verloren |
 | D058 | Gespeichert wird der deutsche Name des Motivs. Die Sicherung bleibt Version 4, Icons kommen nur dazu (M15) | Lesbar in der Datei. Ältere Versionen von Regu können sie weiter einspielen, nur ohne Icons |
 | D059 | Eine Kategorie wird auf einer eigenen Seite geändert, "Speichern" gilt für Name, Icon und Farbe zusammen (M15) | Wie bei der Aufgabe. Das Blatt von M11 hätte für die Icons ein zweites Fenster gebraucht |
+| D060 | Drei Stufen: Werkstatt, Absichern, Version (M18). "Passt so" gibt auch den Merge frei (Nutzer, 02.01.2027) | Gründlich geprüft wird, was bleibt. Vorher lag ein Feature erst nach 21 bis 41 Minuten auf dem Handy |
+| D061 | "Regu Probe" als eigene App, am PC gebaut und als Datei im Chat verschickt, kein ADB-Zugriff aufs Handy. Ihre Daten dürfen gelöscht werden (M18) (Nutzer, 02.01.2027) | Der lokale Schlüssel passt nicht zu "Regu Dev" (L009). Kein Warten auf GitHub, keine Umstellung alter Daten bei jedem Versuch |
+| D062 | Reine Befehle (Prüflauf, CI, Merge) laufen in einer kleinen Haiku-Sitzung, alles mit Nachdenken in der Hauptsitzung (M18) (Nutzer, 02.01.2027) | Ein Schritt in der großen Sitzung liest rund dreimal so viel mit, auf dem teureren Modell |
+| D063 | "Regu Dev" entsteht nur noch aus `main`, Zwischenstände der Werkstatt prüft die CI nicht (M18) (Nutzer, 02.01.2027) | Bisher landete auch Halbfertiges in "Regu Dev". Nach dem Merge wird derselbe Inhalt nicht ein zweites Mal getestet |
+| D064 | Dateiauswahl, Neuinstallation und Neustart prüft UI Automator (`:devicetest`), die vier übrigen Abläufe bleiben bei Maestro (M18) (Nutzer, 02.01.2027) | Der Ersatz fand einen Fehler, den Maestro übersah. Alles umzubauen kostet Stunden und bringt dem Nutzer nichts, weil er auf die Abläufe nicht wartet |
 
 ## D009: Temporärer Dev-Schlüssel
 

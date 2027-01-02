@@ -8,4 +8,4 @@ paths:
 - "Heute" wird immer hereingereicht, nie im Inneren `LocalDate.now()` aufgerufen. Sonst sind
   Zeitzonen- und Mitternachtsfälle nicht testbar.
 - Gerechnet wird in Kalendertagen, nicht in Stunden oder Millisekunden.
-- Jede fachliche Regel bekommt einen Test. Testnamen auf Deutsch, als ganzer Satz.
+- Jede fachliche Regel bekommt sofort einen Test, auch in der Werkstatt. Testnamen auf Deutsch, als ganzer Satz.

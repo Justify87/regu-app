@@ -139,7 +139,7 @@ abrät `[Q8]`. Beim Abhaken gibt es den zweiten Weg über den Haken. **Beim Lös
 - [ ] Symbole beschriftet, außer Plus, Zurück, Schließen und Drei Punkte
 - [ ] Jede Geste hat einen sichtbaren zweiten Weg
 - [ ] Rückgängig oder Nachfrage, bevor etwas verloren geht
-- [ ] Hell, dunkel und 200 % Schrift im Emulator angesehen
+- [ ] Hell, dunkel und 200 % Schrift auf den Bildern vom PC angesehen
 - [ ] TalkBack liest jeden Knopf mit Namen und Zustand vor
 
 ## Quellen

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anderer Hintergrund, damit sich die Symbole von "Regu Dev" und "Regu Probe" nicht verwechseln lassen. -->
+<resources>
+    <color name="ic_launcher_background">#1E4D6B</color>
+</resources>

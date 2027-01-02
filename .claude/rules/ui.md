@@ -14,4 +14,5 @@ paths:
 - Texte immer in `strings.xml`, mit dem Modul als Vorsilbe (`tasks_...`).
 - Inhalt darf nicht unter Statusleiste, Navigationsleiste oder Tastatur liegen.
 - Bedienelemente mindestens 48 dp groß, Symbole ohne Text mit `contentDescription`.
+- Neue Seite: Bilder von `PicturesTest` ableiten und auch dunkel ansehen (L031). Weitere Oberflächentests erst beim Absichern.
 - Vor dem Gestalten `docs/DESIGN.md` lesen.
