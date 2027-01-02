@@ -39,9 +39,10 @@ internal fun InfoLine(
     filled: Boolean = true,
     more: String? = null,
     error: Boolean = false,
+    start: @Composable () -> Unit = { IconCircle(icon, filled) },
 ) {
     val scheme = MaterialTheme.colorScheme
-    LineRow(icon, filled, modifier.clickable(role = Role.Button, onClick = onClick)) {
+    LineRow(start, modifier.clickable(role = Role.Button, onClick = onClick)) {
         Column {
             Text(
                 text = text,
@@ -55,7 +56,7 @@ internal fun InfoLine(
 
 @Composable
 internal fun NoteLine(@DrawableRes icon: Int, note: String, hint: String, onChange: (String) -> Unit) {
-    LineRow(icon, filled = note.isNotBlank(), modifier = Modifier) {
+    LineRow({ IconCircle(icon, filled = note.isNotBlank()) }, Modifier) {
         PlainField(
             value = note,
             onChange = onChange,
@@ -69,13 +70,13 @@ internal fun NoteLine(@DrawableRes icon: Int, note: String, hint: String, onChan
 }
 
 @Composable
-private fun LineRow(@DrawableRes icon: Int, filled: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+private fun LineRow(start: @Composable () -> Unit, modifier: Modifier, content: @Composable () -> Unit) {
     Row(
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconCircle(icon, filled)
+        start()
         content()
     }
 }

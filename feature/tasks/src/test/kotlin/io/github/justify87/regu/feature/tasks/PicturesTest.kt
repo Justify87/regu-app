@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
@@ -40,9 +41,16 @@ abstract class PicturesTest(protected val look: String) {
 
     @get:Rule val page = createComposeRule()
 
-    /** [scrollTo] und [open] sind Texte auf der Seite, [open] wird angetippt und öffnet ein Blatt. */
-    protected fun show(name: String, open: String? = null, scrollTo: String? = null, content: @Composable () -> Unit) {
+    /** [scrollTo] und [open] sind Texte auf der Seite, [open] wird angetippt und öffnet ein Blatt. [before] bedient die Seite vor dem Bild. */
+    protected fun show(
+        name: String,
+        open: String? = null,
+        scrollTo: String? = null,
+        before: ComposeContentTestRule.() -> Unit = {},
+        content: @Composable () -> Unit,
+    ) {
         page.setContent { ReguTheme(content = content) }
+        page.before()
         if (scrollTo != null) page.onAllNodes(hasText(scrollTo)).onFirst().performScrollTo()
         if (open != null) page.onAllNodes(hasText(open)).onFirst().performScrollTo().performClick()
         page.waitForIdle()

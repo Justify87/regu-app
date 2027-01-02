@@ -1,6 +1,8 @@
 package io.github.justify87.regu.core.data
 
 import io.github.justify87.regu.core.domain.BackupContent
+import io.github.justify87.regu.core.domain.CategoryLook
+import io.github.justify87.regu.core.domain.IconChoice
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.TaskRecord
@@ -14,26 +16,28 @@ import org.json.JSONException
 import org.json.JSONObject
 
 /**
- * Aufbau der Sicherungsdatei. Ändert er sich, [VERSION] erhöhen und alte Versionen weiter lesen:
- * Dateien von heute müssen auch in Jahren noch funktionieren.
+ * Aufbau der Sicherungsdatei. Ändert sich etwas Vorhandenes, [VERSION] erhöhen und alte Versionen weiter lesen:
+ * Dateien von heute müssen auch in Jahren noch funktionieren. Was nur dazukommt, lesen ältere Versionen nicht mit.
  */
 internal object BackupFormat {
     private const val FORMAT = "regu-backup"
     private const val VERSION = 4
 
-    fun encode(tasks: List<TaskRecord>, settings: UserSettings): String = JSONObject()
+    fun encode(all: Everything, settings: UserSettings): String = JSONObject()
         .put("format", FORMAT)
         .put("version", VERSION)
-        .put("settings", SettingsFormat.encode(settings)) // Ältere Versionen lesen darüber hinweg.
+        .put("settings", SettingsFormat.encode(settings))
+        .put("categories", JSONArray(all.looks.map { (name, look) -> JSONObject().put("name", name).put("icon", icon(look.icon)).put("color", look.color.name) }))
         .put(
             "tasks",
             JSONArray(
-                tasks.map { task ->
+                all.tasks.map { task ->
                     JSONObject()
                         .put("title", task.title)
                         .put("repeat", rule(task.rule))
                         .putOpt("category", task.category)
                         .putOpt("note", task.note)
+                        .putOpt("icon", task.icon?.let(::icon))
                         .putOpt("dueOn", task.dueOn?.toString())
                         .put("completedOn", JSONArray(task.history.map(LocalDate::toString)))
                 },
@@ -47,7 +51,11 @@ internal object BackupFormat {
         when {
             json.optString("format") != FORMAT -> BackupContent.Unreadable
             json.getInt("version") > VERSION -> BackupContent.TooNew
-            else -> BackupContent.Tasks(json.getJSONArray("tasks").objects().map(::task), SettingsFormat.decode(json.optJSONObject("settings")))
+            else -> BackupContent.Tasks(
+                tasks = json.getJSONArray("tasks").objects().map(::task),
+                settings = SettingsFormat.decode(json.optJSONObject("settings")),
+                looks = json.optJSONArray("categories")?.objects().orEmpty().associate { it.getString("name") to look(it) },
+            )
         }
     } catch (_: JSONException) {
         BackupContent.Unreadable
@@ -72,7 +80,15 @@ internal object BackupFormat {
             dueOn = dueOn,
             history = history,
             note = json.textOrNull("note"),
+            icon = json.optJSONObject("icon")?.let { iconOf(it.getString("motif"), it.textOrNull("style")) },
         )
+    }
+
+    private fun icon(icon: IconChoice) = JSONObject().put("motif", icon.motif).putOpt("style", icon.style?.name)
+
+    private fun look(json: JSONObject): CategoryLook {
+        val icon = json.getJSONObject("icon")
+        return lookOf(icon.getString("motif"), icon.textOrNull("style"), json.textOrNull("color"))
     }
 
     /** Bis Version 3 stand nur die Zahl der Tage in der Datei. */

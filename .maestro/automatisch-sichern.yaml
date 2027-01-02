@@ -20,7 +20,8 @@ env:
 - tapOn: "Ordner wählen"
 - tapOn: "(?i)Diesen Ordner verwenden"
 - tapOn: "(?i)Zulassen"
-- assertVisible: "Zuletzt heute"
+- scrollUntilVisible:
+    element: "Zuletzt heute"
 - tapOn: "Tage im Namen erkennen"
 - tapOn: "Zurück"
 - runFlow:
@@ -36,7 +37,8 @@ env:
 - assertVisible: "Noch keine Aufgaben.*"
 - tapOn: "Mehr"
 - tapOn: "Einstellungen"
-- assertVisible: "Aus"
+- scrollUntilVisible:
+    element: "Aus"
 - scrollUntilVisible:
     element: "Sicherung einspielen"
 - tapOn: "Sicherung einspielen"

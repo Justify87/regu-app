@@ -59,6 +59,7 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import io.github.justify87.regu.core.designsystem.RegisterColors
 import io.github.justify87.regu.core.designsystem.RegisterTabs
 import io.github.justify87.regu.core.designsystem.SegmentGap
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Mark
 import io.github.justify87.regu.core.domain.PlannedTask
 import io.github.justify87.regu.feature.tasks.Choice
@@ -67,10 +68,11 @@ import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.UndoSnackbarHost
 import io.github.justify87.regu.feature.tasks.colors.TaskPaint
 import io.github.justify87.regu.feature.tasks.colors.rememberTaskPaint
+import io.github.justify87.regu.feature.tasks.icons.CategoryDisc
 import io.github.justify87.regu.feature.tasks.tabText
-import io.github.justify87.regu.core.designsystem.R as DesignR
 import java.time.LocalDate
 import kotlinx.coroutines.launch
+import io.github.justify87.regu.core.designsystem.R as DesignR
 
 /** [onNewTask] bekommt den Tag der offenen Registerkarte. */
 internal class TaskListLinks(
@@ -145,7 +147,7 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
                 if (tasks.isEmpty()) {
                     EmptyDay(stringResource(if (state.hasTasks) R.string.tasks_empty_day else R.string.tasks_empty))
                 } else {
-                    TaskList(tasks, paint, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
+                    TaskList(tasks, paint, state.icons.style, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
                 }
             }
         }
@@ -180,11 +182,13 @@ private fun EmptyDay(text: String) {
 private fun TaskList(
     tasks: List<PlannedTask>,
     paint: TaskPaint,
+    iconStyle: IconStyle,
     onAction: (TaskListAction) -> Unit,
     onEditTask: (Long) -> Unit,
     bottom: Dp,
 ) {
     val listState = rememberLazyListState()
+    val shownStyle = iconStyle.takeIf { tasks.any { it.task.icon?.known != null } }
     val glide = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     // Sonst läuft die Liste einer Karte hinterher, die beim Abhaken nach unten wandert.
     // Nur bei neuer Reihenfolge, damit nichts ein laufendes Scrollen abbricht.
@@ -210,6 +214,7 @@ private fun TaskList(
             TaskCard(
                 item = item,
                 paint = paint,
+                iconStyle = shownStyle,
                 onToggle = {
                     val done = item.mark == Mark.DONE
                     onAction(if (done) TaskListAction.Uncomplete(item.task) else TaskListAction.Complete(item.task))
@@ -291,7 +296,9 @@ private fun Filter(state: TaskListUiState.Ready, onAction: (TaskListAction) -> U
         }
         state.categories.forEach { name ->
             val selected = name == state.category
-            Choice(name, selected) { onAction(TaskListAction.Filter(if (selected) null else name)) }
+            val look = state.icons.looks[name]
+            val disc: (@Composable () -> Unit)? = if (look == null) null else { { CategoryDisc(look, state.icons.style, 28.dp) } }
+            Choice(name, selected, disc) { onAction(TaskListAction.Filter(if (selected) null else name)) }
         }
     }
 }

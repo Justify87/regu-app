@@ -1,6 +1,10 @@
 package io.github.justify87.regu.feature.tasks.list
 
+import io.github.justify87.regu.core.domain.CategoryColor
+import io.github.justify87.regu.core.domain.CategoryLook
 import io.github.justify87.regu.core.domain.ColorPlace
+import io.github.justify87.regu.core.domain.IconChoice
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Palette
 import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.Recurrence
@@ -9,6 +13,7 @@ import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.planFrom
 import io.github.justify87.regu.feature.tasks.PicturesTest
+import io.github.justify87.regu.feature.tasks.icons.AppIcons
 import java.time.LocalDate
 import org.junit.Test
 
@@ -57,6 +62,26 @@ class TaskListPicturesTest(look: String) : PicturesTest(look) {
             TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}))
         }
     }
+
+    private fun withIcons(name: String, style: IconStyle) = show(name) {
+        val motifs = mapOf(2L to "Gießkanne", 3L to "Staubsauger", 4L to "Waschmaschine", 5L to "Müll", 6L to "Fenster", 7L to "Eimer")
+        val days = tasks.map { it.copy(icon = motifs[it.id]?.let(::IconChoice)) }.planFrom(today, daysAhead = 5)
+        val looks = mapOf(
+            "Garten" to CategoryLook(IconChoice("Blume"), CategoryColor.GREEN),
+            "Haushalt" to CategoryLook(IconChoice("Besen"), CategoryColor.BLUE),
+        )
+        val state = TaskListUiState.Ready(today, days, true, listOf("Auto", "Garten", "Haushalt"), "Haushalt", icons = AppIcons(style, looks))
+        TaskListScreen(state, {}, TaskListLinks({}, {}, {}, {}))
+    }
+
+    @Test
+    fun listeIcons() = withIcons("liste-icons", IconStyle.STRONG)
+
+    @Test
+    fun listeIconsBunt() = withIcons("liste-icons-bunt", IconStyle.COLORFUL)
+
+    @Test
+    fun listeIconsZweitonig() = withIcons("liste-icons-zweitonig", IconStyle.DUOTONE)
 
     @Test
     fun listeOhneFarbe() = show("liste-aus", TaskColors(place = ColorPlace.OFF))

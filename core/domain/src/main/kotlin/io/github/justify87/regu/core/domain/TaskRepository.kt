@@ -21,8 +21,14 @@ interface TaskRepository {
 
     suspend fun restore(task: DeletedTask)
 
-    /** Umbenennen, Zusammenlegen und Entfernen von Kategorien. `null` heißt ohne Kategorie. */
-    suspend fun setCategory(taskIds: Collection<Long>, category: String?)
+    /** Icon und Farbe je Name einer Kategorie. Behält auch, was gerade keine Aufgabe trägt, damit das Rückgängig alles wiederbringt. */
+    val looks: Flow<Map<String, CategoryLook>>
+
+    /**
+     * Umbenennen, Zusammenlegen und Entfernen von Kategorien. `null` heißt ohne Kategorie.
+     * [looks] ändert im selben Schritt Icon und Farbe, mit `null` verschwinden sie.
+     */
+    suspend fun setCategory(taskIds: Collection<Long>, category: String?, looks: Map<String, CategoryLook?> = emptyMap())
 
     /** Hakt den nächsten Termin ab, auch vorzeitig. Liefert die Kennung für [undo] oder `null`, wenn sie an [day] schon erledigt war. */
     suspend fun complete(taskId: Long, day: LocalDate): Long?

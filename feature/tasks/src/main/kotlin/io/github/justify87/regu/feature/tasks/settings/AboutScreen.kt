@@ -27,6 +27,9 @@ enum class License(internal val file: String, internal val title: String, @Strin
     APACHE("Apache-2.0.txt", "Apache License 2.0", R.string.tasks_license_apache),
     PROTOBUF("BSD-3-Clause-Protobuf.txt", "BSD 3-Clause", R.string.tasks_license_protobuf),
     FONT("OFL-1.1-GoogleSansFlex.txt", "SIL Open Font License 1.1", R.string.tasks_license_font),
+    ICONS_MATERIAL("Apache-2.0.txt", "Apache License 2.0", R.string.tasks_license_icons_material),
+    ICONS_PHOSPHOR("MIT-Phosphor.txt", "MIT License", R.string.tasks_license_icons_phosphor),
+    ICONS_WITH("MIT-with-icons.txt", "MIT License", R.string.tasks_license_icons_with),
 }
 
 @Composable

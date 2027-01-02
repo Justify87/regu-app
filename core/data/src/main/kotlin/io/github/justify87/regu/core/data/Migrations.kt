@@ -85,3 +85,15 @@ internal val MIGRATION_5_6 = object : Migration(5, 6) {
         connection.execSQL("ALTER TABLE `tasks_new` RENAME TO `tasks`")
     }
 }
+
+/** Icons (M15). Vorhandene Aufgaben und Kategorien haben zunächst keins. */
+internal val MIGRATION_6_7 = object : Migration(6, 7) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `tasks` ADD COLUMN `motif` TEXT")
+        connection.execSQL("ALTER TABLE `tasks` ADD COLUMN `iconStyle` TEXT")
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `categories` (`name` TEXT NOT NULL, `motif` TEXT NOT NULL, `iconStyle` TEXT, " +
+                "`color` TEXT NOT NULL, PRIMARY KEY(`name`))",
+        )
+    }
+}

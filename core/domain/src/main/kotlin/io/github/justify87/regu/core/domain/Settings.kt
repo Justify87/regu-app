@@ -24,6 +24,7 @@ data class UserSettings(
     val pauses: List<Pause> = emptyList(),
     /** Um diese Uhrzeit beginnt der neue Tag. Immer in [DAY_STARTS]. */
     val dayStartsAt: Int = 0,
+    val iconStyle: IconStyle = IconStyle.STRONG,
 ) {
     companion object {
         val DAYS_AHEAD = 1..14

@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -87,12 +88,13 @@ internal fun RoundButton(
 /** Verändert beim Auswählen die Form, nicht nur die Farbe. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun Choice(text: String, selected: Boolean, onSelect: () -> Unit) {
+internal fun Choice(text: String, selected: Boolean, start: (@Composable () -> Unit)? = null, onSelect: () -> Unit) {
     ToggleButton(
         checked = selected,
         onCheckedChange = { onSelect() },
         modifier = Modifier.heightIn(min = 48.dp),
     ) {
+        if (start != null) Box(Modifier.padding(end = 8.dp)) { start() }
         Text(text)
     }
 }

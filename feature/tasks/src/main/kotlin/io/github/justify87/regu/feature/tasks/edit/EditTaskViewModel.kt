@@ -19,6 +19,7 @@ import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.firstDue
 import io.github.justify87.regu.feature.tasks.LastStep
 import io.github.justify87.regu.feature.tasks.TaskUndo
+import io.github.justify87.regu.feature.tasks.icons.AppIcons
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -38,6 +39,7 @@ sealed interface EditTaskUiState {
         val categories: List<String>,
         /** Darf der Name den Rhythmus vorschlagen? */
         val readNames: Boolean = true,
+        val icons: AppIcons = AppIcons(),
         val finished: Boolean = false,
     ) : EditTaskUiState
 }
@@ -60,10 +62,10 @@ class EditTaskViewModel(
     private var saving = false
 
     val uiState: StateFlow<EditTaskUiState> =
-        combine(today.observe(), repository.tasks, settings.current, saved) { day, tasks, settings, saved ->
+        combine(today.observe(), repository.tasks, settings.current, repository.looks, saved) { day, tasks, settings, looks, saved ->
             val task = tasks.find { it.id == taskId }?.afterPauses(settings.pauses, day)
             val missing = taskId != null && task == null
-            EditTaskUiState.Ready(day, task, tasks.categories(), settings.readNames, finished = saved || missing)
+            EditTaskUiState.Ready(day, task, tasks.categories(), settings.readNames, AppIcons(settings.iconStyle, looks), finished = saved || missing)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EditTaskUiState.Loading)
 
     fun onAction(action: EditTaskAction) {

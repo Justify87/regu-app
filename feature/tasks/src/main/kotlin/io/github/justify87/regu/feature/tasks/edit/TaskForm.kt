@@ -1,5 +1,6 @@
 package io.github.justify87.regu.feature.tasks.edit
 
+import io.github.justify87.regu.core.domain.IconChoice
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.Task
@@ -21,6 +22,7 @@ internal data class TaskForm(
     val title: String = "",
     val note: String = "",
     val category: String = "",
+    val icon: IconChoice? = null,
 ) : Serializable {
     /** Der Name bestimmt den Vorschlag, bis selbst etwas gewählt ist. */
     fun named(text: String) =
@@ -46,6 +48,7 @@ internal data class TaskForm(
             title = task.title,
             note = task.note.orEmpty(),
             category = task.category.orEmpty(),
+            icon = task.icon,
         )
     }
 }

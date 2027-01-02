@@ -5,9 +5,9 @@
 | Modul | Aufgabe | Darf kennen |
 |---|---|---|
 | `:app` | Start, Navigation, Zusammenbau (Metro-Graph) | alle |
-| `:core:domain` | Reines Kotlin: Modelle, Regeln, Schnittstellen | nichts |
+| `:core:domain` | Reines Kotlin: Modelle, Regeln, Katalog und Suche der Icons, Schnittstellen | nichts |
 | `:core:data` | Room-Datenbank, Sicherungsdatei, automatische Sicherung, Einstellungen (DataStore) und Kalendertag des Handys, setzt die Schnittstellen um | `:core:domain` |
-| `:core:designsystem` | Theme und eigene Bausteine | nichts |
+| `:core:designsystem` | Theme, eigene Bausteine und die Zeichnungen der Icons | nichts |
 | `:feature:tasks` | Bildschirme rund um Aufgaben, samt Einstellungen und Sicherung | `:core:domain`, `:core:designsystem` |
 | `:benchmark` | Misst Start und Scrollen, erzeugt das Startprofil. Nicht Teil der App | `:app` (nur von außen) |
 

@@ -6,6 +6,7 @@ import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Update
+import io.github.justify87.regu.core.domain.CategoryLook
 import io.github.justify87.regu.core.domain.DeletedTask
 import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.TaskInput
@@ -63,7 +64,29 @@ internal interface TaskDao {
     suspend fun setCategory(id: Long, category: String?)
 
     @Transaction
-    suspend fun setCategory(ids: Collection<Long>, category: String?) = ids.forEach { setCategory(it, category) }
+    suspend fun setCategory(ids: Collection<Long>, category: String?, looks: Map<String, CategoryLook?>) {
+        ids.forEach { setCategory(it, category) }
+        looks.forEach { (name, look) -> if (look == null) deleteLook(name) else putLook(name, look) }
+    }
+
+    @Query("SELECT * FROM categories")
+    fun observeLooks(): Flow<List<CategoryEntity>>
+
+    /** Nur von Kategorien, die eine Aufgabe trägt. */
+    @Query("SELECT * FROM categories WHERE name IN (SELECT category FROM tasks) ORDER BY name")
+    suspend fun usedLooks(): List<CategoryEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun put(look: CategoryEntity)
+
+    @Query("DELETE FROM categories WHERE name = :name")
+    suspend fun deleteLook(name: String)
+
+    @Query("DELETE FROM categories")
+    suspend fun deleteAllLooks()
+
+    suspend fun putLook(name: String, look: CategoryLook) =
+        put(CategoryEntity(name, look.icon.motif, look.icon.style?.name, look.color.name))
 
     @Query("UPDATE completions SET dueBefore = :due WHERE taskId = :taskId AND day = :day")
     suspend fun setDueBefore(taskId: Long, day: Long, due: Long?)
@@ -80,7 +103,9 @@ internal interface TaskDao {
     /** Ohne neue Regel bleibt der Termin unangetastet, sonst beginnt der Takt neu. */
     @Transaction
     suspend fun update(id: Long, input: TaskInput) {
-        val task = task(id)?.copy(title = input.title, category = input.category, note = input.note) ?: return
+        val task = task(id)?.copy(
+            title = input.title, category = input.category, note = input.note, motif = input.icon?.motif, iconStyle = input.icon?.style?.name,
+        ) ?: return
         val rule = input.rule ?: return update(task)
         val last = days(id).firstOrNull()?.let(LocalDate::ofEpochDay)
         update(task.copy(rule = rule.toColumns(), dueOn = rule.firstDue(last)?.toEpochDay()))
@@ -121,7 +146,10 @@ internal interface TaskDao {
     @Transaction
     suspend fun insertRecord(record: TaskRecord, id: Long = 0) {
         val taskId = insert(
-            TaskEntity(id, record.title, record.category, record.note, record.dueOn?.toEpochDay(), record.rule.toColumns()),
+            TaskEntity(
+                id, record.title, record.category, record.note, record.dueOn?.toEpochDay(), record.rule.toColumns(),
+                record.icon?.motif, record.icon?.style?.name,
+            ),
         )
         record.history.forEach { insert(CompletionEntity(taskId = taskId, day = it.toEpochDay())) }
     }
@@ -134,12 +162,18 @@ internal interface TaskDao {
     }
 
     @Transaction
-    suspend fun allRecords(): List<TaskRecord> = allTasks().map { it.toRecord() }
+    suspend fun everything() = Everything(allTasks().map { it.toRecord() }, usedLooks().associate { it.name to it.toDomain() })
 
+    /** Ohne [replace] behält eine vorhandene Kategorie ihr Icon. */
     @Transaction
-    suspend fun importRecords(records: List<TaskRecord>, replace: Boolean) {
-        if (replace) deleteAllTasks()
-        records.forEach { insertRecord(it) }
+    suspend fun importAll(new: Everything, replace: Boolean) {
+        if (replace) {
+            deleteAllTasks()
+            deleteAllLooks()
+        }
+        val kept = usedLooks().map { it.name }
+        new.tasks.forEach { insertRecord(it) }
+        new.looks.forEach { (name, look) -> if (name !in kept) putLook(name, look) }
     }
 
     private suspend fun TaskEntity.toRecord() = TaskRecord(
@@ -149,5 +183,9 @@ internal interface TaskDao {
         dueOn = dueOn?.let(LocalDate::ofEpochDay),
         history = days(id).map(LocalDate::ofEpochDay),
         note = note,
+        icon = icon(),
     )
 }
+
+/** Alles, was in der Datenbank steht, ohne Kennungen. */
+internal data class Everything(val tasks: List<TaskRecord>, val looks: Map<String, CategoryLook>)

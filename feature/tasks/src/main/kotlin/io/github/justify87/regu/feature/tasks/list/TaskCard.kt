@@ -23,15 +23,24 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.justify87.regu.core.designsystem.badgeColor
 import io.github.justify87.regu.core.designsystem.taskLook
+import io.github.justify87.regu.core.domain.IconStyle
 import io.github.justify87.regu.core.domain.Mark
 import io.github.justify87.regu.core.domain.PlannedTask
 import io.github.justify87.regu.feature.tasks.DoneButton
 import io.github.justify87.regu.feature.tasks.R
 import io.github.justify87.regu.feature.tasks.colors.TaskPaint
+import io.github.justify87.regu.feature.tasks.icons.TaskIcon
 
-/** Nur der Name. Wie dringend es ist, sagen Farbe und Zähler. */
+/** Der Name, auf Wunsch mit Icon. Wie dringend es ist, sagen Farbe und Zähler. Ohne [iconStyle] trägt an diesem Tag keine Aufgabe ein Icon. */
 @Composable
-internal fun TaskCard(item: PlannedTask, paint: TaskPaint, onToggle: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+internal fun TaskCard(
+    item: PlannedTask,
+    paint: TaskPaint,
+    iconStyle: IconStyle?,
+    onToggle: () -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val signal = remember(item, paint) { paint.of(item) }
     val look = taskLook(signal, paint.inRing)
     val missed = item.missed
@@ -52,10 +61,13 @@ internal fun TaskCard(item: PlannedTask, paint: TaskPaint, onToggle: () -> Unit,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             DoneButton(item.task.title, item.mark, look, onToggle)
+            val ink = if (pale) MaterialTheme.colorScheme.onSurfaceVariant else look.content
+            // Auch ohne Icon bleibt der Platz frei, damit alle Namen untereinander stehen.
+            if (iconStyle != null) TaskIcon(item.task.icon, iconStyle, ink, modifier = Modifier.padding(end = 8.dp))
             Text(
                 text = item.task.title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (pale) MaterialTheme.colorScheme.onSurfaceVariant else look.content,
+                color = ink,
                 modifier = Modifier.weight(1f).padding(vertical = 8.dp),
             )
             if (missed > 0) MissedCount(missed, badgeColor(look.container, look.content))

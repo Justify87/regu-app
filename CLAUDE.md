@@ -49,7 +49,7 @@ scripts/check-rules.sh                                       # Architektur- und 
 
 emulator -avd regu -no-snapshot -no-metrics -crash-report-mode never  # Emulator starten (im Hintergrund)
 adb -s emulator-5554 install -r app/build/outputs/apk/dev/app-dev.apk
-scripts/ablaeufe.sh                                          # am Ende: fünf Maestro-Abläufe, einzelne als Dateiname dahinter
+scripts/ablaeufe.sh                                          # am Ende: sechs Maestro-Abläufe, einzelne als Dateiname dahinter
 scripts/neuinstallation.sh                                   # sichern, neu installieren, einspielen
 scripts/startprofil.sh                                      # Startprofil neu aufzeichnen (Emulator)
 scripts/tempo.sh <Gerät> <APK> <Name>                        # Start und Scrollen messen (echtes Handy)

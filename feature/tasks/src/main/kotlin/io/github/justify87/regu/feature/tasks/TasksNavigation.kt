@@ -6,11 +6,13 @@ import io.github.justify87.regu.core.designsystem.growsFromPlusButton
 import io.github.justify87.regu.feature.tasks.colors.TaskColorsRoute
 import io.github.justify87.regu.feature.tasks.edit.EditTaskRoute
 import io.github.justify87.regu.feature.tasks.history.TaskHistoryRoute
+import io.github.justify87.regu.feature.tasks.icons.IconStyleRoute
 import io.github.justify87.regu.feature.tasks.list.TaskListLinks
 import io.github.justify87.regu.feature.tasks.list.TaskListRoute
 import io.github.justify87.regu.feature.tasks.pause.PauseRoute
 import io.github.justify87.regu.feature.tasks.settings.AboutRoute
 import io.github.justify87.regu.feature.tasks.settings.CategoriesRoute
+import io.github.justify87.regu.feature.tasks.settings.CategoryRoute
 import io.github.justify87.regu.feature.tasks.settings.License
 import io.github.justify87.regu.feature.tasks.settings.LicenseScreen
 import io.github.justify87.regu.feature.tasks.settings.SettingsLinks
@@ -39,6 +41,12 @@ data object TaskColorsKey : NavKey
 
 @Serializable
 data object CategoriesKey : NavKey
+
+@Serializable
+data class CategoryKey(val name: String) : NavKey
+
+@Serializable
+data object IconStyleKey : NavKey
 
 @Serializable
 data object AboutKey : NavKey
@@ -72,6 +80,7 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
             SettingsLinks(
                 onPause = { onOpen(PauseKey) },
                 onColors = { onOpen(TaskColorsKey) },
+                onIcons = { onOpen(IconStyleKey) },
                 onCategories = { onOpen(CategoriesKey) },
                 onAbout = { onOpen(AboutKey) },
                 onBack = onBack,
@@ -80,7 +89,9 @@ fun EntryProviderScope<NavKey>.tasksEntries(onOpen: (NavKey) -> Unit, onBack: ()
     }
     entry<PauseKey> { PauseRoute(onBack) }
     entry<TaskColorsKey> { TaskColorsRoute(onBack) }
-    entry<CategoriesKey> { CategoriesRoute(onBack) }
+    entry<IconStyleKey> { IconStyleRoute(onBack) }
+    entry<CategoriesKey> { CategoriesRoute(onOpen = { onOpen(CategoryKey(it)) }, onBack = onBack) }
+    entry<CategoryKey> { key -> CategoryRoute(key.name, onBack) }
     entry<AboutKey> { AboutRoute(onLicense = { onOpen(LicenseKey(it)) }, onBack = onBack) }
     entry<LicenseKey> { key -> LicenseScreen(key.license, onBack) }
 }
