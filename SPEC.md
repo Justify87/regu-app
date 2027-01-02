@@ -75,6 +75,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M15](docs/milestones/M15.md) | Icons für Aufgaben und Kategorien: ein Katalog, vier Stile, Suche | Icons suchen, wählen und behalten, auch nach Neustart, Rückgängig und Sicherung, 95 % der Testanfragen treffen, vom Nutzer abgenommen | VERIFIED (02.01.2027: 324 Tests, sechs Maestro-Abläufe mit Gegenprobe, 124 von 124 Testanfragen, hell, dunkel und 200 % Schrift angesehen, vom Nutzer abgenommen) |
 | [M16](docs/milestones/M16.md) | Pause und Tagesbeginn | Nach einer Pause ist nichts zusätzlich überfällig, der Tag wechselt zur gewählten Stunde, vom Nutzer abgenommen | VERIFIED (02.01.2027: 261 Tests, fünf Maestro-Abläufe, sieben Gegenproben, Uhr im Emulator auf 3:59 und 4:00 gestellt, hell, dunkel und 200 % Schrift angesehen, vom Nutzer abgenommen) |
 | [M17](docs/milestones/M17.md) | Testmodus: Beispielaufgaben auf Knopfdruck, getrennt von den echten, Tag vorstellen (nach M15) | Nach dem Ausschalten ist alles wie vorher, keine Sicherung wird berührt, an jedem Tag sind alle Farben zu sehen, vom Nutzer abgenommen | TODO |
+| [M18](docs/milestones/M18.md) | Schneller ausprobieren: Werkstatt, Absichern, Version | Vom fertigen Code bis aufs Handy höchstens 2 Minuten, Gerätetests höchstens 3, vom Nutzer abgenommen | DOING |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

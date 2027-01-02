@@ -1,7 +1,7 @@
-**Meilenstein:** M01 bis M14 und M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M15 (Icons) ist
-abgenommen**, der Pull-Request von `m15-icons` nach `main` ist offen.
+**Meilenstein:** M01 bis M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M18 läuft** (`docs/milestones/M18.md`),
+Zweig `m18-werkstatt`. Schritt 1 ("Regu Probe", `scripts/probe.sh`) ist gebaut, das Handy muss noch gekoppelt werden.
 
-**Als Nächstes:** Merge von M15 mit Freigabe. Danach auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
+**Als Nächstes:** M18 Schritt 2 (Arbeitsregeln). Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
 
 **Icons:** Katalog `Motifs.kt` und Suche `IconSearch.kt` (domain), Zeichnungen `MotifDrawing` und `SoftColor` (designsystem), Seiten in
 `feature/tasks/icons`. Aussehen der Kategorien steht je Name in `TaskRepository.looks`, geändert wird es nur über `TaskUndo.changeCategory`.

@@ -47,6 +47,7 @@ Module für spätere Ideen (Widget, Erinnerungen) nicht vorab leer anlegen.
 |---|---|---|---|
 | `debug` | `io.github.justify87.regu` | lokaler Debug-Schlüssel | Tests am PC |
 | `dev` | `….regu.dev`, "Regu Dev" | aus der CI (D009), lokal Debug-Schlüssel | Ausprobieren, Vorab-Release |
+| `probe` | `….regu.probe`, "Regu Probe" | lokaler Debug-Schlüssel | Schnell ausprobieren, direkt vom PC aufs Handy. Daten dürfen gelöscht werden |
 | `benchmark` | `….regu.benchmark`, "Regu Messung" | lokaler Debug-Schlüssel | Tempo messen, nur am PC gebaut |
 | `release` | `io.github.justify87.regu` | noch keiner | erste echte Version |
 
