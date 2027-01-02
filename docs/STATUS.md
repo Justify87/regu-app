@@ -1,7 +1,7 @@
 **Meilenstein:** M01 bis M16 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M18 läuft** (`docs/milestones/M18.md`),
-Zweig `m18-werkstatt`. Schritt 1 ("Regu Probe", `scripts/probe.sh`) ist gebaut. Die App geht als Datei im Chat an den Nutzer (`SendUserFile`), nie per ADB aufs Handy.
+Zweig `m18-werkstatt`. Fertig: Schritt 1 ("Regu Probe", auf dem Handy erprobt) und Schritt 2 (Arbeitsregeln, `scripts/absichern.sh`).
 
-**Als Nächstes:** M18 Schritt 2 (Arbeitsregeln). Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
+**Als Nächstes:** M18 Schritt 3 (CI), dann Schritt 4 (Gerätetests statt Maestro). Nach M18 auf Zustimmung M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
 
 **Icons:** Katalog `Motifs.kt` und Suche `IconSearch.kt` (domain), Zeichnungen `MotifDrawing` und `SoftColor` (designsystem), Seiten in
 `feature/tasks/icons`. Aussehen der Kategorien steht je Name in `TaskRepository.looks`, geändert wird es nur über `TaskUndo.changeCategory`.
