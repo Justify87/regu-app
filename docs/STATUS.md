@@ -1,7 +1,7 @@
-**Meilenstein:** M01 bis M14 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M16 (Pause, Tagesbeginn) ist gebaut** auf
-dem Zweig `m16-pause`, die Abnahme durch den Nutzer fehlt.
+**Meilenstein:** M01 bis M14 sind abgenommen und in `main` (M05 ohne Handy-Messung). **M16 (Pause, Tagesbeginn) ist
+abgenommen**, der Pull-Request von `m16-pause` nach `main` ist offen.
 
-**Als Nächstes:** Abnahme von M16, dann mit Freigabe Pull-Request und Merge. Danach auf Zustimmung M15 (Icons,
+**Als Nächstes:** Merge von M16 mit Freigabe. Danach auf Zustimmung M15 (Icons,
 `docs/milestones/M15.md`, fertig geplant), danach M17 (Testmodus, `docs/milestones/M17.md`, fertig geplant).
 
 **Pause:** Regeln in `Pause.kt` (domain), gerechnet in `planFrom`, `urgencyOn`, `missedOn` und beim Abhaken in `TaskDao.complete`.
