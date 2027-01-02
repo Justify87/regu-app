@@ -14,6 +14,7 @@ import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRepository
 import io.github.justify87.regu.core.domain.Today
+import io.github.justify87.regu.core.domain.afterPauses
 import io.github.justify87.regu.core.domain.categories
 import io.github.justify87.regu.core.domain.firstDue
 import io.github.justify87.regu.feature.tasks.LastStep
@@ -60,7 +61,7 @@ class EditTaskViewModel(
 
     val uiState: StateFlow<EditTaskUiState> =
         combine(today.observe(), repository.tasks, settings.current, saved) { day, tasks, settings, saved ->
-            val task = tasks.find { it.id == taskId }
+            val task = tasks.find { it.id == taskId }?.afterPauses(settings.pauses, day)
             val missing = taskId != null && task == null
             EditTaskUiState.Ready(day, task, tasks.categories(), settings.readNames, finished = saved || missing)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EditTaskUiState.Loading)

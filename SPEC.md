@@ -36,9 +36,10 @@ Die Farbe richtet sich nach `Tage zu spät × 7 / üblicher Abstand`, also nach 
 - Gezeigt wird nach Tagen ([M08](docs/milestones/M08.md)): Überfälliges und heute Fälliges unter "Heute", höchste
   Dringlichkeit oben. Kommende Tage bekommen nur Farbe, wenn "Noch nicht dran" eine hat.
 - Zähler: wie oft die Aufgabe seit der letzten Erledigung fällig war, sichtbar sobald sie überfällig ist.
+- Tage in einer Pause zählen nicht als Verspätung, für Farbe, Reihenfolge und Zähler ([M16](docs/milestones/M16.md), D051).
 - Der Takt ist fest (D033): Freitags fällig und erst am Sonntag erledigt heißt wieder Freitag. Vorziehen erledigt den
   nächsten Termin. Verschieben lässt er sich beim Bearbeiten über "Ab".
-- Gerechnet wird in Kalendertagen der Zeitzone des Handys. Um Mitternacht aktualisiert sich die Anzeige.
+- Gerechnet wird in Kalendertagen der Zeitzone des Handys. Um Mitternacht, auf Wunsch bis 4 Uhr, beginnt der neue Tag (M16).
 - Neue Aufgabe: Der Beginn ist wählbar, Vorschlag ist der Tag der offenen Registerkarte. Der erste Termin ist der
   erste Tag ab dem Beginn, der zur Regel passt.
 - Farbe ist nie das einzige Signal. Überfälliges trägt den Zähler.
@@ -72,7 +73,7 @@ Status: TODO, DOING, IMPLEMENTED (Nachweis offen), VERIFIED, BLOCKED.
 | [M13](docs/milestones/M13.md) | Automatische Sicherung, samt Einstellungen | Änderungen landen von selbst im gewählten Ordner und lassen sich einspielen, Fehler werden gemeldet, vom Nutzer abgenommen | VERIFIED (02.01.2027: 217 Tests, vier Maestro-Abläufe, acht Gegenproben, hell, dunkel und 200 % Schrift angesehen, vom Nutzer abgenommen) |
 | [M14](docs/milestones/M14.md) | Schneller testen: mehr am PC, drei Abläufe im Emulator | Prüfung am Meilensteinende höchstens 7 Minuten, keine Prüfung ersatzlos weg, vom Nutzer abgenommen | VERIFIED (02.01.2027: 122 Tests am PC, drei Maestro-Abläufe in 3:50 min, 19 eingebaute Fehler gefunden, CI grün, vom Nutzer abgenommen) |
 | [M15](docs/milestones/M15.md) | Icons für Aufgaben und Kategorien: ein Katalog, vier Stile, Suche | Icons suchen, wählen und behalten, auch nach Neustart, Rückgängig und Sicherung, 95 % der Testanfragen treffen, vom Nutzer abgenommen | TODO |
-| [M16](docs/milestones/M16.md) | Pause und Tagesbeginn | Nach einer Pause ist nichts zusätzlich überfällig, der Tag wechselt zur gewählten Stunde, vom Nutzer abgenommen | TODO (Plan neu, wartet auf Freigabe) |
+| [M16](docs/milestones/M16.md) | Pause und Tagesbeginn | Nach einer Pause ist nichts zusätzlich überfällig, der Tag wechselt zur gewählten Stunde, vom Nutzer abgenommen | IMPLEMENTED (Abnahme durch den Nutzer offen) |
 
 Danach einzeln zu entscheiden: [Ideen für später](docs/milestones/SPAETER.md).
 Umfang, Quellen und offene Fragen stehen in der jeweiligen Datei. Design: [DESIGN.md](docs/DESIGN.md).

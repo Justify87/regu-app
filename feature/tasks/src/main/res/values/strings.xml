@@ -15,6 +15,23 @@
     <string name="tasks_settings_days">Days ahead</string>
     <string name="tasks_settings_days_less">Fewer days</string>
     <string name="tasks_settings_days_more">More days</string>
+    <string name="tasks_pause">Vacation or break</string>
+    <string name="tasks_pause_none">None</string>
+    <string name="tasks_pause_back">Back on %s</string>
+    <string name="tasks_pause_planned">From %1$s\n%2$s</string>
+    <string name="tasks_pause_explain">Days off do not count as late. What is due weekly or more often continues on its next day, everything else is due on the first day back.</string>
+    <string name="tasks_pause_until">Back on</string>
+    <plurals name="tasks_pause_weeks">
+        <item quantity="one">After %d week</item>
+        <item quantity="other">After %d weeks</item>
+    </plurals>
+    <string name="tasks_pause_end">End break now</string>
+    <string name="tasks_pause_cancel">Cancel break</string>
+    <string name="tasks_pause_card">Break, back on %s</string>
+    <string name="tasks_day_start">New day starts</string>
+    <string name="tasks_day_start_midnight">At midnight</string>
+    <string name="tasks_day_start_hour">At %d am</string>
+    <string name="tasks_day_start_explain">Whatever you check off before then still counts for the day before.</string>
     <string name="tasks_settings_list">Task list</string>
     <string name="tasks_settings_done">Show tasks done today</string>
     <string name="tasks_settings_look">Appearance</string>

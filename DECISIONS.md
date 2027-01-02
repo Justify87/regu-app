@@ -55,6 +55,9 @@ bleiben stehen und bekommen "ersetzt durch Dxxx".
 | D048 | Einstellungen stehen in der Sicherung und gelten beim Ersetzen oder in der leeren App (Nutzer, 02.01.2027). Die Dateiversion bleibt 4 | Selbst gemischte Farben (M12) wären sonst weg. Ältere Versionen lesen über den Zusatz hinweg |
 | D049 | Automatisch sichern ohne Hintergrunddienst: beim Pausieren der App, Verpasstes beim nächsten Start (`FolderBackup`) | Daten ändern sich nur in der App. Spart WorkManager und dessen Berechtigungen |
 | D050 | Die Datei von heute wird nie überschrieben: neue anlegen, fertig schreiben, dann die alte löschen | Wird die App beim Wegwischen beendet, war die gute Datei sonst leer |
+| D051 | Eine Pause verschiebt nur die Anzeige (`dueAfter`), gespeichert bleibt der alte Termin (M16) | Früher beenden, Ändern und Rückgängig wirken sofort richtig, keine Aufgabe wird umgeschrieben. Abhaken muss die Pausen deshalb kennen (`TaskDao.complete`) |
+| D052 | "Wöchentlich oder öfter" heißt: üblicher Abstand höchstens 7 Tage (M16) | Solche Termine kommen nach der Pause bald von selbst, Selteneres fiele sonst für Wochen aus |
+| D053 | Beginnt der Tag nach Mitternacht, hört Regu auf das Minutensignal von Android (`ACTION_TIME_TICK`), nur bei offener App (M16) | Den neuen Tag meldet Android nur um Mitternacht. Kein eigener Wecker nötig |
 
 ## D009: Temporärer Dev-Schlüssel
 

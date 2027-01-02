@@ -1,6 +1,7 @@
 package io.github.justify87.regu.feature.tasks.settings
 
 import io.github.justify87.regu.core.domain.AutoBackupState
+import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.UserSettings
 import io.github.justify87.regu.feature.tasks.PicturesTest
 import java.time.LocalDate
@@ -29,6 +30,24 @@ class SettingsPicturesTest(look: String) : PicturesTest(look) {
     fun automatischSichernFehler() = show("automatisch-fehler", open = "Automatisch sichern") {
         SettingsScreen(settings.copy(auto = AutoBackupState("Dokumente", settings.today, failed = true)), {}, links)
     }
+
+    private fun paused(vararg pauses: Pause) = settings.copy(settings = UserSettings(pauses = pauses.toList()))
+
+    @Test
+    fun pauseNeu() = show("pause-neu", open = "Urlaub oder Pause") { SettingsScreen(settings, {}, links) }
+
+    @Test
+    fun pauseLaeuft() = show("pause-laeuft", open = "Urlaub oder Pause") {
+        SettingsScreen(paused(Pause(settings.today.minusDays(3), settings.today.plusDays(12))), {}, links)
+    }
+
+    @Test
+    fun pauseGeplant() = show("pause-geplant") {
+        SettingsScreen(paused(Pause(settings.today.plusDays(8), settings.today.plusDays(22))), {}, links)
+    }
+
+    @Test
+    fun tagesbeginn() = show("tagesbeginn", open = "Neuer Tag beginnt") { SettingsScreen(settings, {}, links) }
 
     @Test
     fun farbe() = show("farbe", open = "Farbe der App") { SettingsScreen(settings, {}, links) }

@@ -39,6 +39,8 @@ sealed interface TaskListUiState {
         val colors: TaskColors = TaskColors(),
         /** Die automatische Sicherung ging schief, und der Nutzer weiß es noch nicht. */
         val backupFailed: Boolean = false,
+        /** Nur während einer Pause: der Tag, an dem es weitergeht. */
+        val pausedUntil: LocalDate? = null,
     ) : TaskListUiState
 }
 
@@ -86,12 +88,13 @@ class TaskListViewModel(
             TaskListUiState.Ready(
                 today = day,
                 days = tasks.filter { category == null || it.category == category }
-                    .planFrom(day, settings.daysAhead, settings.showDone, settings.taskColors.fixedDays),
+                    .planFrom(day, settings.daysAhead, settings.showDone, settings.taskColors.fixedDays, settings.pauses),
                 hasTasks = tasks.isNotEmpty(),
                 categories = categories,
                 category = category,
                 lastStep = lastStep,
                 colors = settings.taskColors,
+                pausedUntil = settings.pauses.find { day in it }?.until,
             )
         }.combine(autoBackup.state) { ready, backup ->
             ready.copy(backupFailed = backup.failed && !backup.failureSeen)

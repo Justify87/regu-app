@@ -8,12 +8,14 @@ import io.github.justify87.regu.core.domain.Brightness
 import io.github.justify87.regu.core.domain.ColorPlace
 import io.github.justify87.regu.core.domain.Gradient
 import io.github.justify87.regu.core.domain.Palette
+import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.Shade
 import io.github.justify87.regu.core.domain.Stop
 import io.github.justify87.regu.core.domain.Strength
 import io.github.justify87.regu.core.domain.TaskColors
 import io.github.justify87.regu.core.domain.UserSettings
 import java.io.File
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -58,7 +60,8 @@ class StoredSettingsTest {
     @Test
     fun `alle Einstellungen sind nach dem Neustart noch da`() = runTest {
         val file = File(folder.root, "settings.preferences_pb")
-        val chosen = UserSettings(7, showDone = false, Brightness.DARK, AppColor.GREEN, readNames = false, taskColors = ownColors)
+        val pauses = listOf(Pause(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 15)), Pause(LocalDate.of(2027, 1, 5), LocalDate.of(2027, 1, 19)))
+        val chosen = UserSettings(7, showDone = false, Brightness.DARK, AppColor.GREEN, readNames = false, ownColors, pauses, dayStartsAt = 4)
         val first = CoroutineScope(Job())
         StoredSettings(PreferenceDataStoreFactory.create(scope = first) { file }).change { chosen }
         first.coroutineContext.job.cancelAndJoin() // gibt die Datei frei, wie beim Beenden der App
@@ -72,6 +75,15 @@ class StoredSettingsTest {
         store.edit { it[stringPreferencesKey("color")] = "PINK" }
 
         assertEquals(UserSettings(), StoredSettings(store).current.first())
+    }
+
+    @Test
+    fun `unlesbare Pausen fallen weg, die anderen bleiben`() {
+        val good = Pause(LocalDate.of(2027, 1, 5), LocalDate.of(2027, 1, 19))
+        for (broken in listOf("", "x", "2027-01-05", "2027-02-30/2027-03-01", "2027-01-05/2027-01-05", "2027-01-05/2027-01-06/2027-01-07")) {
+            assertEquals(broken, listOf(good), "$broken|2027-01-05/2027-01-19".toPauses())
+        }
+        assertEquals(emptyList<Pause>(), "".toPauses())
     }
 
     @Test

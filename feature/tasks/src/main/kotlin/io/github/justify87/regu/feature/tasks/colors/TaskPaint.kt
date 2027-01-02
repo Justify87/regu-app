@@ -36,6 +36,7 @@ internal class TaskPaint(val colors: TaskColors, primary: Color, private val pap
     fun of(item: PlannedTask): Signal? = when {
         colors.place == ColorPlace.OFF || item.mark == Mark.ENDED -> null
         item.mark == Mark.DONE -> show(colors.done)
+        item.paused -> null
         else -> {
             val urgency = item.urgency
             if (urgency == null) show(gradient.upcoming) else late(colors.lateness(urgency))

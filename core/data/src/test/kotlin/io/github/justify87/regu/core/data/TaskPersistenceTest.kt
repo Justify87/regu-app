@@ -2,6 +2,7 @@ package io.github.justify87.regu.core.data
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import io.github.justify87.regu.core.domain.Pause
 import io.github.justify87.regu.core.domain.Recurrence
 import io.github.justify87.regu.core.domain.RepeatUnit
 import io.github.justify87.regu.core.domain.Task
@@ -23,7 +24,8 @@ class TaskPersistenceTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val today = LocalDate.of(2026, 12, 31)
     private var database = ReguDatabase.open(context)
-    private val repository get() = RoomTaskRepository(database.taskDao())
+    private val settings = KeptSettings()
+    private val repository get() = RoomTaskRepository(database.taskDao(), settings)
 
     @After fun close() = database.close()
 
@@ -62,6 +64,40 @@ class TaskPersistenceTest {
 
         assertEquals(before, repository.tasks.first())
         assertEquals(historyBefore, repository.history(id).first())
+    }
+
+    @Test
+    fun `nach der Pause hakt Vorziehen den verschobenen Termin ab, Rueckgaengig stellt alles wieder her`() = runTest {
+        val thursday = LocalDate.of(2027, 1, 7)
+        val back = LocalDate.of(2027, 1, 19)
+        settings.change { it.copy(pauses = listOf(Pause(LocalDate.of(2027, 1, 5), back))) }
+        repository.add(input("Donnerstags", 7, thursday))
+        val before = repository.tasks.first()
+        val id = before.single().id
+
+        // Der 7. fiel in die Pause, dran ist der 21. Vorgezogen am 19. heisst: erst wieder am 28.
+        val completion = repository.complete(id, back)
+        assertEquals(LocalDate.of(2027, 1, 28), repository.tasks.first().single().dueOn)
+        repository.undo(assertNotNullId(completion))
+        assertEquals(before, repository.tasks.first())
+
+        repository.complete(id, back)
+        repository.uncomplete(id, back)
+        assertEquals(before, repository.tasks.first())
+    }
+
+    @Test
+    fun `Abhaken und Rueckgaengig in der Pause geht wie immer`() = runTest {
+        val thursday = LocalDate.of(2027, 1, 7)
+        settings.change { it.copy(pauses = listOf(Pause(LocalDate.of(2027, 1, 5), LocalDate.of(2027, 1, 19)))) }
+        repository.add(input("Donnerstags", 7, thursday))
+        val before = repository.tasks.first()
+        val id = before.single().id
+
+        val completion = repository.complete(id, thursday.plusDays(1))
+        assertEquals(thursday.plusDays(7), repository.tasks.first().single().dueOn)
+        repository.undo(assertNotNullId(completion))
+        assertEquals(before, repository.tasks.first())
     }
 
     @Test

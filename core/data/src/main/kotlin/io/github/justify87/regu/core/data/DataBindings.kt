@@ -28,8 +28,8 @@ object DataBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    internal fun provideTaskRepository(database: ReguDatabase): TaskRepository =
-        RoomTaskRepository(database.taskDao())
+    internal fun provideTaskRepository(database: ReguDatabase, settings: Settings): TaskRepository =
+        RoomTaskRepository(database.taskDao(), settings)
 
     @Provides
     @SingleIn(AppScope::class)
@@ -48,7 +48,7 @@ object DataBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun provideToday(context: Context): Today = SystemToday(context)
+    fun provideToday(context: Context, settings: Settings): Today = SystemToday(context, settings)
 
     /** Eine beschädigte Datei kostet nur die Einstellungen, nicht den Start der App. */
     @Provides

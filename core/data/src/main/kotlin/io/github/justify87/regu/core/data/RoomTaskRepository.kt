@@ -1,15 +1,17 @@
 package io.github.justify87.regu.core.data
 
 import io.github.justify87.regu.core.domain.DeletedTask
+import io.github.justify87.regu.core.domain.Settings
 import io.github.justify87.regu.core.domain.Task
 import io.github.justify87.regu.core.domain.TaskInput
 import io.github.justify87.regu.core.domain.TaskRecord
 import io.github.justify87.regu.core.domain.TaskRepository
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-internal class RoomTaskRepository(private val dao: TaskDao) : TaskRepository {
+internal class RoomTaskRepository(private val dao: TaskDao, private val settings: Settings) : TaskRepository {
     override val tasks: Flow<List<Task>> =
         dao.observeAll().map { rows -> rows.map(TaskWithLastDay::toDomain) }
 
@@ -29,9 +31,11 @@ internal class RoomTaskRepository(private val dao: TaskDao) : TaskRepository {
 
     override suspend fun setCategory(taskIds: Collection<Long>, category: String?) = dao.setCategory(taskIds, category)
 
-    override suspend fun complete(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = true)
+    override suspend fun complete(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = true, pauses())
 
-    override suspend fun backfill(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = false)
+    override suspend fun backfill(taskId: Long, day: LocalDate): Long? = dao.complete(taskId, day, always = false, pauses())
+
+    private suspend fun pauses() = settings.current.first().pauses
 
     override suspend fun uncomplete(taskId: Long, day: LocalDate) {
         dao.completionOn(taskId, day.toEpochDay())?.let { dao.takeBack(it) }

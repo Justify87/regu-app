@@ -136,10 +136,16 @@ internal fun TaskListScreen(state: TaskListUiState.Ready, onAction: (TaskListAct
             key = { state.days.getOrNull(it)?.day?.toString() ?: "später $it" },
         ) { page ->
             val tasks = state.days.getOrNull(page)?.tasks.orEmpty()
-            if (tasks.isEmpty()) {
-                EmptyDay(stringResource(if (state.hasTasks) R.string.tasks_empty_day else R.string.tasks_empty))
-            } else {
-                TaskList(tasks, paint, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
+            Column {
+                if (page == 0 && state.pausedUntil != null) {
+                    val sides = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    PauseCard(state.pausedUntil, state.today, links.onSettings, sides.padding(horizontal = 12.dp).padding(top = 12.dp))
+                }
+                if (tasks.isEmpty()) {
+                    EmptyDay(stringResource(if (state.hasTasks) R.string.tasks_empty_day else R.string.tasks_empty))
+                } else {
+                    TaskList(tasks, paint, onAction, links.onEditTask, bottom = insets.calculateBottomPadding())
+                }
             }
         }
     }

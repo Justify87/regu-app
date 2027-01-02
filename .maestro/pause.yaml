@@ -1,0 +1,52 @@
+# Pause einschalten, App ganz beenden: Die Pause gilt weiter, Überfälliges bleibt ruhig. Nach dem Beenden zählt es wieder.
+# Die Fälle nach der Pause und den Tagesbeginn prüfen PauseTest, TaskPersistenceTest und SystemTodayTest am PC.
+# Gegenprobe (muss scheitern): scripts/ablaeufe.sh -e ERWARTET="Gibt es nicht" .maestro/pause.yaml
+appId: io.github.justify87.regu.dev
+name: Pause
+env:
+  ERWARTET: ${ERWARTET || "Pause, weiter am .*"}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: teile/neu.yaml
+    env:
+      NAME: "Bad putzen"
+- tapOn: "Ab .*"
+- tapOn: "Anderer Tag"
+- runFlow:
+    file: teile/tag-waehlen.yaml
+    env:
+      TAGE: "5"
+- tapOn: "Hinzufügen"
+- assertVisible: "1-mal verpasst"
+
+- tapOn: "Mehr"
+- tapOn: "Einstellungen"
+- tapOn: "Urlaub oder Pause.*"
+- tapOn: "Nach 2 Wochen.*"
+- assertNotVisible: "Schließen"
+- tapOn: "Neuer Tag beginnt.*"
+- tapOn: "Um 4 Uhr"
+- assertNotVisible: "Schließen"
+
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: ${ERWARTET}
+- assertVisible: "Bad putzen"
+- assertNotVisible: "1-mal verpasst"
+- takeScreenshot: 1-pause
+- tapOn: "Bad putzen erledigen"
+- assertVisible: "Bad putzen ist heute erledigt"
+- tapOn: "Rückgängig"
+- assertVisible: "Bad putzen erledigen"
+
+- tapOn: "Pause, weiter am .*"
+- assertVisible: "Um 4 Uhr"
+- tapOn: "Urlaub oder Pause.*"
+- tapOn: "Pause jetzt beenden"
+- assertNotVisible: "Schließen"
+- tapOn: "Zurück"
+- assertVisible: "1-mal verpasst"
+- assertNotVisible: "Pause, weiter am .*"
